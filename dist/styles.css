@@ -14,3 +14,26 @@
 .course-meta{font-size:9px;color:#84979b}
 @media(max-width:1400px){.calendar-event strong{font-size:9px}.calendar-event .event-time,.calendar-event .event-section{font-size:7px}}
 @media(max-width:650px){.mobile-only{display:inline-flex}br.mobile-only{display:block}.calendar-event strong{font-size:9px}.calendar-event .event-time,.calendar-event .event-section{font-size:7px}.course-meta{font-size:8px}}
+/* Check mode */
+.check-plan-button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;color:#203d43}
+.check-plan-button .icon{width:14px;height:14px}
+.check-form{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:14px 0 4px}
+.check-form .field-input{width:90px}
+.check-form label.inline{font-size:11px;display:flex;gap:8px;align-items:center}
+.check-verdict{border-radius:8px;padding:12px 14px;margin-top:16px;font-size:12px;font-weight:600}
+.check-verdict.valid{background:#edf3ef;color:#4f7a62}
+.check-verdict.needs_review{background:#faf5e8;color:#8f7748}
+.check-verdict.invalid{background:#f8ece8;color:#a65d4e}
+.check-summary{font-size:12px;line-height:1.7;margin:12px 0 4px;white-space:pre-line}
+.check-source{font-size:9px;color:#9eaaa9;text-transform:uppercase;letter-spacing:.5px}
+.check-course{border:1px solid #e3eaea;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:11px}
+.check-course header{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.check-course p{margin:5px 0 0;line-height:1.6}
+.check-pill{font-size:8px;letter-spacing:.5px;text-transform:uppercase;font-weight:650;border-radius:4px;padding:3px 6px;white-space:nowrap}
+.check-pill.valid{background:#edf3ef;color:#4f7a62}.check-pill.needs_review{background:#f5f1e4;color:#9c8655}.check-pill.invalid{background:#f8ece8;color:#a65d4e}
+.check-table{width:100%;border-collapse:collapse;font-size:10px;margin-top:8px}
+.check-table th,.check-table td{text-align:left;padding:6px 4px;border-bottom:1px solid #eef2f2;vertical-align:top}
+.check-scroll{overflow-x:auto}
+.check-h{font-size:12px;margin:18px 0 2px}
+@media(max-width:1160px){.check-plan-button{grid-column:3;grid-row:3;margin:0;align-self:end}}
+@media(max-width:650px){.check-plan-button{grid-column:auto;grid-row:auto;margin-top:10px}}

@@ -24,6 +24,62 @@ The scheduler searches at most 50,000 nodes; results are ranked heuristic matche
 - `dist/app.js`: UI, local persistence, dialogs
 - `dist/planner.js`: data adapters, scheduler, conflict analysis, parser and calendar export
 
-User data lives in browser localStorage (`buzzplan-v1`). No academic records are sent to a backend. Fonts may be fetched from Google Fonts; the optional timetable is fetched only on request. Clearing browser storage removes local plans.
+User data lives in browser localStorage (`buzzplan-v1`). The static site sends nothing to a backend; **Check my plan** sends your plan, completed-course codes and blocked times to the local BuzzPlan server (below), which forwards a compact check result to OpenAI only when an API key is configured. Fonts may be fetched from Google Fonts; the optional timetable is fetched only on request. Clearing browser storage removes local plans.
 
 To transfer to a future repository, copy `dist/` and this README. `.openai/hosting.json` is specific to the existing private Sites deployment and should not be copied into an unrelated new Site.
+
+---
+
+# LLM integration (Tier 1)
+
+Python package `buzzplan/` with two parts: the **prerequisite-extraction pipeline** (proposal 4.1, 6.1) and **Check mode** (4.3), which is wired into the frontend via a small local server.
+
+## Setup
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+export OPENAI_API_KEY=sk-...            # optional for Check mode, required for extraction
+export BUZZPLAN_OPENAI_MODEL=gpt-4.1-mini  # optional default model
+.venv/bin/python -m pytest -q            # 33 tests, no network or API key needed
+```
+All commands are `python -m buzzplan [--term 202702] <command> --help`.
+
+## Check mode in the app
+```bash
+python -m buzzplan serve            # http://127.0.0.1:8000 : serves dist/ and POST /api/check
+```
+Click **Check my plan** under the preferences panel. Code decides validity. It checks prerequisites against your completed-course checklist, Spring 2027 Atlanta availability, a conflict-free section combination (lecture plus linked lab/recitation) that avoids your blocked times, and the credit limit. The LLM only writes the plain-language summary from those facts. Without an API key the server returns a rule-based summary. Not checked: seats, major/level restrictions, corequisites, exam conflicts, thread requirements (Tier 2).
+
+Terminal equivalent:
+```bash
+python -m buzzplan check "CS 3510" CS2200 --completed CS1331 CS1332=B CS2050=C CS2110=D --block F --credit-limit 15
+```
+By default prerequisites come from GT Scheduler's trees. Pass `--prereqs data/extractions/<method>.jsonl` (or the reference file) to `check`/`serve` to run the planner on any extraction method's graph.
+
+## Extraction pipeline
+```bash
+python -m buzzplan fetch --subjects cs --offered-only     # catalog + OSCAR requisites -> data/documents/202702.jsonl (cached in data/raw)
+python -m buzzplan bootstrap-reference                    # draft data/reference/prereqs.jsonl from GT Scheduler (verified=false)
+#   -> hand-check each row against OSCAR, fix it, set "verified": true
+python -m buzzplan extract --model gpt-4.1-mini            # 3-step prompts -> data/extractions/gpt-4.1-mini.jsonl (resumable)
+python -m buzzplan extract --model llama3.1 --base-url http://localhost:11434/v1   # open-weight via Ollama/vLLM/Together/Groq
+python -m buzzplan gt-baseline                             # GT Scheduler's trees as a no-LLM baseline
+python -m buzzplan vote data/extractions/{gpt-4.1-mini,llama3.1,...}.jsonl
+python -m buzzplan summarize data/extractions/{gpt-4.1-mini,llama3.1,...}.jsonl --model gpt-4.1
+python -m buzzplan evaluate --verified-only --price gpt-4.1-mini=0.4,1.6 --show-mismatches 5
+```
+`evaluate` reports, per method: exact match on the canonical AND/OR expression, course-level precision/recall (with and without min grade), multi-hop precision/recall on the transitive prerequisite set, tokens, latency and cost per course.
+
+**Teammates on other providers** (Claude, Gemini, the RAG baseline, the multimodal variant) don't need this OpenAI client. Use the prompts in `buzzplan/extraction/prompts.py` (`PROMPT_VERSION` v1) and write one JSONL row per course to `data/extractions/<method>.jsonl`:
+```json
+{"course": "CS 3510", "method": "claude-x", "prerequisites": {"type": "and", "children": [...]},
+ "usage": {"calls": 3, "input_tokens": 0, "output_tokens": 0, "seconds": 0}}
+```
+Expression nodes are `course` (`course`, `min_grade`, `concurrent`), `and`/`or` (`children`), `test` and `other` (`text`); `null` = no prerequisites (see `buzzplan/prereq.py`). Any file in that format works with `vote`, `summarize`, `evaluate` and `check --prereqs`. Alternatively add a client class with `chat_json`/`chat_text` next to `OpenAIClient` in `buzzplan/llm.py`.
+
+## Modules
+- `prereq.py`: expression model, canonical form, evaluation against a transcript (min grades, OR, concurrent, `1X51` wildcards)
+- `sources.py`: cached fetchers for the GT catalog, OSCAR requisite tables and the GT Scheduler feed; builds the per-course source text
+- `llm.py`: OpenAI / OpenAI-compatible client with strict JSON-schema output and usage tracking
+- `extraction/prompts.py`, `extract.py`, `aggregate.py`: shared prompts and follow-up triggers, per-model runner, majority vote and anonymised summarizer
+- `evaluate.py`: metrics against the hand-labelled reference set
+- `check.py`, `server.py`, `__main__.py`: Check mode, HTTP API, CLI
