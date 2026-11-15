@@ -51,7 +51,7 @@ Click **Check my plan** under the preferences panel. Code decides validity. It c
 
 ## Tier 2 planning aids
 
-**Explore completion & threads** opens a graph of prerequisites reachable from the selected courses. It shows missing data and cycles; AND/OR expressions remain visible, so alternative prerequisites are not silently turned into required courses. Course status uses the completed-course checklist. The same endpoint also matches completed and planned courses against the two named groups in `data/thread_groups.json`, sourced from the linked Georgia Tech catalog page. These are selected groups for the Artificial Intelligence & Cybersecurity and Privacy thread pair, not the entire degree. Shared credit, grades, catalog year, substitutions, and graduation eligibility still require DegreeWorks and advisor review. `POST /api/complete` accepts `{"targets":["CS 3510"],"completed":["CS 1332"]}`.
+**Explore completion & threads** checks prerequisites for the selected courses and shows their status, the size of the reachable prerequisite graph, and any missing data or cycles. The API returns the graph edges and AND/OR expressions, but the dialog does not draw them. The same endpoint matches completed and planned courses against the two named groups in `data/thread_groups.json`, sourced from the linked Georgia Tech catalog page. These are selected groups for the Artificial Intelligence & Cybersecurity and Privacy thread pair, not the entire degree. Shared credit, grades, catalog year, substitutions, and graduation eligibility still require DegreeWorks and advisor review. `POST /api/complete` accepts `{"targets":["CS 3510"],"completed":["CS 1332"]}`.
 
 Terminal equivalent:
 ```bash
