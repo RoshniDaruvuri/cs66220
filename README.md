@@ -39,7 +39,7 @@ Python package `buzzplan/` with two parts: the **prerequisite-extraction pipelin
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 export OPENAI_API_KEY=sk-...            # optional for Check mode, required for extraction
 export BUZZPLAN_OPENAI_MODEL=gpt-4.1-mini  # optional default model
-.venv/bin/python -m pytest -q            # 33 tests, no network or API key needed
+.venv/bin/python -m pytest -q            # 36 tests, no network or API key needed
 ```
 All commands are `python -m buzzplan [--term 202702] <command> --help`.
 
@@ -47,7 +47,11 @@ All commands are `python -m buzzplan [--term 202702] <command> --help`.
 ```bash
 python -m buzzplan serve            # http://127.0.0.1:8000 : serves dist/ and POST /api/check
 ```
-Click **Check my plan** under the preferences panel. Code decides validity. It checks prerequisites against your completed-course checklist, Spring 2027 Atlanta availability, a conflict-free section combination (lecture plus linked lab/recitation) that avoids your blocked times, and the credit limit. The LLM only writes the plain-language summary from those facts. Without an API key the server returns a rule-based summary. Not checked: seats, major/level restrictions, corequisites, exam conflicts, thread requirements (Tier 2).
+Click **Check my plan** under the preferences panel. Code decides validity. It checks prerequisites against your completed-course checklist, Spring 2027 Atlanta availability, a conflict-free section combination (lecture plus linked lab/recitation) that avoids your blocked times, and the credit limit. The LLM only writes the plain-language summary from those facts. Without an API key the server returns a rule-based summary. Not checked: seats, major/level restrictions, corequisites, exam conflicts, or a full degree audit.
+
+## Tier 2 planning aids
+
+**Explore completion & threads** opens a graph of prerequisites reachable from the selected courses. It shows missing data and cycles; AND/OR expressions remain visible, so alternative prerequisites are not silently turned into required courses. Course status uses the completed-course checklist. The same endpoint also matches completed and planned courses against the two named groups in `data/thread_groups.json`, sourced from the linked Georgia Tech catalog page. These are selected groups for the Artificial Intelligence & Cybersecurity and Privacy thread pair, not the entire degree. Shared credit, grades, catalog year, substitutions, and graduation eligibility still require DegreeWorks and advisor review. `POST /api/complete` accepts `{"targets":["CS 3510"],"completed":["CS 1332"]}`.
 
 Terminal equivalent:
 ```bash

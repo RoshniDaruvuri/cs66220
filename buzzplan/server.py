@@ -23,6 +23,7 @@ from typing import Optional
 
 from .check import Block, Catalog, check_plan, fallback_summary, parse_block, summarize
 from .llm import LLMClient
+from .tier2 import complete_plan, match_requirements
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
 MAX_BODY = 64 * 1024
@@ -85,6 +86,19 @@ class App:
                 result["summary_error"] = f"{type(e).__name__}: {e}"
         return result
 
+    def complete(self, body: dict) -> dict:
+        if not isinstance(body, dict) or not isinstance(body.get("targets"), list) or not body["targets"]:
+            raise ValueError("'targets' must be a non-empty list of course codes.")
+        targets, completed = body["targets"], body.get("completed", [])
+        if (len(targets) > 8 or not all(isinstance(c, str) and c.strip() for c in targets)
+                or not isinstance(completed, list) or len(completed) > 200
+                or not all(isinstance(c, str) and c.strip() for c in completed)):
+            raise ValueError("Invalid targets or completed courses.")
+        result = complete_plan(self.catalog.prereqs, targets, completed)
+        rules = json.loads((DIST.parent / "data" / "thread_groups.json").read_text())
+        result["thread_groups"] = match_requirements(rules, completed, targets)
+        return result
+
 
 def make_handler(app: App):
     class Handler(SimpleHTTPRequestHandler):
@@ -108,7 +122,8 @@ def make_handler(app: App):
             return super().do_GET()
 
         def do_POST(self):
-            if self.path.split("?")[0] != "/api/check":
+            path = self.path.split("?")[0]
+            if path not in ("/api/check", "/api/complete"):
                 return self._json(404, {"error": "Not found"})
             try:
                 length = int(self.headers.get("Content-Length") or 0)
@@ -119,7 +134,7 @@ def make_handler(app: App):
                                   {"error": "Request body missing or too large."})
             try:
                 body = json.loads(self.rfile.read(length))
-                return self._json(200, app.check(body))
+                return self._json(200, app.check(body) if path == "/api/check" else app.complete(body))
             except (ValueError, json.JSONDecodeError) as e:
                 return self._json(400, {"error": str(e)})
             except Exception as e:  # pragma: no cover - surfaced to the UI

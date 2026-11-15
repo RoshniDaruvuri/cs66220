@@ -1,0 +1,8 @@
+{
+  "name": "Artificial Intelligence & Cybersecurity and Privacy — selected groups",
+  "source": "https://catalog.gatech.edu/programs/cybersecurity-privacy-artificial-intelligence-computer-science-bs/",
+  "groups": [
+    {"name": "Approaches to Intelligence", "count": 3, "courses": ["CS 4510", "CS 4635", "CS 4476", "CS 4641", "CS 4644", "CS 4646", "CS 4649", "CS 4650", "CS 4731"]},
+    {"name": "Society and Systems", "count": 3, "courses": ["CS 4117", "CS 4238", "CS 4239", "CS 4243", "CS 4262", "CS 4263", "CS 4265", "CS 4267", "CS 4725", "CS 4726"]}
+  ]
+}
