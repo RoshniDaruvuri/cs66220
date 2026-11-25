@@ -39,7 +39,7 @@ Python package `buzzplan/` with two parts: the **prerequisite-extraction pipelin
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 export OPENAI_API_KEY=sk-...            # optional for Check mode, required for extraction
 export BUZZPLAN_OPENAI_MODEL=gpt-4.1-mini  # optional default model
-.venv/bin/python -m pytest -q            # 36 tests, no network or API key needed
+.venv/bin/python -m pytest -q            # 52 tests, no network or API key needed
 ```
 All commands are `python -m buzzplan [--term 202702] <command> --help`.
 
@@ -48,6 +48,27 @@ All commands are `python -m buzzplan [--term 202702] <command> --help`.
 python -m buzzplan serve            # http://127.0.0.1:8000 : serves dist/ and POST /api/check
 ```
 Click **Check my plan** under the preferences panel. Code decides validity. It checks prerequisites against your completed-course checklist, Spring 2027 Atlanta availability, a conflict-free section combination (lecture plus linked lab/recitation) that avoids your blocked times, and the credit limit. The LLM only writes the plain-language summary from those facts. Without an API key the server returns a rule-based summary. Not checked: seats, major/level restrictions, corequisites, exam conflicts, or a full degree audit.
+
+## DegreeWorks audit import
+On **Degree progress → Import audit**, drop the PDF from DegreeWorks' *Save as PDF*, or select all on the audit page and paste it. The local server parses it (`POST /api/audit`, PDF bytes or `{"text": ...}`; nothing is stored server-side), and the student reviews the result before saving it to localStorage:
+- **Completed** courses with grades are added to the completed-course checklist. Existing entries are kept, because a BS/MS student's undergrad courses aren't on the MS audit.
+- **Taking now** (earliest `IP` term) counts toward prerequisites in Check mode (`in_progress`), and each course that relies on one says so. **Registered** courses (later `IP` terms) are tagged in the planner.
+- **Still needed** rules such as `1 Class in CS 7641 or CSE 6740`, `6 Credits in CS 4@` become requirement cards, and course cards show "Still needed: <requirement>". Rules with `and`/`except` clauses are shown verbatim and flagged for review instead of guessed.
+- Advisor notes are shown verbatim. A requirement whose options also appear in a note is flagged. Fall Through courses are flagged as not counting.
+- The student's name, ID and GPA and staff names are never returned or saved.
+
+### Planning next term from the audit
+Saving an audit plans the next term automatically. The same flow is on **Plan from my DegreeWorks audit** in the planner and **Plan next semester** on Degree progress. The browser loads the Spring 2027 timetable and `POST /api/suggest` ([suggest.py](buzzplan/suggest.py)) picks courses deterministically:
+1. Courses already registered for the term are kept, even outside preferred hours. The planner widens its hours to fit them and says so.
+2. "Still needed" rules are filled with courses that are offered, schedulable in the calendar, not completed, in progress or registered, not ruled out by an advisor note ("cannot take…"), and whose prerequisites are met by the completed checklist plus in-progress courses.
+3. Specific rules come before broad electives (`CS 4@`). Within a rule, courses that unlock other still-needed courses come first, then lower numbers. Rules get one course per pass until the credit target is reached (default 15, adjustable in the summary).
+4. A course is only added if a conflict-free section combination still fits the blocked times.
+
+The planner then ranks its usual 5 schedule options. A summary lists what each course fills and why every other rule wasn't planned this term: credit target, prerequisites, not offered, linked labs the calendar can't schedule, or an advisor note.
+
+Demo without a personal audit: paste [data/samples/fictional_bscs_audit.txt](data/samples/fictional_bscs_audit.txt), a fictional BS CS audit with 8 "Still needed" rules.
+
+Terminal: `python -m buzzplan audit path/to/audit.pdf [--full]`. Parsing is deterministic and tested on a fictional audit in `tests/test_audit.py`; `*audit*.pdf` and `data/private/` are git-ignored.
 
 ## Tier 2 planning aids
 
@@ -86,4 +107,6 @@ Expression nodes are `course` (`course`, `min_grade`, `concurrent`), `and`/`or` 
 - `llm.py`: OpenAI / OpenAI-compatible client with strict JSON-schema output and usage tracking
 - `extraction/prompts.py`, `extract.py`, `aggregate.py`: shared prompts and follow-up triggers, per-model runner, majority vote and anonymised summarizer
 - `evaluate.py`: metrics against the hand-labelled reference set
+- `audit.py`: DegreeWorks audit parser (PDF via pypdf, or copied text)
+- `suggest.py`: picks next term's courses from an audit
 - `check.py`, `server.py`, `__main__.py`: Check mode, HTTP API, CLI

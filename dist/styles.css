@@ -37,3 +37,22 @@
 .check-h{font-size:12px;margin:18px 0 2px}
 @media(max-width:1160px){.check-plan-button{grid-column:3;grid-row:3;margin:0;align-self:end}}
 @media(max-width:650px){.check-plan-button{grid-column:auto;grid-row:auto;margin-top:10px}}
+
+/* DegreeWorks audit import */
+.drop-zone{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed #c9d6d6;border-radius:9px;padding:26px 14px;cursor:pointer;text-align:center;background:#fafcfc;transition:background .15s,border-color .15s}
+.drop-zone:hover,.drop-zone.over{background:#f1f7f4;border-color:#7eab88}
+.drop-zone strong{font-size:13px;color:#2e4a52}.drop-zone span{font-size:11px;color:#8a9b9e}
+.audit-or{font-size:11px;color:#8a9b9e;text-align:center;margin:12px 0 8px}
+.audit-h{font-size:12px;font-weight:600;color:#3d555c;margin:18px 0 9px}
+.audit-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.audit-meta{font-size:11px!important;margin-bottom:8px!important}
+.audit-note{font-size:11px!important;line-height:1.7!important;background:#f6f8f8;border-radius:6px;padding:8px 11px;margin-bottom:6px!important;color:#5f7478!important}
+.audit-omitted{font-size:10px!important;color:#9aa8aa!important;margin-top:16px!important}
+.chip-flag{font-style:normal;font-size:9px;color:#b39459}
+.req-card{border:1px solid #e3eaea;border-radius:8px;padding:11px 13px;margin-bottom:8px}
+.req-card strong{font-size:12px;color:#2e4a52}.req-block{font-size:9px;color:#9aa8aa;margin-left:8px}
+.req-card p{font-size:11px!important;margin:5px 0 0!important;line-height:1.6!important}
+.req-course{font-weight:600;color:#3d555c}
+.req-planned{color:#5b816d!important}
+.req-warn{font-size:11px!important;color:#a0723a!important;background:#fcf5e6;border-radius:6px;padding:6px 9px;margin:6px 0!important;line-height:1.6!important}
+.audit-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}

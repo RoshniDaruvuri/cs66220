@@ -327,9 +327,15 @@ def find_schedules(choices: Mapping[str, list[tuple[Section, ...]]], limit: int 
 
 
 def check_plan(catalog: Catalog, plan: Iterable[str], completed: object = (), credit_limit: Optional[float] = 18,
-               blocked: Sequence[Block] = (), n_schedules: int = 3) -> dict:
-    """Validate a proposed semester. Pure code; see :func:`summarize` for the LLM explanation."""
+               blocked: Sequence[Block] = (), n_schedules: int = 3, in_progress: Iterable[str] = ()) -> dict:
+    """Validate a proposed semester. Pure code; see :func:`summarize` for the LLM explanation.
+
+    ``in_progress`` courses (this term) count toward prerequisites for next term, as OSCAR allows,
+    and every course that relies on one says so.
+    """
     done = _completed_map(completed)
+    current = [c for c in dict.fromkeys(prereq.normalize_code(c) for c in in_progress) if c not in done]
+    done.update({c: None for c in current})
     codes = list(dict.fromkeys(prereq.normalize_code(c) for c in plan))
     verdicts: list[CourseVerdict] = []
     choices: dict[str, list[tuple[Section, ...]]] = {}
@@ -339,13 +345,19 @@ def check_plan(catalog: Catalog, plan: Iterable[str], completed: object = (), cr
     for code in codes:
         off = catalog.offerings.get(code)
         v = CourseVerdict(code, off.title if off else "", "valid", off is not None, "met", "none")
-        if code in done:
+        if code in current:
+            v.notes.append("You're taking this now; taking it again may not earn credit.")
+        elif code in done:
             v.notes.append("Already in your completed courses; taking it again may not earn credit.")
 
         if code in catalog.prereqs:
             expr = catalog.prereqs[code]
             v.prerequisites = prereq.to_text(expr)
             res = prereq.evaluate(expr, done, concurrent=codes)
+            relies = sorted(prereq.leaves(expr) & set(current))
+            if relies and res["status"] == "met":
+                v.notes.append("Counts " + ", ".join(relies) + " as passed; you're taking "
+                               + ("it" if len(relies) == 1 else "them") + " now and need to finish.")
             v.prereq_status = res["status"]
             v.missing_prereqs = res["missing"]
             assumptions += res["assumptions"]

@@ -1,0 +1,47 @@
+Georgia Tech Burdell, George - 900000000
+Georgia Tech
+Student name Burdell, George
+Student ID 900000000
+Degree BS in Computer Science
+Audit date 11/10/2026  10:00 AM
+Degree progress
+Overall GPA
+3.40
+Level Undergraduate Semester   Classification Sophomore   Major Computer Science   Program BSCS   Concentration Intelligence and
+People   College College of Computing
+BSCS - Degree Requirements INCOMPLETE
+Credits required: 122 Credits applied:  58 Catalog year:  2025-2026 GPA: 3.40
+Major Requirements Still needed: See BSCS - Major Requirements section
+BSCS - Major Requirements INCOMPLETE
+Catalog year:  2025-2026 GPA: 3.40
+Course Title Grade Credits Term Repeated
+Computing Foundations
+Programming CS 1301 Intro to Computing A 3 Fall 2025
+CS 1331 Intro-Object Orient Prog A 3 Spring 2026
+CS 1332 Data Struct & Algorithms B 3 Fall 2026
+Discrete Math CS 2050 Intro Discrete Math CS A 3 Spring 2026
+Computer Organization CS 2110 Computer Organiz&Program B 4 Spring 2026
+Objects and Design CS 2340 Objects and Design IP (3) Fall 2026
+Systems Still needed: 1 Class in CS 2200
+Theory Still needed: 1 Class in CS 3510 or 3511
+Intelligence Thread
+Core Still needed: 1 Class in CS 3600
+Pick One Still needed: 1 Class in CS 4641 or 4644 or 4650
+People Thread
+Core Still needed: 1 Class in CS 3750 or PSYC 2015
+Mathematics
+Calculus MATH 1551 Differential Calculus A 2 Fall 2025
+MATH 1552 Integral Calculus B 4 Spring 2026
+Linear Algebra MATH 1554 Linear Algebra IP (4) Fall 2026
+Combinatorics Still needed: 1 Class in MATH 3012 or 3022
+Probability Still needed: 1 Class in MATH 3215 or 3670 or ISYE 3770
+Free Electives Still needed: 6 Credits in CS 4@
+In-progress and Preregistered Credits applied: 7 Classes applied: 2
+Course Title Grade Credits Term Repeated
+CS 2340 Objects and Design IP (3) Fall 2026
+MATH 1554 Linear Algebra IP (4) Fall 2026
+Notes
+Description Created on Created by
+Fictional sample audit for demos. Student may not take CS 3511 (Honors) without permission. 09/01/2026 Advisor, Sample
+Legend
+Complete Not complete

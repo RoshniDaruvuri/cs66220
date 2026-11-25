@@ -2,10 +2,13 @@
 
     GET  /api/health  -> {"ok": true, "llm": <model or null>, "prereq_source": ..., "feed_updated": ...}
     POST /api/check   -> check_plan(...) result plus "summary" and "summary_source"
+    POST /api/audit   -> parse a DegreeWorks audit: raw PDF bytes (Content-Type: application/pdf)
+                         or {"text": "<copied audit page>"}. Nothing is stored on the server.
+    POST /api/suggest -> next term's courses picked from an imported audit (see suggest.py)
 
 POST body::
 
-    {"plan": ["CS 3510", "CS 2110"], "completed": ["CS 1332"] | {"CS 1332": "B"},
+    {"plan": ["CS 3510", "CS 2110"], "completed": ["CS 1332"] | {"CS 1332": "B"}, "in_progress": ["CS 2050"],
      "credit_limit": 18, "blocked": ["F", "MW 0800-0930"] | [{"days": [4], "start": 0, "end": 1440}],
      "summarize": true}
 
@@ -21,12 +24,16 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Optional
 
+from .audit import extract_text, parse_audit
 from .check import Block, Catalog, check_plan, fallback_summary, parse_block, summarize
 from .llm import LLMClient
+from .suggest import suggest_courses
 from .tier2 import complete_plan, match_requirements
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
 MAX_BODY = 64 * 1024
+MAX_AUDIT = 5 * 1024 * 1024
+MAX_SUGGEST = 512 * 1024  # carries the browser's list of supported courses
 MAX_PLAN = 8
 
 
@@ -42,11 +49,20 @@ def parse_request(body: dict) -> dict:
     completed = body.get("completed", [])
     if not isinstance(completed, (list, dict)):
         raise ValueError("'completed' must be a list of codes or a {code: grade} object.")
+    in_progress = body.get("in_progress", [])
+    if (not isinstance(in_progress, list) or len(in_progress) > 40
+            or not all(isinstance(c, str) and c.strip() for c in in_progress)):
+        raise ValueError("'in_progress' must be a list of course codes.")
     limit = body.get("credit_limit", 18)
     if limit is not None and (not isinstance(limit, (int, float)) or isinstance(limit, bool) or not 0 < limit <= 30):
         raise ValueError("'credit_limit' must be a number between 1 and 30, or null.")
+    return {"plan": plan, "completed": completed, "in_progress": in_progress, "credit_limit": limit,
+            "blocked": parse_blocks(body.get("blocked"))}
+
+
+def parse_blocks(raw) -> list[Block]:
     blocks: list[Block] = []
-    for b in body.get("blocked", []) or []:
+    for b in raw or []:
         if isinstance(b, str):
             blocks.append(parse_block(b))
         elif isinstance(b, dict):
@@ -59,12 +75,20 @@ def parse_request(body: dict) -> dict:
             blocks.append(Block(tuple(sorted(set(days))), start, end))
         else:
             raise ValueError("Each blocked time must be a string like 'F' or an object {days, start, end}.")
-    return {"plan": plan, "completed": completed, "credit_limit": limit, "blocked": blocks}
+    return blocks
+
+
+def _codes(body: dict, key: str, cap: int) -> list[str]:
+    v = body.get(key, [])
+    if not isinstance(v, list) or len(v) > cap or not all(isinstance(c, str) and c.strip() for c in v):
+        raise ValueError(f"'{key}' must be a list of course codes.")
+    return v
 
 
 class App:
-    def __init__(self, catalog: Catalog, client: Optional[LLMClient] = None, dist: Path = DIST):
+    def __init__(self, catalog: Catalog, client: Optional[LLMClient] = None, dist: Path = DIST, term: str = "202702"):
         self.catalog = catalog
+        self.term = term
         self.client = client
         self.dist = dist
         self._llm_lock = threading.Lock()
@@ -85,6 +109,52 @@ class App:
             except Exception as e:  # the deterministic result is still useful without the LLM
                 result["summary_error"] = f"{type(e).__name__}: {e}"
         return result
+
+    def audit(self, data: bytes, content_type: str) -> dict:
+        if "pdf" in content_type or data.startswith(b"%PDF"):
+            text = extract_text(data)
+        else:
+            body = json.loads(data)
+            if not isinstance(body, dict) or not isinstance(body.get("text"), str) or not body["text"].strip():
+                raise ValueError("Send a PDF, or JSON {\"text\": ...} with the copied audit page.")
+            text = body["text"]
+        result = parse_audit(text)
+        if not result["courses"] and not result["requirements"]:
+            raise ValueError("No DegreeWorks courses or requirements found. Upload the audit PDF, "
+                             "or select all on the audit page and paste it.")
+        return result
+
+    def suggest(self, body: dict) -> dict:
+        if not isinstance(body, dict):
+            raise ValueError("Body must be a JSON object.")
+        completed = body.get("completed", [])
+        if not isinstance(completed, (list, dict)) or len(completed) > 300:
+            raise ValueError("'completed' must be a list of codes or a {code: grade} object.")
+        registered = body.get("registered", [])
+        if not isinstance(registered, list) or len(registered) > 40 or not all(
+                isinstance(r, dict) and isinstance(r.get("course"), str) for r in registered):
+            raise ValueError("'registered' must be a list of {course, term} objects.")
+        reqs = body.get("requirements", [])
+        if not isinstance(reqs, list) or len(reqs) > 200 or not all(
+                isinstance(r, dict) and isinstance(r.get("courses", []), list) for r in reqs):
+            raise ValueError("'requirements' must be a list of {name, count, unit, courses} objects.")
+        notes = body.get("notes", [])
+        if not isinstance(notes, list) or not all(isinstance(n, str) for n in notes):
+            raise ValueError("'notes' must be a list of strings.")
+        def num(key, default, lo, hi):
+            v = body.get(key, default)
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:
+                raise ValueError(f"'{key}' must be a number between {lo} and {hi}.")
+            return v
+
+        available = body.get("available")
+        return suggest_courses(self.catalog, term=self.term, completed=completed,
+                               in_progress=_codes(body, "in_progress", 40), registered=registered,
+                               requirements=reqs, notes=notes,
+                               available=_codes(body, "available", 20000) if available is not None else None,
+                               blocked=parse_blocks(body.get("blocked")),
+                               target_credits=num("target_credits", 15, 1, 30), credit_limit=num("credit_limit", 18, 1, 30),
+                               max_courses=int(num("max_courses", 6, 1, 8)))
 
     def complete(self, body: dict) -> dict:
         if not isinstance(body, dict) or not isinstance(body.get("targets"), list) or not body["targets"]:
@@ -123,20 +193,26 @@ def make_handler(app: App):
 
         def do_POST(self):
             path = self.path.split("?")[0]
-            if path not in ("/api/check", "/api/complete"):
+            if path not in ("/api/check", "/api/complete", "/api/audit", "/api/suggest"):
                 return self._json(404, {"error": "Not found"})
+            cap = {"/api/audit": MAX_AUDIT, "/api/suggest": MAX_SUGGEST}.get(path, MAX_BODY)
             try:
                 length = int(self.headers.get("Content-Length") or 0)
             except ValueError:
                 length = -1
-            if not 0 < length <= MAX_BODY:
-                return self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE if length > MAX_BODY else 400,
+            if not 0 < length <= cap:
+                return self._json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE if length > cap else 400,
                                   {"error": "Request body missing or too large."})
             try:
+                if path == "/api/audit":
+                    return self._json(200, app.audit(self.rfile.read(length), self.headers.get("Content-Type") or ""))
                 body = json.loads(self.rfile.read(length))
-                return self._json(200, app.check(body) if path == "/api/check" else app.complete(body))
+                handler = {"/api/check": app.check, "/api/complete": app.complete, "/api/suggest": app.suggest}[path]
+                return self._json(200, handler(body))
             except (ValueError, json.JSONDecodeError) as e:
                 return self._json(400, {"error": str(e)})
+            except RuntimeError as e:  # e.g. pypdf not installed
+                return self._json(500, {"error": str(e)})
             except Exception as e:  # pragma: no cover - surfaced to the UI
                 self.log_error("check failed: %r", e)
                 return self._json(500, {"error": "Internal error while checking the plan."})

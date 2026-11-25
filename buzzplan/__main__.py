@@ -3,7 +3,7 @@
 Typical pipeline (see README):
   fetch -> bootstrap-reference (then hand-label) -> extract (per model) -> vote / summarize -> evaluate
 and for the app:
-  check  (one plan in the terminal)   serve  (frontend + /api/check)
+  check  (one plan in the terminal)   audit  (parse a DegreeWorks audit)   serve  (frontend + /api)
 """
 from __future__ import annotations
 
@@ -155,7 +155,8 @@ def cmd_check(args) -> None:
     for c in args.completed or []:
         code, _, grade = c.partition("=")
         completed[code] = grade or None
-    result = check_plan(catalog, args.plan, completed, args.credit_limit, [parse_block(b) for b in args.block or []])
+    result = check_plan(catalog, args.plan, completed, args.credit_limit, [parse_block(b) for b in args.block or []],
+                        in_progress=args.in_progress or [])
     if args.json:
         print(json.dumps(result, indent=2))
         return
@@ -180,11 +181,18 @@ def cmd_check(args) -> None:
         print("\n" + fallback_summary(result))
 
 
+def cmd_audit(args) -> None:
+    from .audit import extract_text, parse_audit, planning_record
+    data = Path(args.file).read_bytes()
+    result = parse_audit(extract_text(data) if data.startswith(b"%PDF") else data.decode("utf-8", "replace"))
+    print(json.dumps(result if args.full else planning_record(result), indent=2))
+
+
 def cmd_serve(args) -> None:
     from .llm import openai_available
     from .server import App, serve
     client = _client(args) if not args.no_llm and (openai_available() or args.base_url) else None
-    serve(App(_catalog(args), client), args.host, args.port)
+    serve(App(_catalog(args), client, term=args.term), args.host, args.port)
 
 
 # --------------------------------------------------------------------------- parser
@@ -261,11 +269,17 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("check", help="Check mode for one plan")
     p.add_argument("plan", nargs="+", help='course codes, e.g. "CS 3510" CS2110')
     p.add_argument("--completed", nargs="*", help='completed courses, optionally with grade: CS1332=B "CS 2050"')
+    p.add_argument("--in-progress", nargs="*", help="courses you're taking now; they count toward prerequisites")
     p.add_argument("--credit-limit", type=float, default=18)
     p.add_argument("--block", action="append", help="time you can't take class: 'F' or 'MW 0800-0930' (repeatable)")
     p.add_argument("--json", action="store_true", help="print the raw result")
     catalog_args(p)
     p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("audit", help="parse a DegreeWorks audit (PDF or copied text) into planning data")
+    p.add_argument("file", help="audit PDF, or a .txt of the copied audit page")
+    p.add_argument("--full", action="store_true", help="print every parsed field, not just the planning summary")
+    p.set_defaults(func=cmd_audit)
 
     p = sub.add_parser("serve", help="serve dist/ and the /api/check endpoint")
     p.add_argument("--host", default="127.0.0.1")
