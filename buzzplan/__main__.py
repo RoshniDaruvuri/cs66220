@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -33,10 +34,24 @@ def _client(args):
     return OpenAIClient(model=args.model, base_url=args.base_url)
 
 
+def load_env_file(path: Path = Path(__file__).resolve().parent.parent / ".env") -> None:
+    """Read KEY=VALUE lines from the project's .env (git-ignored) without overriding the real environment."""
+    if not path.is_file():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.removeprefix("export ").partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
+
+
 def _add_llm_args(p: argparse.ArgumentParser) -> None:
     from .llm import DEFAULT_MODEL
-    p.add_argument("--model", default=DEFAULT_MODEL, help=f"model name (default {DEFAULT_MODEL}; env BUZZPLAN_OPENAI_MODEL)")
-    p.add_argument("--base-url", default=None, help="OpenAI-compatible endpoint, e.g. http://localhost:11434/v1 for Ollama")
+    model = os.environ.get("BUZZPLAN_OPENAI_MODEL", DEFAULT_MODEL)
+    p.add_argument("--model", default=model, help=f"model or Azure deployment name (default {model}; env BUZZPLAN_OPENAI_MODEL)")
+    p.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL"),
+                   help="OpenAI-compatible endpoint, e.g. https://<resource>.services.ai.azure.com/openai/v1 (env OPENAI_BASE_URL)")
 
 
 def _prices(specs: list[str]) -> dict[str, tuple[float, float]]:
@@ -192,7 +207,8 @@ def cmd_serve(args) -> None:
     from .llm import openai_available
     from .server import App, serve
     client = _client(args) if not args.no_llm and (openai_available() or args.base_url) else None
-    serve(App(_catalog(args), client, term=args.term), args.host, args.port)
+    from .oscar import Oscar
+    serve(App(_catalog(args), client, term=args.term, oscar=None if args.no_oscar else Oscar(args.term)), args.host, args.port)
 
 
 # --------------------------------------------------------------------------- parser
@@ -284,12 +300,14 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("serve", help="serve dist/ and the /api/check endpoint")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--no-oscar", action="store_true", help="don't confirm planned courses in live OSCAR (timetable feed only)")
     catalog_args(p)
     p.set_defaults(func=cmd_serve)
     return ap
 
 
 def main(argv=None) -> None:
+    load_env_file()
     args = build_parser().parse_args(argv)
     args.func(args)
 

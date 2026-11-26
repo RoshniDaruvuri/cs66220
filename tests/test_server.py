@@ -52,3 +52,16 @@ def test_http_roundtrip(feed, tmp_path, monkeypatch):
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+def test_env_file_loader(tmp_path, monkeypatch):
+    from buzzplan.__main__ import load_env_file
+    env = tmp_path / ".env"
+    env.write_text("# comment\nOPENAI_BASE_URL='https://x.example/openai/v1'\nexport BUZZPLAN_TEST_A=1\nBUZZPLAN_TEST_B=keep\n")
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    monkeypatch.delenv("BUZZPLAN_TEST_A", raising=False)
+    monkeypatch.setenv("BUZZPLAN_TEST_B", "real")
+    load_env_file(env)
+    import os
+    assert os.environ["OPENAI_BASE_URL"] == "https://x.example/openai/v1" and os.environ["BUZZPLAN_TEST_A"] == "1"
+    assert os.environ["BUZZPLAN_TEST_B"] == "real"  # the real environment wins

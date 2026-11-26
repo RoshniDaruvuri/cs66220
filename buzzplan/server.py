@@ -5,6 +5,8 @@
     POST /api/audit   -> parse a DegreeWorks audit: raw PDF bytes (Content-Type: application/pdf)
                          or {"text": "<copied audit page>"}. Nothing is stored on the server.
     POST /api/suggest -> next term's courses picked from an imported audit (see suggest.py)
+    POST /api/recommend -> the same body plus {"interests": {goals, subjects, notes}}: themed course combos
+                         (see interests.py); the LLM picks among eligible courses only when a key is set
 
 POST body::
 
@@ -27,7 +29,9 @@ from typing import Optional
 from .audit import extract_text, parse_audit
 from .check import Block, Catalog, check_plan, fallback_summary, parse_block, summarize
 from .llm import LLMClient
-from .suggest import suggest_courses
+from .interests import clean_interests, recommend
+from .oscar import MAX_COURSES, Oscar, OscarUnavailable, offered_status, plan_with_oscar, summarize as oscar_summary
+from .suggest import suggest_courses, term_label
 from .tier2 import complete_plan, match_requirements
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
@@ -86,16 +90,19 @@ def _codes(body: dict, key: str, cap: int) -> list[str]:
 
 
 class App:
-    def __init__(self, catalog: Catalog, client: Optional[LLMClient] = None, dist: Path = DIST, term: str = "202702"):
+    def __init__(self, catalog: Catalog, client: Optional[LLMClient] = None, dist: Path = DIST, term: str = "202702",
+                 oscar: Optional[Oscar] = None):
         self.catalog = catalog
         self.term = term
         self.client = client
+        self.oscar = oscar  # live OSCAR checks of planned courses; None = timetable feed only
         self.dist = dist
         self._llm_lock = threading.Lock()
 
     def health(self) -> dict:
         return {"ok": True, "llm": self.client.name if self.client else None,
-                "prereq_source": self.catalog.prereq_source, "feed_updated": self.catalog.feed_updated}
+                "prereq_source": self.catalog.prereq_source, "feed_updated": self.catalog.feed_updated,
+                "oscar": self.oscar is not None}
 
     def check(self, body: dict) -> dict:
         args = parse_request(body)
@@ -124,7 +131,8 @@ class App:
                              "or select all on the audit page and paste it.")
         return result
 
-    def suggest(self, body: dict) -> dict:
+    def _plan_args(self, body: dict) -> dict:
+        """Validate the shared /api/suggest and /api/recommend body into PlanBuilder keyword arguments."""
         if not isinstance(body, dict):
             raise ValueError("Body must be a JSON object.")
         completed = body.get("completed", [])
@@ -141,6 +149,7 @@ class App:
         notes = body.get("notes", [])
         if not isinstance(notes, list) or not all(isinstance(n, str) for n in notes):
             raise ValueError("'notes' must be a list of strings.")
+
         def num(key, default, lo, hi):
             v = body.get(key, default)
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:
@@ -148,13 +157,49 @@ class App:
             return v
 
         available = body.get("available")
-        return suggest_courses(self.catalog, term=self.term, completed=completed,
-                               in_progress=_codes(body, "in_progress", 40), registered=registered,
-                               requirements=reqs, notes=notes,
-                               available=_codes(body, "available", 20000) if available is not None else None,
-                               blocked=parse_blocks(body.get("blocked")),
-                               target_credits=num("target_credits", 15, 1, 30), credit_limit=num("credit_limit", 18, 1, 30),
-                               max_courses=int(num("max_courses", 6, 1, 8)))
+        return {"term": self.term, "completed": completed, "in_progress": _codes(body, "in_progress", 40),
+                "registered": registered, "requirements": reqs, "notes": notes,
+                "available": _codes(body, "available", 20000) if available is not None else None,
+                "blocked": parse_blocks(body.get("blocked")), "target_credits": num("target_credits", 15, 1, 30),
+                "credit_limit": num("credit_limit", 18, 1, 30), "max_courses": int(num("max_courses", 6, 1, 8))}
+
+    def suggest(self, body: dict) -> dict:
+        args = self._plan_args(body)
+        return plan_with_oscar(lambda un, crns: suggest_courses(self.catalog, unavailable=un, cancelled_crns=crns, **args),
+                               self.catalog, self.oscar)
+
+    def recommend(self, body: dict) -> dict:
+        """Interest-based combos (LLM chooses among eligible courses; code re-checks), plus fastest progress.
+        Planned courses are then confirmed in OSCAR; anything it doesn't list is replaced."""
+        args = self._plan_args(body)
+        interests = clean_interests(body.get("interests"))
+
+        def run(unavailable, cancelled):
+            kw = {**args, "unavailable": unavailable, "cancelled_crns": cancelled}
+            if self.client is None:
+                return recommend(self.catalog, interests, None, **kw)
+            with self._llm_lock:
+                return recommend(self.catalog, interests, self.client, **kw)
+        return plan_with_oscar(run, self.catalog, self.oscar)
+
+    def offered(self, body: dict) -> dict:
+        """Which DegreeWorks course patterns have sections this term, from the timetable feed (instant, no network)."""
+        patterns = body.get("patterns") if isinstance(body, dict) else None
+        if not isinstance(patterns, list) or len(patterns) > 600 or not all(isinstance(p, str) and 0 < len(p) <= 20 for p in patterns):
+            raise ValueError("'patterns' must be a list of course codes such as \"CS 3510\" or \"CS 4XXX\".")
+        return {"term": term_label(self.term), "feed_updated": self.catalog.feed_updated,
+                "patterns": offered_status(self.catalog, dict.fromkeys(patterns))}
+
+    def live(self, body: dict) -> dict:
+        """Look courses up in OSCAR right now: sections, seats, waitlist."""
+        codes = _codes(body if isinstance(body, dict) else {}, "courses", MAX_COURSES)
+        if not codes:
+            raise ValueError(f"'courses' must list 1 to {MAX_COURSES} course codes.")
+        if self.oscar is None:
+            raise OscarUnavailable("Live OSCAR checks are turned off on this server (--no-oscar).")
+        rows, _ = self.oscar.sections(codes)
+        label = term_label(self.term)
+        return {"term": label, "courses": {c: oscar_summary(self.catalog, c, r, label) for c, r in rows.items()}}
 
     def complete(self, body: dict) -> dict:
         if not isinstance(body, dict) or not isinstance(body.get("targets"), list) or not body["targets"]:
@@ -193,9 +238,9 @@ def make_handler(app: App):
 
         def do_POST(self):
             path = self.path.split("?")[0]
-            if path not in ("/api/check", "/api/complete", "/api/audit", "/api/suggest"):
+            if path not in ("/api/check", "/api/complete", "/api/audit", "/api/suggest", "/api/recommend", "/api/offered", "/api/oscar"):
                 return self._json(404, {"error": "Not found"})
-            cap = {"/api/audit": MAX_AUDIT, "/api/suggest": MAX_SUGGEST}.get(path, MAX_BODY)
+            cap = {"/api/audit": MAX_AUDIT, "/api/suggest": MAX_SUGGEST, "/api/recommend": MAX_SUGGEST}.get(path, MAX_BODY)
             try:
                 length = int(self.headers.get("Content-Length") or 0)
             except ValueError:
@@ -207,10 +252,13 @@ def make_handler(app: App):
                 if path == "/api/audit":
                     return self._json(200, app.audit(self.rfile.read(length), self.headers.get("Content-Type") or ""))
                 body = json.loads(self.rfile.read(length))
-                handler = {"/api/check": app.check, "/api/complete": app.complete, "/api/suggest": app.suggest}[path]
+                handler = {"/api/check": app.check, "/api/complete": app.complete, "/api/suggest": app.suggest,
+                           "/api/recommend": app.recommend, "/api/offered": app.offered, "/api/oscar": app.live}[path]
                 return self._json(200, handler(body))
             except (ValueError, json.JSONDecodeError) as e:
                 return self._json(400, {"error": str(e)})
+            except OscarUnavailable as e:
+                return self._json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(e)})
             except RuntimeError as e:  # e.g. pypdf not installed
                 return self._json(500, {"error": str(e)})
             except Exception as e:  # pragma: no cover - surfaced to the UI
@@ -227,7 +275,8 @@ def make_handler(app: App):
 def serve(app: App, host: str = "127.0.0.1", port: int = 8000) -> None:
     httpd = ThreadingHTTPServer((host, port), make_handler(app))
     print(f"BuzzPlan on http://{host}:{port}  (prereqs: {app.catalog.prereq_source}; "
-          f"LLM summary: {app.client.name if app.client else 'off - set OPENAI_API_KEY'})")
+          f"LLM summary: {app.client.name if app.client else 'off - set OPENAI_API_KEY'}; "
+          f"live OSCAR check: {'on' if app.oscar else 'off'})")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

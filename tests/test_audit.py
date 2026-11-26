@@ -152,7 +152,7 @@ def test_suggest_fills_requirements_and_explains_gaps(feed):
     r = _suggest(feed, requirements=reqs)
     assert [p["course"] for p in r["picks"]] == ["A 1000", "L 2100"]  # A 1000 first: it unlocks C 3000
     why = {u["requirement"]: u["reason"] for u in r["unfilled"]}
-    assert "prerequisites not met" in why["Chain"] and "not offered" in why["Online"]
+    assert "prerequisites not met" in why["Chain"] and "only offered Online" in why["Online"]
 
 
 def test_suggest_uses_in_progress_and_skips_taken(feed):

@@ -38,8 +38,10 @@ Python package `buzzplan/` with two parts: the **prerequisite-extraction pipelin
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 export OPENAI_API_KEY=sk-...            # optional for Check mode, required for extraction
+# or put OPENAI_API_KEY / OPENAI_BASE_URL / BUZZPLAN_OPENAI_MODEL in .env (git-ignored); it's loaded automatically.
+# Azure OpenAI: OPENAI_BASE_URL=https://<resource>.services.ai.azure.com/openai/v1, model = deployment name
 export BUZZPLAN_OPENAI_MODEL=gpt-4.1-mini  # optional default model
-.venv/bin/python -m pytest -q            # 52 tests, no network or API key needed
+.venv/bin/python -m pytest -q            # 69 tests, no network or API key needed
 ```
 All commands are `python -m buzzplan [--term 202702] <command> --help`.
 
@@ -65,6 +67,27 @@ Saving an audit plans the next term automatically. The same flow is on **Plan fr
 4. A course is only added if a conflict-free section combination still fits the blocked times.
 
 The planner then ranks its usual 5 schedule options. A summary lists what each course fills and why every other rule wasn't planned this term: credit target, prerequisites, not offered, linked labs the calendar can't schedule, or an advisor note.
+
+### Checking against OSCAR
+DegreeWorks lists every course that *counts* toward a rule, whether or not it's taught next term, so some options can't actually be taken. BuzzPlan checks this in two places:
+- **Degree progress** marks each option against the Spring 2027 timetable (`POST /api/offered`, instant, no network): "not offered Spring 2027", "Online only", or "CS 4xxx · 42 offered". A rule with no offered option gets a "plan this for a later term" warning. The timetable is the GT Scheduler feed, a periodic scrape of OSCAR, so the date it was scraped is shown.
+- **Planned courses are confirmed live in OSCAR** ([oscar.py](buzzplan/oscar.py)). After `/api/suggest` or `/api/recommend` plans a term, the server looks each planned course up in OSCAR's public class search (no login, about 0.4 s per course, 3 sessions in parallel, cached 5 minutes). Then:
+  - A course that isn't listed, is listed only on another campus, or is full with a full waitlist is removed, and the plan is rebuilt without it. That can mean calling the LLM again.
+  - Sections OSCAR no longer lists are left out of the conflict check and the calendar.
+  - Each course shows live seats ("89 seats open across 3 sections", "Full · 44 waitlist spots left"). Full courses with waitlist room stay in the plan.
+  - Courses you're already registered for are kept, but flagged if OSCAR doesn't list them.
+  - If OSCAR can't be reached, the plan comes from the timetable and the summary says so.
+
+`POST /api/oscar {"courses": [...]}` (up to 16) returns the same live status for any courses. `serve --no-oscar` turns live checks off.
+
+### Course combos from interests
+On **Degree progress → What you're aiming for** (or **Add interests** in the plan summary), students pick career goals and subjects they enjoy and can add a free-text note. Planning then calls `POST /api/recommend` ([interests.py](buzzplan/interests.py)), which takes the `/api/suggest` body plus `{"interests": {"goals", "subjects", "notes"}}`:
+1. **Code decides eligibility.** `PlanBuilder` lists the courses that are eligible for each remaining requirement: offered, schedulable, prerequisites met, not ruled out by a note, not already taken.
+2. **The LLM only chooses.** It sees that menu (public titles and descriptions, at most 12 per requirement, best interest matches first), the interests and the credit target. It returns up to 3 themed combos through a strict JSON schema, with a reason per course.
+3. **Code re-checks every pick.** Each course must fill an open requirement, keep a conflict-free schedule and stay within the credit limit. Rejected courses are listed under "Suggested but removed", and the combo is topped up to the credit target.
+4. **Without an API key** or if the call fails, a keyword match over titles and descriptions builds a "Closest to your interests" combo instead.
+
+"Fastest degree progress" is always offered, and identical combos are merged. Choosing a combo loads it into the planner, which ranks its usual 5 schedule options. No grades or identifying audit data are sent to the model.
 
 Demo without a personal audit: paste [data/samples/fictional_bscs_audit.txt](data/samples/fictional_bscs_audit.txt), a fictional BS CS audit with 8 "Still needed" rules.
 
@@ -108,5 +131,7 @@ Expression nodes are `course` (`course`, `min_grade`, `concurrent`), `and`/`or` 
 - `extraction/prompts.py`, `extract.py`, `aggregate.py`: shared prompts and follow-up triggers, per-model runner, majority vote and anonymised summarizer
 - `evaluate.py`: metrics against the hand-labelled reference set
 - `audit.py`: DegreeWorks audit parser (PDF via pypdf, or copied text)
-- `suggest.py`: picks next term's courses from an audit
+- `suggest.py`: picks next term's courses from an audit (`PlanBuilder`)
+- `oscar.py`: live OSCAR section/seat lookups; replaces planned courses OSCAR doesn't list
+- `interests.py`: interest-based combos (LLM chooses among eligible courses; keyword fallback)
 - `check.py`, `server.py`, `__main__.py`: Check mode, HTTP API, CLI

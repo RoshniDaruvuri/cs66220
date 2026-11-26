@@ -78,6 +78,7 @@ class Offering:
     options: list[tuple[Section, ...]]  # registration units: a lecture plus one of each linked component
     gt_prereq_tree: object = None
     linked_components: bool = False
+    description: str = ""
 
 
 @dataclass(frozen=True)
@@ -146,6 +147,7 @@ class Catalog:
         self.feed_updated = feed.get("updatedAt")
         self.campus = campus
         self.offerings: dict[str, Offering] = {}
+        self.elsewhere: dict[str, list[str]] = {}  # offered this term, but only on other campuses (e.g. Online)
         caches = feed["caches"]
         for code, raw in feed["courses"].items():
             off = self._parse_course(prereq.normalize_code(code), raw, caches)
@@ -161,9 +163,11 @@ class Catalog:
     def _parse_course(self, code: str, raw: list, caches: dict) -> Optional[Offering]:
         title = html.unescape(raw[0] or "")
         sections: list[Section] = []
+        other: set[str] = set()
         for label, s in (raw[1] or {}).items():
             campus = html.unescape(caches["campuses"][s[4]]) if 0 <= s[4] < len(caches["campuses"]) else ""
             if self.campus and campus != self.campus:
+                other.add(campus.rstrip(" *"))
                 continue
             meetings = []
             for m in s[1] or []:
@@ -181,6 +185,8 @@ class Catalog:
             credits = float(s[2]) if isinstance(s[2], (int, float)) else 0.0
             sections.append(Section(code, label, str(s[0]), credits, stype.rstrip("*"), campus, tuple(meetings), instructors))
         if not sections:
+            if other:
+                self.elsewhere[code] = sorted(other - {""}) or ["another campus"]
             return None
         primary = [s for s in sections if s.credits > 0] or sections
         components = [s for s in sections if s not in primary]
@@ -195,7 +201,8 @@ class Catalog:
                 continue
             for combo in product(*by_type.values()):
                 options.append((lec, *combo))
-        return Offering(code, title, options, raw[2], linked_components=bool(components))
+        desc = html.unescape(raw[3]) if len(raw) > 3 and isinstance(raw[3], str) else ""
+        return Offering(code, title, options, raw[2], linked_components=bool(components), description=desc)
 
     @classmethod
     def load(cls, term: str = "202702", prereq_paths: Sequence[Path] = (), method: Optional[str] = None,
