@@ -6,3 +6,9 @@ __pycache__/
 # personal DegreeWorks audits
 *audit*.pdf
 data/private/
+# macOS metadata
+.DS_Store
+# presentation files edited outside git
+*.pptx
+# intermediate evaluation helper (bootstrapped from gt_scheduler; not a real method)
+data/extractions/gt_scheduler_method.jsonl
