@@ -41,7 +41,7 @@ export OPENAI_API_KEY=sk-...            # optional for Check mode, required for 
 # or put OPENAI_API_KEY / OPENAI_BASE_URL / BUZZPLAN_OPENAI_MODEL in .env (git-ignored); it's loaded automatically.
 # Azure OpenAI: OPENAI_BASE_URL=https://<resource>.services.ai.azure.com/openai/v1, model = deployment name
 export BUZZPLAN_OPENAI_MODEL=gpt-4.1-mini  # optional default model
-.venv/bin/python -m pytest -q            # 69 tests, no network or API key needed
+.venv/bin/python -m pytest -q            # 73 tests, no network or API key needed
 ```
 All commands are `python -m buzzplan [--term 202702] <command> --help`.
 
@@ -77,6 +77,8 @@ DegreeWorks lists every course that *counts* toward a rule, whether or not it's 
   - Each course shows live seats ("89 seats open across 3 sections", "Full · 44 waitlist spots left"). Full courses with waitlist room stay in the plan.
   - Courses you're already registered for are kept, but flagged if OSCAR doesn't list them.
   - If OSCAR can't be reached, the plan comes from the timetable and the summary says so.
+
+How often this matters: `python experiments/course_availability.py` counts undergraduate catalog courses with no Atlanta section next term (46% across 9 subjects, 39% for CS in Spring 2027; [results/course_availability.md](results/course_availability.md)).
 
 `POST /api/oscar {"courses": [...]}` (up to 16) returns the same live status for any courses. `serve --no-oscar` turns live checks off.
 
@@ -117,6 +119,19 @@ python -m buzzplan evaluate --verified-only --price gpt-4.1-mini=0.4,1.6 --show-
 ```
 `evaluate` reports, per method: exact match on the canonical AND/OR expression, course-level precision/recall (with and without min grade), multi-hop precision/recall on the transitive prerequisite set, tokens, latency and cost per course.
 
+### Experiment: 83 undergraduate CS courses (Spring 2027)
+```bash
+python -m buzzplan oscar-reference --docs data/documents/202702_cs_undergrad.jsonl --out data/reference/prereqs_cs_undergrad.jsonl
+python -m buzzplan extract --docs data/documents/202702_cs_undergrad.jsonl --method "gpt-4.1-mini 3-step (follow-up when flagged)" --out data/extractions/cs_undergrad/gpt-4.1-mini_conditional.jsonl
+python -m buzzplan extract --docs data/documents/202702_cs_undergrad.jsonl --always-followup --method "gpt-4.1-mini 3-step (always follow-up)" --out data/extractions/cs_undergrad/gpt-4.1-mini_always.jsonl
+python experiments/prereq_extraction.py      # -> results/prereq_extraction.{md,json}
+```
+- **The answer key** is OSCAR's official prerequisite table for each course, parsed by `oscar-reference`. That covers And/Or rows, parentheses (including rows that only open or close a group), test scores and AND-before-OR precedence. The parser refuses anything it can't read exactly.
+- **The answer key agrees with GT Scheduler's crawler on all 83 courses.** The two parsers were written independently, so this checks both.
+- **The no-follow-up variant reuses the default run.** It scores the default run's step-2 answer (`step2_prerequisites`, `usage_step2`) instead of calling the model again.
+
+[results/prereq_extraction.md](results/prereq_extraction.md) has the results.
+
 **Teammates on other providers** (Claude, Gemini, the RAG baseline, the multimodal variant) don't need this OpenAI client. Use the prompts in `buzzplan/extraction/prompts.py` (`PROMPT_VERSION` v1) and write one JSONL row per course to `data/extractions/<method>.jsonl`:
 ```json
 {"course": "CS 3510", "method": "claude-x", "prerequisites": {"type": "and", "children": [...]},
@@ -129,7 +144,7 @@ Expression nodes are `course` (`course`, `min_grade`, `concurrent`), `and`/`or` 
 - `sources.py`: cached fetchers for the GT catalog, OSCAR requisite tables and the GT Scheduler feed; builds the per-course source text
 - `llm.py`: OpenAI / OpenAI-compatible client with strict JSON-schema output and usage tracking
 - `extraction/prompts.py`, `extract.py`, `aggregate.py`: shared prompts and follow-up triggers, per-model runner, majority vote and anonymised summarizer
-- `evaluate.py`: metrics against the hand-labelled reference set
+- `evaluate.py`: metrics against the reference set; OSCAR prerequisite-table parser for the answer key
 - `audit.py`: DegreeWorks audit parser (PDF via pypdf, or copied text)
 - `suggest.py`: picks next term's courses from an audit (`PlanBuilder`)
 - `oscar.py`: live OSCAR section/seat lookups; replaces planned courses OSCAR doesn't list

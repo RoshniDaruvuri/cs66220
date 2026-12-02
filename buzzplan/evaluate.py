@@ -13,6 +13,7 @@ Metrics per method:
 from __future__ import annotations
 
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -134,6 +135,129 @@ def bootstrap_reference(courses: Iterable[str], out_path: Path, term: str = "202
                      "verified": False, "notes": "draft from GT Scheduler" if raw else "not in GT Scheduler feed; label by hand"})
     write_jsonl(Path(out_path), rows)
     return len(rows)
+
+
+class _PrereqRows(HTMLParser):
+    """Cells of each <tbody> row in OSCAR's "Catalog Prerequisites" table."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.rows: list[list[str]] = []
+        self._body = False
+        self._cell: Optional[list[str]] = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tbody":
+            self._body = True
+        elif tag == "tr" and self._body:
+            self.rows.append([])
+        elif tag == "td" and self._body:
+            self._cell = []
+
+    def handle_endtag(self, tag):
+        if tag == "tbody":
+            self._body = False
+        elif tag == "td" and self._cell is not None:
+            self.rows[-1].append(" ".join("".join(self._cell).split()))
+            self._cell = None
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell.append(data)
+
+
+# Subject names seen in OSCAR tables but not in the extraction prompt's hint list (the prompt is left unchanged
+# so results stay comparable across runs).
+_MORE_SUBJECTS = {"Civil and Environmental Engr": "CEE", "Serve, Learn, Sustain": "SLS"}
+
+
+def parse_oscar_prereq_table(page: str) -> object:
+    """OSCAR's prerequisite table -> expression. Rows are joined by their And/Or column, "(" and ")" group,
+    and AND binds tighter than OR (Banner's rule). Raises ValueError on anything it can't read exactly."""
+    from .extraction.prompts import SUBJECT_HINTS
+    subjects = {**SUBJECT_HINTS, **_MORE_SUBJECTS}
+    p = _PrereqRows()
+    p.feed(page)  # HTMLParser decodes &amp; etc.
+    tokens: list = []
+    for i, row in enumerate(p.rows):
+        if len(row) != 9:
+            raise ValueError(f"unexpected prerequisite row: {row}")
+        joiner, opens, test, score, subject, number, _level, grade, closes = row
+        if joiner:
+            if joiner.lower() not in ("and", "or"):
+                raise ValueError(f"row {i} has an unknown joiner: {row}")
+            tokens.append(joiner.lower())
+        elif tokens and tokens[-1] != "(" and (opens or test or subject):
+            raise ValueError(f"row {i} has no And/Or: {row}")
+        tokens += ["("] * opens.count("(")
+        if test:
+            tokens.append({"type": "test", "text": f"{test} {score}".strip()})
+        elif subject:
+            if subject not in subjects:
+                raise ValueError(f"unknown subject name {subject!r}")
+            tokens.append(prereq.course(f"{subjects[subject]} {number}", grade or None))
+        tokens += [")"] * closes.count(")")  # rows holding only "(" or ")" group the rows around them
+    if not tokens:
+        return None
+    # shunting-yard: operands and and/or with precedence and > or
+    out: list = []
+    ops: list[str] = []
+    prec = {"or": 1, "and": 2}
+
+    def reduce():
+        op = ops.pop()
+        if len(out) < 2:
+            raise ValueError("malformed prerequisite table")
+        b, a = out.pop(), out.pop()
+        out.append({"type": op, "children": [a, b]})
+    for t in tokens:
+        if isinstance(t, dict):
+            out.append(t)
+        elif t == "(":
+            ops.append(t)
+        elif t == ")":
+            while ops and ops[-1] != "(":
+                reduce()
+            if not ops:
+                raise ValueError("unbalanced parentheses")
+            ops.pop()
+        else:
+            while ops and ops[-1] != "(" and prec[ops[-1]] >= prec[t]:
+                reduce()
+            ops.append(t)
+    while ops:
+        if ops[-1] == "(":
+            raise ValueError("unbalanced parentheses")
+        reduce()
+    if len(out) != 1:
+        raise ValueError("malformed prerequisite table")
+    return prereq.canonicalize(out[0])
+
+
+def oscar_reference(courses: Iterable[str], out_path: Path, term: str = "202702") -> dict:
+    """Reference rows parsed from OSCAR's official prerequisite tables (cached under data/raw/oscar).
+
+    ``verified`` stays false: spot-check rows by hand, especially where GT Scheduler disagrees, then set it true."""
+    from .sources import RAW, load_oscar_requisites
+    feed = load_gt_scheduler(term)["courses"]
+    rows, stats = [], {"courses": 0, "unparsed": [], "differs_from_gt_scheduler": []}
+    for code in courses:
+        code = prereq.normalize_code(code)
+        load_oscar_requisites(code, term)  # make sure the page is cached
+        subject, number = code.split(" ")
+        page = (RAW / "oscar" / term / f"{subject}{number}_prerequisites.html").read_text()
+        try:
+            expr, note = parse_oscar_prereq_table(page), "parsed from OSCAR prerequisite table"
+        except ValueError as e:
+            expr, note = None, f"COULD NOT PARSE ({e}); label by hand"
+            stats["unparsed"].append(code)
+        gt = prereq.from_gt_scheduler(feed[code][2]) if code in feed else None
+        if prereq.canonical_key(gt) != prereq.canonical_key(expr):
+            stats["differs_from_gt_scheduler"].append(code)
+        rows.append({"course": code, "prerequisites": expr, "verified": False, "source": f"oscar:{term}", "notes": note})
+        stats["courses"] += 1
+    write_jsonl(Path(out_path), rows)
+    return stats
 
 
 def gt_scheduler_as_method(courses: Iterable[str], term: str = "202702") -> list[dict]:

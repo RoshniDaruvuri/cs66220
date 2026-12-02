@@ -1,7 +1,7 @@
 """Command line: ``python -m buzzplan <command> --help``.
 
 Typical pipeline (see README):
-  fetch -> bootstrap-reference (then hand-label) -> extract (per model) -> vote / summarize -> evaluate
+  fetch -> oscar-reference or bootstrap-reference (then hand-check) -> extract (per model) -> vote / summarize -> evaluate
 and for the app:
   check  (one plan in the terminal)   audit  (parse a DegreeWorks audit)   serve  (frontend + /api)
 """
@@ -139,6 +139,14 @@ def cmd_bootstrap(args) -> None:
     print(f"{n} rows -> {args.out}. Hand-check each against OSCAR and set \"verified\": true.")
 
 
+def cmd_oscar_reference(args) -> None:
+    from .evaluate import oscar_reference
+    courses = args.courses or [d["course"] for d in _load_docs(args)]
+    st = oscar_reference(courses, Path(args.out), args.term)
+    print(f"{st['courses']} rows -> {args.out}; could not parse: {st['unparsed'] or 'none'}; "
+          f"differ from GT Scheduler: {st['differs_from_gt_scheduler'] or 'none'}")
+
+
 def cmd_evaluate(args) -> None:
     from .evaluate import evaluate_files, format_table
     files = args.files or sorted(EXTRACTIONS.glob("*.jsonl"))
@@ -265,6 +273,11 @@ def build_parser() -> argparse.ArgumentParser:
     docs_args(p)
     p.add_argument("--out", default=str(REFERENCE))
     p.set_defaults(func=cmd_bootstrap)
+
+    p = sub.add_parser("oscar-reference", help="reference rows parsed from OSCAR's official prerequisite tables")
+    docs_args(p)
+    p.add_argument("--out", default=str(REFERENCE))
+    p.set_defaults(func=cmd_oscar_reference)
 
     p = sub.add_parser("evaluate", help="score extraction files against the reference set")
     p.add_argument("files", nargs="*", help="default: every data/extractions/*.jsonl")

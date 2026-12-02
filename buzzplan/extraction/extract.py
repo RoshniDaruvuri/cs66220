@@ -33,6 +33,9 @@ def extract_course(client: LLMClient, doc: dict, always_followup: bool = False) 
     messages += [{"role": "assistant", "content": json.dumps(step1)}, {"role": "user", "content": prompts.STEP2_PROMPT}]
     step2 = client.chat_json(messages, prompts.STEP2_SCHEMA, "prerequisites")
 
+    after_step2 = Usage(calls=client.usage.calls - before.calls, input_tokens=client.usage.input_tokens - before.input_tokens,
+                        output_tokens=client.usage.output_tokens - before.output_tokens,
+                        seconds=client.usage.seconds - before.seconds)  # cost of the no-follow-up ablation
     final_prereqs, coreqs, followup = step2["prerequisites"], step2["corequisites"], None
     questions = prompts.followup_questions(doc["text"], step2)
     if always_followup and not questions:
@@ -65,6 +68,7 @@ def extract_course(client: LLMClient, doc: dict, always_followup: bool = False) 
         "ambiguities": step2["ambiguities"],
         "followup": followup,
         "usage": used.as_dict(),
+        "usage_step2": after_step2.as_dict(),
         "error": None,
     }
 

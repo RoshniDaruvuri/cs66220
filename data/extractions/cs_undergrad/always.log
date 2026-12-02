@@ -1,0 +1,84 @@
+CS 1100: none
+CS 1301: none
+CS 1301R: none
+CS 1315: none
+CS 1315R: none
+CS 1331: CS 1301 (min C) OR CS 1315 (min C) OR CS 1321 (min C) OR CS 1371 (min C)
+CS 1331R: none
+CS 1332: CS 1322 (min C) OR CS 1331 (min C)
+CS 1332R: none
+CS 1371: none
+CS 1371R: none
+CS 2050: none
+CS 2050R: none
+CS 2110: CS 1331 (min C)
+CS 2200: (ECE 2020 (min C) AND ECE 2035 (min C)) OR CS 2110 (min C)
+CS 2261: CS 1331 (min C)
+CS 2316: CS 1301 (min D) OR CS 1315 (min D) OR CS 1371 (min D)
+CS 2316R: none
+CS 2340: CS 1332 (min C)
+CS 2698: none
+CS 2699: none
+CS 2701: none
+CS 2740: (MATH 1552 (min D) OR MATH 1X52 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X54 (min T))
+CS 2801: none
+CS 2803: none
+CS 3001: none
+CS 3210: CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)
+CS 3220: (CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)) AND ECE 2031 (min C)
+CS 3235: CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)
+CS 3237: CS 1301 (min C) OR CS 1315 (min C) OR CS 1371 (min C)
+CS 3251: CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)
+CS 3300: CS 2340 (min C)
+CS 3510: (CS 1332 (min C) OR MATH 3012 (min D) OR MATH 3022 (min D)) AND (CS 2050 (min C) OR CS 2051 (min C) OR MATH 2106 (min C))
+CS 3511: (CS 1332 (min C) OR MATH 3012 (min D) OR MATH 3022 (min D)) AND (CS 2050 (min C) OR CS 2051 (min C) OR MATH 2106 (min C))
+CS 3600: CS 1332 (min C)
+CS 3630: CS 1332 (min C)
+CS 3651: ECE 2031 (min C)
+CS 3744: none
+CS 3751: none
+CS 3790: none
+CS 3803: none
+CS 4117: CS 2200 (min C) OR ECE 2035 (min C) OR ECE 2036 (min C)
+CS 4210: CS 3210 (min C)
+CS 4238: CS 3210 (min C)
+CS 4239: CS 3235 (min C) OR CS 4235 (min C) OR CS 4725 (min C) OR MGT 4058 (min C)
+CS 4240: CS 1332 (min C) AND CS 2200 (min C)
+CS 4243: (CS 3235 (min C) AND CS 3237 (min C)) OR INTA 2040 (min D) OR INTA 3044 (min D) OR PUBP 3502 (min D)
+CS 4261: CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)
+CS 4262: CS 3251 (min C)
+CS 4263: none
+CS 4265: (CS 2110 (min C) OR CS 2261 (min C) OR CS 2340 (min C)) AND (CS 3510 (min C) OR CS 3511 (min C))
+CS 4271: CS 2110 (min C) OR ECE 2035 (min C) OR ECE 2036 (min C)
+CS 4290: CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)
+CS 4365: CS 3210 (min C) OR CS 4400 (min C)
+CS 4400: CS 1301 (min D) OR CS 1315 (min D) OR CS 1371 (min D)
+CS 4423: (CS 2200 (min D) OR ECE 3058 (min C)) AND CS 1332 (min C) AND CS 4400 (min C)
+CS 4440: CS 4400 (min C)
+CS 4455: CS 3451 (min C)
+CS 4470: (CS 3750 (min C) OR PSYC 3750 (min C)) AND CS 2340 (min C)
+CS 4472: none
+CS 4476: ((CS 2110 (min C) AND CS 3510 (min C)) OR (CS 2261 (min C) AND CS 3510 (min C)) OR (CS 3510 (min C) AND ECE 2020 (min C) AND ECE 2035 (min C)) OR CS 3511 (min C)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X54 (min T)) AND (MATH 2401 (min D) OR MATH 2411 (min D) OR MATH 24X1 (min T) OR MATH 2550 (min D) OR MATH 2551 (min D) OR MATH 2561 (min D) OR MATH 2605 (min D) OR MATH 2X51 (min T))
+CS 4510: (((ISYE 2028 (min D) OR ISYE 3030 (min D)) AND ISYE 2027 (min D)) OR CEE 3770 (min D) OR ISYE 3770 (min D) OR MATH 3215 (min D) OR MATH 3225 (min D) OR MATH 3235 (min D) OR MATH 3670 (min D) OR MATH 3770 (min D)) AND (CS 3510 (min C) OR CS 3511 (min C)) AND (MATH 3012 (min D) OR MATH 3022 (min D))
+CS 4540: (((ISYE 2028 (min D) OR ISYE 3030 (min D)) AND ISYE 2027 (min D)) OR CEE 3770 (min D) OR ISYE 3770 (min D) OR MATH 3215 (min D) OR MATH 3225 (min D) OR MATH 3235 (min D) OR MATH 3670 (min D) OR MATH 3770 (min D)) AND (CS 3510 (min C) OR CS 3511 (min C)) AND (MATH 3012 (min D) OR MATH 3022 (min D))
+CS 4590: none
+CS 4605: (ECE 2020 (min C) AND ECE 2035 (min C)) OR CS 2110 (min C) OR CS 2261 (min C)
+CS 4635: CS 3600 (min C)
+CS 4641: (CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))
+CS 4644: (CS 2110 (min D) OR CS 2261 (min D)) AND (CS 3510 (min D) OR CS 3511 (min D)) AND (MATH 2401 (min D) OR MATH 2411 (min D) OR MATH 24X1 (min D) OR MATH 2550 (min D) OR MATH 2551 (min D) OR MATH 2561 (min D) OR MATH 2605 (min D) OR MATH 2X51 (min D))
+CS 4649: CS 1332 (min C)
+CS 4650: (CS 3510 (min C) OR CS 3511 (min C)) AND (MATH 2401 (min D) OR MATH 24X1 (min T) OR MATH 2550 (min D) OR MATH 2551 (min D) OR MATH 2561 (min D) OR MATH 2X51 (min T))
+CS 4660: none
+CS 4675: CS 2200 (min C) OR ECE 3057 (min C) OR ECE 3058 (min C)
+CS 4698: none
+CS 4699: none
+CS 4711: CS 2340 (min C)
+CS 4723: (CS 3001 (min C) OR CS 4001 (min C) OR CS 4002 (min C) OR CS 4003 (min C) OR CS 4726 (min C) OR SLS 3110 (min C)) AND CS 2340 (min C)
+CS 4725: none
+CS 4742: CS 4741 (min C)
+CS 4803: none
+CS 4901: none
+CS 4902: none
+CS 4903: none
+CS 4980: none
+-> data/extractions/cs_undergrad/gpt-4.1-mini_always.jsonl  usage: {'calls': 249, 'input_tokens': 263999, 'output_tokens': 30408, 'seconds': 379.489}

@@ -1,0 +1,85 @@
+{
+  "term": "202702",
+  "feed_updated": "2026-11-04T15:03:51.961Z",
+  "subjects": [
+    {
+      "subject": "CS",
+      "courses": 135,
+      "offered_atlanta": 83,
+      "elsewhere_only": 2,
+      "not_offered": 52,
+      "pct_not_offered": 38.5
+    },
+    {
+      "subject": "MATH",
+      "courses": 68,
+      "offered_atlanta": 43,
+      "elsewhere_only": 0,
+      "not_offered": 25,
+      "pct_not_offered": 36.8
+    },
+    {
+      "subject": "ISYE",
+      "courses": 45,
+      "offered_atlanta": 30,
+      "elsewhere_only": 0,
+      "not_offered": 15,
+      "pct_not_offered": 33.3
+    },
+    {
+      "subject": "PSYC",
+      "courses": 60,
+      "offered_atlanta": 33,
+      "elsewhere_only": 1,
+      "not_offered": 27,
+      "pct_not_offered": 45.0
+    },
+    {
+      "subject": "PHYS",
+      "courses": 68,
+      "offered_atlanta": 37,
+      "elsewhere_only": 0,
+      "not_offered": 31,
+      "pct_not_offered": 45.6
+    },
+    {
+      "subject": "ECE",
+      "courses": 140,
+      "offered_atlanta": 72,
+      "elsewhere_only": 1,
+      "not_offered": 68,
+      "pct_not_offered": 48.6
+    },
+    {
+      "subject": "MGT",
+      "courses": 128,
+      "offered_atlanta": 71,
+      "elsewhere_only": 0,
+      "not_offered": 57,
+      "pct_not_offered": 44.5
+    },
+    {
+      "subject": "LMC",
+      "courses": 115,
+      "offered_atlanta": 51,
+      "elsewhere_only": 0,
+      "not_offered": 64,
+      "pct_not_offered": 55.7
+    },
+    {
+      "subject": "ECON",
+      "courses": 57,
+      "offered_atlanta": 22,
+      "elsewhere_only": 0,
+      "not_offered": 35,
+      "pct_not_offered": 61.4
+    }
+  ],
+  "total": {
+    "courses": 816,
+    "offered_atlanta": 442,
+    "elsewhere_only": 4,
+    "not_offered": 374,
+    "pct_not_offered": 45.8
+  }
+}

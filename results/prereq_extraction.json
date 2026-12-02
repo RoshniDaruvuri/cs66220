@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "courses": 83,
+    "with_prerequisites": 49,
+    "complexity_counts": {
+      "none": 34,
+      "flat AND / OR": 16,
+      "single course": 16,
+      "nested AND+OR": 17
+    },
+    "price_per_1m_tokens": [
+      0.4,
+      1.6
+    ]
+  },
+  "results": {
+    "GT Scheduler feed (no LLM)": {
+      "n_reference": 83,
+      "n_covered": 83,
+      "exact_match": 1.0,
+      "course_prf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "course_grade_prf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "multihop_closure_prf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "avg_tokens_in": 0.0,
+      "avg_tokens_out": 0.0,
+      "avg_seconds": 0.0,
+      "avg_llm_calls": 0.0,
+      "total_cost_usd": null,
+      "mismatches": [],
+      "cost_per_course_usd": 0.0,
+      "exact_by_complexity": {
+        "none": 1.0,
+        "flat AND / OR": 1.0,
+        "single course": 1.0,
+        "nested AND+OR": 1.0
+      },
+      "followup_rate": null,
+      "followup_changed": null,
+      "errors": 0
+    },
+    "gpt-4.1-mini, 2 steps (no follow-up)": {
+      "n_reference": 83,
+      "n_covered": 83,
+      "exact_match": 0.9759,
+      "course_prf": {
+        "precision": 1.0,
+        "recall": 0.9948,
+        "f1": 0.9974
+      },
+      "course_grade_prf": {
+        "precision": 1.0,
+        "recall": 0.9948,
+        "f1": 0.9974
+      },
+      "multihop_closure_prf": {
+        "precision": 1.0,
+        "recall": 0.9981,
+        "f1": 0.999
+      },
+      "avg_tokens_in": 1913.2,
+      "avg_tokens_out": 177.8,
+      "avg_seconds": 2.709,
+      "avg_llm_calls": 2.0,
+      "total_cost_usd": 0.0871,
+      "mismatches": [
+        {
+          "course": "CS 4239",
+          "predicted": "(CS 3235 (min C) AND CS 4235 (min C)) OR CS 4725 (min C) OR MGT 4058 (min C)",
+          "reference": "CS 3235 (min C) OR CS 4235 (min C) OR CS 4725 (min C) OR MGT 4058 (min C)"
+        },
+        {
+          "course": "CS 4641",
+          "predicted": "(CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))",
+          "reference": "(CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))"
+        }
+      ],
+      "cost_per_course_usd": 0.00105,
+      "exact_by_complexity": {
+        "none": 1.0,
+        "flat AND / OR": 0.9375,
+        "single course": 1.0,
+        "nested AND+OR": 0.9412
+      },
+      "followup_rate": 0.2892,
+      "followup_changed": 0,
+      "errors": 0
+    },
+    "gpt-4.1-mini, 3 steps (follow-up when flagged)": {
+      "n_reference": 83,
+      "n_covered": 83,
+      "exact_match": 0.9759,
+      "course_prf": {
+        "precision": 1.0,
+        "recall": 0.9948,
+        "f1": 0.9974
+      },
+      "course_grade_prf": {
+        "precision": 1.0,
+        "recall": 0.9948,
+        "f1": 0.9974
+      },
+      "multihop_closure_prf": {
+        "precision": 1.0,
+        "recall": 0.9981,
+        "f1": 0.999
+      },
+      "avg_tokens_in": 2338.0,
+      "avg_tokens_out": 282.1,
+      "avg_seconds": 3.552,
+      "avg_llm_calls": 2.29,
+      "total_cost_usd": 0.1151,
+      "mismatches": [
+        {
+          "course": "CS 4239",
+          "predicted": "(CS 3235 (min C) AND CS 4235 (min C)) OR CS 4725 (min C) OR MGT 4058 (min C)",
+          "reference": "CS 3235 (min C) OR CS 4235 (min C) OR CS 4725 (min C) OR MGT 4058 (min C)"
+        },
+        {
+          "course": "CS 4641",
+          "predicted": "(CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))",
+          "reference": "(CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))"
+        }
+      ],
+      "cost_per_course_usd": 0.00139,
+      "exact_by_complexity": {
+        "none": 1.0,
+        "flat AND / OR": 0.9375,
+        "single course": 1.0,
+        "nested AND+OR": 0.9412
+      },
+      "followup_rate": 0.2892,
+      "followup_changed": 0,
+      "errors": 0
+    },
+    "gpt-4.1-mini, 3 steps (always follow-up)": {
+      "n_reference": 83,
+      "n_covered": 83,
+      "exact_match": 0.9759,
+      "course_prf": {
+        "precision": 1.0,
+        "recall": 0.9948,
+        "f1": 0.9974
+      },
+      "course_grade_prf": {
+        "precision": 1.0,
+        "recall": 0.9948,
+        "f1": 0.9974
+      },
+      "multihop_closure_prf": {
+        "precision": 1.0,
+        "recall": 0.9981,
+        "f1": 0.999
+      },
+      "avg_tokens_in": 3180.7,
+      "avg_tokens_out": 366.4,
+      "avg_seconds": 4.572,
+      "avg_llm_calls": 3.0,
+      "total_cost_usd": 0.1543,
+      "mismatches": [
+        {
+          "course": "CS 4476",
+          "predicted": "((CS 2110 (min C) AND CS 3510 (min C)) OR (CS 2261 (min C) AND CS 3510 (min C)) OR (CS 3510 (min C) AND ECE 2020 (min C) AND ECE 2035 (min C)) OR CS 3511 (min C)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X54 (min T)) AND (MATH 2401 (min D) OR MATH 2411 (min D) OR MATH 24X1 (min T) OR MATH 2550 (min D) OR MATH 2551 (min D) OR MATH 2561 (min D) OR MATH 2605 (min D) OR MATH 2X51 (min T))",
+          "reference": "((ECE 2020 (min C) AND ECE 2035 (min C)) OR CS 2110 (min C) OR CS 2261 (min C)) AND (CS 3510 (min C) OR CS 3511 (min C)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X54 (min T)) AND (MATH 2401 (min D) OR MATH 2411 (min D) OR MATH 24X1 (min T) OR MATH 2550 (min D) OR MATH 2551 (min D) OR MATH 2561 (min D) OR MATH 2605 (min D) OR MATH 2X51 (min T))"
+        },
+        {
+          "course": "CS 4641",
+          "predicted": "(CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))",
+          "reference": "(CS 1332 (min C) OR ISYE 3133 (min C)) AND (MATH 1551 (min D) OR MATH 1X51 (min T)) AND (MATH 1553 (min D) OR MATH 1554 (min D) OR MATH 1564 (min D) OR MATH 1X53 (min T) OR MATH 1X54 (min T))"
+        }
+      ],
+      "cost_per_course_usd": 0.00186,
+      "exact_by_complexity": {
+        "none": 1.0,
+        "flat AND / OR": 1.0,
+        "single course": 1.0,
+        "nested AND+OR": 0.8824
+      },
+      "followup_rate": 1.0,
+      "followup_changed": 2,
+      "errors": 0
+    }
+  }
+}

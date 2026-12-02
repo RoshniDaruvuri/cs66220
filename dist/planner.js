@@ -2,14 +2,14 @@
 (function(root){
 'use strict';
 const definitions=[
- ['CS1332','CS 1332','Data Structures & Algorithms',3,'Computing','#6b9cc5',['CS 1331'],[[[0,2,4],600,650],[[1,3],660,735],[[0,2],840,915]]],
- ['CS2050','CS 2050','Introduction to Discrete Mathematics',3,'Computing','#a08ac2',['CS 1301'],[[[0,2,4],660,710],[[1,3],570,645],[[1,3],840,915]]],
- ['CS2110','CS 2110','Computer Organization & Programming',4,'Computing','#79a18a',['CS 1331'],[[[1,3],750,825],[[0,2,4],780,830],[[1,3],930,1005]]],
- ['MATH2550','MATH 2550','Introduction to Multivariable Calculus',2,'Math','#c4a45d',['MATH 1552'],[[[0,2],720,770],[[1,3],660,710],[[0,2],900,950]]],
- ['ENGL1102','ENGL 1102','English Composition II',3,'Humanities','#c28ba3',['ENGL 1101'],[[[1,3],570,645],[[0,2,4],840,890],[[1,3],840,915]]],
- ['APPH1040','APPH 1040','Scientific Foundations of Health',2,'Wellness','#67a8a5',[],[[[0,2],900,950],[[1,3],510,560],[[1,3],990,1040]]],
- ['CS2340','CS 2340','Objects & Design',3,'Computing','#8298c2',['CS 1332'],[[[0,2,4],540,590],[[1,3],750,825],[[0,2],960,1035]]],
- ['PSYC1101','PSYC 1101','General Psychology',3,'Social science','#c89778',[],[[[0,2,4],720,770],[[1,3],930,1005],[[0,2],570,645]]]
+ ['CS1332','CS 1332','Data Structures & Algorithms',3,'Computing','#051E39',['CS 1331'],[[[0,2,4],600,650],[[1,3],660,735],[[0,2],840,915]]],
+ ['CS2050','CS 2050','Introduction to Discrete Mathematics',3,'Computing','#660064',['CS 1301'],[[[0,2,4],660,710],[[1,3],570,645],[[1,3],840,915]]],
+ ['CS2110','CS 2110','Computer Organization & Programming',4,'Computing','#066034',['CS 1331'],[[[1,3],750,825],[[0,2,4],780,830],[[1,3],930,1005]]],
+ ['MATH2550','MATH 2550','Introduction to Multivariable Calculus',2,'Math','#B39051',['MATH 1552'],[[[0,2],720,770],[[1,3],660,710],[[0,2],900,950]]],
+ ['ENGL1102','ENGL 1102','English Composition II',3,'Humanities','#EAAA00',['ENGL 1101'],[[[1,3],570,645],[[0,2,4],840,890],[[1,3],840,915]]],
+ ['APPH1040','APPH 1040','Scientific Foundations of Health',2,'Wellness','#048A81',[],[[[0,2],900,950],[[1,3],510,560],[[1,3],990,1040]]],
+ ['CS2340','CS 2340','Objects & Design',3,'Computing','#BBE6F2',['CS 1332'],[[[0,2,4],540,590],[[1,3],750,825],[[0,2],960,1035]]],
+ ['PSYC1101','PSYC 1101','General Psychology',3,'Social science','#8F713D',[],[[[0,2,4],720,770],[[1,3],930,1005],[[0,2],570,645]]]
 ];
 const sampleCourses=definitions.map(([id,code,title,credits,area,color,prereqs,times])=>({id,code,title,credits,area,color,prereqs,sections:times.map(([days,start,end],i)=>({id:id+'-'+String.fromCharCode(65+i),courseId:id,code,title,credits,area,color,label:String.fromCharCode(65+i),instructor:'Illustrative section',location:'Sample location',meetings:[{days,start,end}]}))}));
 let courses=sampleCourses;
@@ -56,7 +56,7 @@ function decodeText(value){return String(value??'').replace(/&amp;/g,'&').replac
 function prereqText(tree){if(!tree||!tree.length&&!tree.id)return '';if(tree.id)return tree.id+(tree.grade?' (minimum '+tree.grade+')':'');if(Array.isArray(tree))return '('+tree.slice(1).map(prereqText).filter(Boolean).join(tree[0]==='or'?' OR ':' AND ')+')';return '';}
 function normalizeLiveTerm(data,termCode){
  if(data.version!==3||!data.courses||!data.caches?.periods)throw Error('This data format is not supported. No schedule data was replaced.');
- const cache=data.caches,palette=['#6b9cc5','#a08ac2','#79a18a','#c4a45d','#c28ba3','#67a8a5','#8298c2','#c89778'];
+ const cache=data.caches,palette=['#051E39','#660064','#066034','#B39051','#EAAA00','#048A81','#BBE6F2','#8F713D'];
  const list=Object.entries(data.courses).map(([code,raw],index)=>{
  const id=norm(code),sample=sampleCourses.find(c=>c.id===id),color=sample?.color||palette[index%palette.length];
  const all=Object.entries(raw[1]||{}),hasComponents=all.some(([,s])=>Number(s[2])===0),course={id,code,title:decodeText(raw[0]),credits:Math.max(0,...all.map(([,s])=>typeof s[2]==='number'?s[2]:0)),area:sample?.area||code.split(' ')[0],color,prereqs:[],prereqText:prereqText(raw[2]),description:decodeText(raw[3]),realData:true,termCode,sections:[],hasUnscheduled:false,needsComponentReview:hasComponents,omittedSectionCount:0,sourceSectionCount:all.length};
