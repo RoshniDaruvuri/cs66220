@@ -272,11 +272,20 @@ def make_handler(app: App):
     return Handler
 
 
-def serve(app: App, host: str = "127.0.0.1", port: int = 8000) -> None:
-    httpd = ThreadingHTTPServer((host, port), make_handler(app))
-    print(f"BuzzPlan on http://{host}:{port}  (prereqs: {app.catalog.prereq_source}; "
+def serve(app: App, host: str = "127.0.0.1", port: int = 8000, open_browser: bool = False) -> None:
+    try:
+        httpd = ThreadingHTTPServer((host, port), make_handler(app))
+    except OSError as e:
+        raise SystemExit(f"Can't start BuzzPlan on {host}:{port} ({e.strerror or e}). "
+                         f"Another program may be using that port: try --port {port + 1}.") from None
+    url = f"http://{host}:{port}"
+    print(f"BuzzPlan on {url}  (prereqs: {app.catalog.prereq_source}; "
           f"LLM summary: {app.client.name if app.client else 'off - set OPENAI_API_KEY'}; "
           f"live OSCAR check: {'on' if app.oscar else 'off'})")
+    print("Press Ctrl+C to stop.", flush=True)
+    if open_browser:
+        import webbrowser
+        threading.Timer(0.5, webbrowser.open, args=(url,)).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

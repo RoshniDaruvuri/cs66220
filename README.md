@@ -1,32 +1,101 @@
 # BuzzPlan
 
-Independent Georgia Tech schedule-planning prototype. Built as a static, responsive site: no install, framework or backend required.
+LLM-assisted course planning for Georgia Tech (Spring 2027 prototype). BuzzPlan builds conflict-free weekly schedules, checks a plan's prerequisites, imports a DegreeWorks audit to plan next term, suggests course combos that match a student's interests, and confirms planned courses against live OSCAR data. Code decides what is valid; the LLM only explains results and chooses among courses the code has already checked.
 
-## Run locally
-Serve `dist/` with any static HTTP server, for example `python3 -m http.server 8080 --directory dist`. Then open http://localhost:8080.
+## How to run
+
+### Requirements
+- **Python 3.9 or newer** (tested on 3.9 and 3.13). Check with `python3 --version`; install from [python.org](https://www.python.org/downloads/) if needed.
+- **macOS or Linux** use `run.sh`; **Windows** uses `run.bat`.
+- **Internet** on the first run, to install the three dependencies in `requirements.txt` (`openai`, `pypdf`, `pytest`). The Spring 2027 timetable, catalog and OSCAR prerequisite data are bundled under `data/raw/`, so the app runs offline after that. Only the live OSCAR seat check needs the internet, and it can be turned off with `--no-oscar`.
+- **An OpenAI API key is optional.** See [OpenAI key](#openai-key-optional) below.
+
+### Start the app
+From the project folder:
+
+```bash
+./run.sh          # macOS / Linux
+run.bat           # Windows (Command Prompt or double-click)
+```
+
+The first run creates a virtual environment in `.venv/` and installs the dependencies (about a minute). It then starts the BuzzPlan server at **http://127.0.0.1:8000** and opens it in your browser. Later runs start in a few seconds. Press **Ctrl+C** in the terminal to stop the server.
+
+If macOS or Linux says `permission denied`, run `bash run.sh` or make the script executable once with `chmod +x run.sh`.
+
+### Launcher options
+
+| Command | What it does |
+|---|---|
+| `./run.sh` | Start the web app and open it in the browser |
+| `./run.sh --port 8080` | Use another port (if 8000 is busy) |
+| `./run.sh --no-oscar` | Skip the live OSCAR seat check (fully offline) |
+| `./run.sh --no-llm` | Never call the LLM, even if a key is set |
+| `./run.sh --no-browser` | Start the server without opening a browser (macOS / Linux) |
+| `./run.sh test` | Run the test suite (73 tests, no network or API key needed) |
+| `./run.sh check "CS 3510" CS2200 --completed CS1331 CS1332=B --block F` | Check one plan in the terminal |
+| `./run.sh audit path/to/audit.pdf` | Parse a DegreeWorks audit in the terminal |
+| `./run.sh serve --help` | List every server option. Any other `python -m buzzplan` command works the same way |
+
+On Windows, replace `./run.sh` with `run.bat`.
+
+### OpenAI key (optional)
+Without a key every feature still works: plan summaries are rule-based, and interest-based combos come from a keyword match instead of the LLM. To turn the LLM on, create a file named `.env` in the project folder (it is git-ignored):
+
+```
+OPENAI_API_KEY=sk-...
+BUZZPLAN_OPENAI_MODEL=gpt-4.1-mini   # optional; this is the default
+```
+
+The key stays on the local server and is never sent to the browser. Azure OpenAI and other OpenAI-compatible endpoints also work; see [Setup](#setup) below.
+
+### A two-minute walkthrough
+1. **Schedule builder:** add a few courses and click **Find my best schedules**. The default sections are fictional demo data; to use the real timetable, click **Load Spring 2027 timetable** under **Data & sources**.
+2. Click **Check my plan** to verify prerequisites, availability, time conflicts and the credit limit.
+3. **Degree progress → Import audit:** paste the contents of [`data/samples/fictional_bscs_audit.txt`](data/samples/fictional_bscs_audit.txt) (a fictional audit), or drop a DegreeWorks PDF saved with *Save as PDF*. Review and save it, and BuzzPlan plans next term automatically.
+4. On **Degree progress → What you're aiming for**, pick goals and subjects you enjoy and save them. Planning next term then offers themed course combos alongside "Fastest degree progress".
+5. Click **Explore completion & threads** to see prerequisite status and AI & Cybersecurity and Privacy thread progress.
+
+### Manual setup (without the launcher)
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt        # Windows: .venv\Scripts\pip install -r requirements.txt
+.venv/bin/python -m buzzplan serve --open        # Windows: .venv\Scripts\python -m buzzplan serve --open
+```
+
+### Planner only (no Python packages)
+The schedule builder also runs as a static site: `python3 -m http.server 8080 --directory dist`, then open http://localhost:8080. **Check my plan**, audit import, next-term planning, interest combos and OSCAR checks need the BuzzPlan server above.
+
+### Troubleshooting
+- **"Can't start BuzzPlan on 127.0.0.1:8000 (Address already in use)":** another program is using the port. Run `./run.sh --port 8001`.
+- **"BuzzPlan needs Python 3.9 or newer":** install a newer Python, or point the launcher at one: `PYTHON=/path/to/python3 ./run.sh`.
+- **Planned courses say OSCAR couldn't be reached:** the plan falls back to the bundled timetable. Check your connection, or run with `--no-oscar`.
+- **Start over:** delete the `.venv/` folder and run the launcher again. Your saved plans live in the browser's local storage, not in the project folder.
 
 ## Features
-- Fictional demo sections are explicit and separate from real timetable snapshots.
 - Course selection, section swaps, weekly calendar, conflict and travel-buffer detection.
 - Ranked schedule alternatives honoring earliest/latest times and a free weekday.
-- Manual completed-course-code checklist import, with explicit review.
+- Check mode: deterministic prerequisite, availability, schedule and credit-limit checks, with an LLM-written summary.
+- DegreeWorks audit import (PDF or copied text) and automatic next-term planning from the "Still needed" requirements.
+- Interest-based course combos: the LLM chooses among courses the code has already verified.
+- Live OSCAR checks of planned courses: courses not offered are replaced, and open seats and waitlists are shown.
+- Prerequisite extraction pipeline and evaluation against OSCAR's official prerequisite tables.
 - Local saved schedules and time-zone-aware .ics export.
-- Optional browser fetch of Spring 2027 GT Scheduler's public CORS-enabled v3 feed.
 
 ## Data boundaries
-Default data is illustrative, not official or registration-ready. Optional feed: `https://gt-scheduler.github.io/crawler-v2/202702.json`. It is periodically refreshed, not live seats. Only Atlanta, fully timed weekday, fixed positive-credit sections are supported. Courses with separate zero-credit components are omitted conservatively because required associations are not reliably inferred. All prerequisites, restrictions, co-requisites, associated components, campus, date ranges, holidays and enrollment availability require official verification. Course Critique is linked for user research; historical grades/ratings are not automatically ingested. DegreeWorks is not authenticated or scraped; PDF parsing and official degree-audit logic are not implemented.
+Default sections are illustrative, not official or registration-ready. The real timetable is the GT Scheduler feed (`https://gt-scheduler.github.io/crawler-v2/202702.json`), a periodic scrape of OSCAR; planned courses are confirmed against live OSCAR when it can be reached. Only Atlanta, fully timed weekday, fixed positive-credit sections are supported. Courses with separate zero-credit components are omitted conservatively because required associations are not reliably inferred. Major/level/class restrictions, co-requisites, exam conflicts, holidays and shared-credit rules are not checked and require official verification. Course Critique is linked for user research; historical grades/ratings are not automatically ingested. DegreeWorks is never logged into or scraped: students import their own audit, it is parsed on the local server, and nothing is stored there. BuzzPlan is not an official degree audit.
 
 The scheduler searches at most 50,000 nodes; results are ranked heuristic matches, not guaranteed globally optimal schedules. Calendars use America/New_York; user-entered range applies to all events, with no holiday/exam exclusions.
 
 ## Files
-- `dist/index.html`: application shell
-- `dist/styles.css`: responsive styling
-- `dist/app.js`: UI, local persistence, dialogs
-- `dist/planner.js`: data adapters, scheduler, conflict analysis, parser and calendar export
+- `run.sh`, `run.bat`: launchers (setup, then start the app)
+- `buzzplan/`: Python package: server, Check mode, audit parser, planner, LLM pipeline (see [Modules](#modules))
+- `dist/`: the web app (`index.html`, `styles.css`, `app.js` UI, `planner.js` scheduler and calendar export, `tier2.js` completion and threads)
+- `data/`: bundled timetable, catalog and OSCAR data (`raw/`), extraction results, reference sets, thread groups and a sample audit
+- `experiments/`, `results/`: the prerequisite-extraction and course-availability experiments and their results
+- `tests/`: the test suite
 
-User data lives in browser localStorage (`buzzplan-v1`). The static site sends nothing to a backend; **Check my plan** sends your plan, completed-course codes and blocked times to the local BuzzPlan server (below), which forwards a compact check result to OpenAI only when an API key is configured. Fonts may be fetched from Google Fonts; the optional timetable is fetched only on request. Clearing browser storage removes local plans.
-
-To transfer to a future repository, copy `dist/` and this README. `.openai/hosting.json` is specific to the existing private Sites deployment and should not be copied into an unrelated new Site.
+User data lives in browser localStorage (`buzzplan-v1`). **Check my plan**, audit import and planning send your plan, completed-course codes and blocked times to the local BuzzPlan server, which forwards a compact, non-identifying summary to OpenAI only when an API key is configured. Fonts may be fetched from Google Fonts. Clearing browser storage removes local plans.
 
 ---
 

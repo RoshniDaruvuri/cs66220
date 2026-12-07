@@ -216,7 +216,8 @@ def cmd_serve(args) -> None:
     from .server import App, serve
     client = _client(args) if not args.no_llm and (openai_available() or args.base_url) else None
     from .oscar import Oscar
-    serve(App(_catalog(args), client, term=args.term, oscar=None if args.no_oscar else Oscar(args.term)), args.host, args.port)
+    serve(App(_catalog(args), client, term=args.term, oscar=None if args.no_oscar else Oscar(args.term)), args.host, args.port,
+          open_browser=args.open)
 
 
 # --------------------------------------------------------------------------- parser
@@ -314,6 +315,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--no-oscar", action="store_true", help="don't confirm planned courses in live OSCAR (timetable feed only)")
+    p.add_argument("--open", action="store_true", help="open the app in the default web browser once the server is up")
     catalog_args(p)
     p.set_defaults(func=cmd_serve)
     return ap
