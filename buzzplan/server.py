@@ -5,6 +5,10 @@
     POST /api/audit   -> parse a DegreeWorks audit: raw PDF bytes (Content-Type: application/pdf)
                          or {"text": "<copied audit page>"}. Nothing is stored on the server.
     POST /api/suggest -> next term's courses picked from an imported audit (see suggest.py)
+    POST /api/chat    -> a reply plus vetted changes for the browser to apply (see chat.py)
+    POST /api/pathways -> semester-by-semester plans to finish the audit (see pathway.py)
+    POST /api/threads -> CS threads that fit a goal (see threads.py)
+    POST /api/overview -> a plain-English overview of one course (see overview.py)
     POST /api/recommend -> the same body plus {"interests": {goals, subjects, notes}}: themed course combos
                          (see interests.py); the LLM picks among eligible courses only when a key is set
 
@@ -27,11 +31,16 @@ from pathlib import Path
 from typing import Optional
 
 from .audit import extract_text, parse_audit
+from .chat import chat
 from .check import Block, Catalog, check_plan, fallback_summary, parse_block, summarize
 from .llm import LLMClient
+from .history import OfferingHistory
 from .interests import clean_interests, recommend
 from .oscar import MAX_COURSES, Oscar, OscarUnavailable, offered_status, plan_with_oscar, summarize as oscar_summary
+from .pathway import plan_pathways
 from .suggest import suggest_courses, term_label
+from .overview import course_overview
+from .threads import load_threads, recommend_threads
 from .tier2 import complete_plan, match_requirements
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
@@ -97,6 +106,7 @@ class App:
         self.client = client
         self.oscar = oscar  # live OSCAR checks of planned courses; None = timetable feed only
         self.dist = dist
+        self.history = OfferingHistory.load()  # when each course was taught before
         self._llm_lock = threading.Lock()
 
     def health(self) -> dict:
@@ -188,6 +198,51 @@ class App:
                 return recommend(self.catalog, interests, self.client, **kw)
         return plan_with_oscar(run, self.catalog, self.oscar)
 
+    def threads(self, body: dict) -> dict:
+        """Official CS threads that fit a goal, with the student's progress in each (see threads.py)."""
+        if not isinstance(body, dict):
+            raise ValueError("Body must be a JSON object.")
+        completed = body.get("completed", [])
+        if not isinstance(completed, (list, dict)) or len(completed) > 300:
+            raise ValueError("'completed' must be a list of codes or a {code: grade} object.")
+        kw = {"goal_text": body.get("goal_text", ""), "completed": completed, "in_progress": _codes(body, "in_progress", 40)}
+        if self.client is None:
+            return recommend_threads(self.catalog, body.get("interests"), **kw)
+        with self._llm_lock:
+            return recommend_threads(self.catalog, body.get("interests"), client=self.client, **kw)
+
+    def overview(self, body: dict) -> dict:
+        """A plain-English overview of one course, from its catalog description (see overview.py)."""
+        code = body.get("course") if isinstance(body, dict) else None
+        if not isinstance(code, str) or not 0 < len(code) <= 12:
+            raise ValueError("'course' must be a course code such as \"CS 3510\".")
+        kw = {"threads": load_threads(), "term": self.term}
+        if self.client is None:
+            result = course_overview(self.catalog, code, **kw)
+        else:
+            with self._llm_lock:
+                result = course_overview(self.catalog, code, client=self.client, **kw)
+        return {**result, "past_offerings": self.history.pattern(result["course"])["label"]}
+
+    def pathways(self, body: dict) -> dict:
+        """Semester-by-semester plans until the audit's remaining requirements are done (see pathway.py)."""
+        args = self._plan_args(body)
+        args["first_term"], args["credits_per_term"] = args.pop("term"), args.pop("target_credits")
+        goal = body.get("graduation_term")
+        if goal is not None and not isinstance(goal, str):
+            raise ValueError("'graduation_term' must be text such as \"Spring 2028\".")
+        return plan_pathways(self.catalog, self.history, **args, graduation_term=goal or None,
+                             summers=bool(body.get("summers")), interests=clean_interests(body.get("interests")))
+
+    def chat(self, body: dict) -> dict:
+        """Answer a message about the plan and propose changes. The browser applies them (see chat.py)."""
+        args = self._plan_args(body)
+        args = {k: v for k, v in args.items() if k != "target_credits"}
+        if self.client is None:
+            return chat(self.catalog, body, None, **args)
+        with self._llm_lock:
+            return chat(self.catalog, body, self.client, **args)
+
     def offered(self, body: dict) -> dict:
         """Which DegreeWorks course patterns have sections this term, from the timetable feed (instant, no network)."""
         patterns = body.get("patterns") if isinstance(body, dict) else None
@@ -244,9 +299,9 @@ def make_handler(app: App):
 
         def do_POST(self):
             path = self.path.split("?")[0]
-            if path not in ("/api/check", "/api/complete", "/api/audit", "/api/suggest", "/api/recommend", "/api/offered", "/api/oscar"):
+            if path not in ("/api/check", "/api/complete", "/api/audit", "/api/suggest", "/api/recommend", "/api/offered", "/api/oscar", "/api/chat", "/api/pathways", "/api/threads", "/api/overview"):
                 return self._json(404, {"error": "Not found"})
-            cap = {"/api/audit": MAX_AUDIT, "/api/suggest": MAX_SUGGEST, "/api/recommend": MAX_SUGGEST}.get(path, MAX_BODY)
+            cap = {"/api/audit": MAX_AUDIT, "/api/suggest": MAX_SUGGEST, "/api/recommend": MAX_SUGGEST, "/api/chat": MAX_SUGGEST, "/api/pathways": MAX_SUGGEST}.get(path, MAX_BODY)
             try:
                 length = int(self.headers.get("Content-Length") or 0)
             except ValueError:
@@ -259,7 +314,8 @@ def make_handler(app: App):
                     return self._json(200, app.audit(self.rfile.read(length), self.headers.get("Content-Type") or ""))
                 body = json.loads(self.rfile.read(length))
                 handler = {"/api/check": app.check, "/api/complete": app.complete, "/api/suggest": app.suggest,
-                           "/api/recommend": app.recommend, "/api/offered": app.offered, "/api/oscar": app.live}[path]
+                           "/api/recommend": app.recommend, "/api/offered": app.offered, "/api/oscar": app.live, "/api/chat": app.chat, "/api/pathways": app.pathways,
+                           "/api/threads": app.threads, "/api/overview": app.overview}[path]
                 return self._json(200, handler(body))
             except (ValueError, json.JSONDecodeError) as e:
                 return self._json(400, {"error": str(e)})

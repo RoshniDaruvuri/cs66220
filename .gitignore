@@ -6,6 +6,8 @@ __pycache__/
 # personal DegreeWorks audits
 *audit*.pdf
 data/private/
+# fetched catalog pages and generated overviews
+data/cache/
 # macOS metadata
 .DS_Store
 # presentation files edited outside git

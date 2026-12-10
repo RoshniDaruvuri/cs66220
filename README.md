@@ -6,6 +6,9 @@ LLM-assisted course planning for Georgia Tech (Spring 2027 prototype). Code deci
 - **Check mode:** verify a plan's prerequisites, availability, time conflicts and credit limit, with a plain-language summary.
 - **DegreeWorks import:** load an audit (PDF or copied text) and plan next term from its "Still needed" requirements.
 - **Interest-based combos:** get themed course combos that match your goals and favorite subjects.
+- **Plan to the finish:** up to 3 semester-by-semester routes through your remaining requirements, with tradeoffs and how likely each course is to be offered.
+- **Threads and course overviews:** see which CS threads fit your goals, and read a plain-English overview of any course.
+- **Chat:** ask for changes ("swap the 8am class", "keep Fridays free") or explanations ("why is CS 3600 in my plan?").
 - **Live OSCAR checks:** replace planned courses that aren't offered, and show open seats and waitlists.
 - **Prerequisite extraction:** an LLM pipeline, evaluated against OSCAR's official prerequisite tables.
 
@@ -34,7 +37,7 @@ On Windows, replace `./run.sh` with `run.bat`.
 | `./run.sh --no-oscar` | Skip live OSCAR checks |
 | `./run.sh --no-llm` | Never call the LLM, even if a key is set |
 | `./run.sh --no-browser` | Start the server without opening a browser (macOS / Linux only) |
-| `./run.sh test` | Run the test suite (87 tests, no network or API key needed) |
+| `./run.sh test` | Run the test suite (234 tests, no network or API key needed) |
 | `./run.sh check ...` | Check one plan in the terminal ([example](#check-mode)) |
 | `./run.sh audit path/to/audit.pdf` | Parse a DegreeWorks audit in the terminal |
 | `./run.sh serve --help` | List every server option |
@@ -65,8 +68,10 @@ The schedule builder alone also runs as a static site with no Python packages: r
 1. **Schedule builder:** add a few courses and click **Find my best schedules**. The default sections are fictional demo data; to use the real timetable, click **Load Spring 2027 timetable** under **Data & sources**.
 2. Click **Check my plan** to verify prerequisites, availability, time conflicts and the credit limit.
 3. **Degree progress → Import audit:** paste the contents of [`data/samples/fictional_bscs_audit.txt`](data/samples/fictional_bscs_audit.txt) (a fictional BS CS audit with 8 "Still needed" rules), or drop a DegreeWorks PDF saved with *Save as PDF*. Review and save it, and BuzzPlan plans next term automatically.
-4. On **Degree progress → What you're aiming for**, pick goals and subjects you enjoy and save them. Planning next term then offers themed course combos alongside "Fastest degree progress".
-5. Click **Explore completion & threads** to see prerequisite status and AI & Cybersecurity and Privacy thread progress.
+4. On **Degree progress → What you're aiming for**, set your graduation term and workload, pick goals and subjects you enjoy, and save them. Planning next term then offers themed course combos alongside "Fastest degree progress".
+5. On **Degree progress**, click **Plan to the finish** to see routes to your graduation term, and **Compare threads** to match a goal to official CS threads. Click a course on your schedule, then **About this course**, for an overview.
+6. Click **Ask BuzzPlan** and try "swap my earliest class" or "why is CS 3510 in my plan?".
+7. Click **Explore completion & threads** to see prerequisite status and AI & Cybersecurity and Privacy thread progress.
 
 ## Troubleshooting
 - **`permission denied` on macOS or Linux:** run `bash run.sh`, or make the script executable once with `chmod +x run.sh`.
@@ -88,7 +93,9 @@ The schedule builder alone also runs as a static site with no Python packages: r
 
 **Where your data goes**
 - Plans live in browser localStorage (`buzzplan-v1`). Clearing browser storage removes them.
-- **Check my plan**, audit import and planning send your plan, completed-course codes and blocked times to the local server. It forwards a compact, non-identifying summary to OpenAI only when an API key is configured. Grades and identifying audit data are never sent to the model when it builds combos.
+- **Check my plan**, audit import, planning and chat send your plan, completed-course codes and blocked times to the local server. It forwards a compact, non-identifying summary to OpenAI only when an API key is configured. Grades and identifying audit data are never sent to the model when it builds combos.
+- With an API key, **Compare threads** sends your goal and interests to OpenAI, and course overviews send only public catalog text.
+- With an API key, chat sends your messages, plan, completed course codes and interests to OpenAI. It never sends grades or identifying audit data, unless you type them. Conversations are not saved.
 - BuzzPlan never logs into or scrapes DegreeWorks. You import your own audit, the local server parses it, and nothing is stored there. Your name, ID and GPA and staff names are never returned or saved.
 - Fonts may be fetched from Google Fonts.
 
@@ -135,6 +142,30 @@ On **Degree progress → What you're aiming for** (or **Add interests** in the p
 4. **Without an API key**, or if the call fails, a keyword match over titles and descriptions builds a "Closest to your interests" combo instead.
 
 "Fastest degree progress" is always offered, and identical combos are merged. Choosing a combo loads it into the planner.
+
+### Chat
+**Ask BuzzPlan** calls `POST /api/chat` ([chat.py](buzzplan/chat.py)). The LLM proposes; code decides:
+1. **Code gathers the facts:** the current schedule, remaining requirements with the courses the student is eligible for, every course the message names, and catalog courses on its topic, with section times, past offerings and whether each fits the week. Topic search ([retrieval.py](buzzplan/retrieval.py)) is BM25 ranking over catalog titles and descriptions, plus a table of common terms ("NLP" → "natural language"). It uses no embeddings. Replies list the catalog courses they drew on.
+2. **The LLM returns a reply and typed actions** through a strict JSON schema: move, add, remove or replace a course, change preferences, or re-plan the semester.
+3. **The server vets each action.** Courses that aren't offered, have unmet prerequisites, or are ruled out by an advisor note are refused with the reason. Course codes in the reply that aren't in the facts are flagged.
+4. **The browser applies what's left with the normal scheduler** ([chat.js](dist/chat.js)), keeping other classes where they are when it can. The result line (✓ or ✗) is written by code, so the LLM can't claim a change that didn't happen. The latest change can be undone.
+
+Without an API key, simple rules handle common requests and "why this course?". Chat changes one semester, points to **Plan to the finish** for later ones, and has no data on professors, difficulty or workload. Courses it adds are not checked live in OSCAR.
+
+### Plan to the finish
+**Degree progress → Plan to the finish** calls `POST /api/pathways` ([pathway.py](buzzplan/pathway.py)). No LLM is involved.
+- The first term uses the real timetable and the same rules as next-term planning.
+- Later terms follow prerequisite order and past offerings: 13 terms of GT Scheduler data, Fall 2022 to Fall 2026, summarized in `data/history/offerings.json` ([history.py](buzzplan/history.py)). Each course shows how likely it is to be offered. These are estimates, not schedules.
+- Courses needed only as prerequisites are added and labelled. Anything that can't be planned is listed with the reason.
+- Up to 3 routes are compared, such as fastest, lighter terms and best interest match. Summers are optional.
+- It covers what the audit still lists, not total graduation credits, shared-credit rules or minors.
+
+### Threads and course overviews
+**Compare threads** calls `POST /api/threads` ([threads.py](buzzplan/threads.py)). `data/threads.json` holds all 9 CS threads, taken from the 36 thread-pair pages in the Georgia Tech catalog on December 10, 2026. The LLM ranks them and explains the match. Code supplies the courses, progress and availability, and drops anything that isn't in the thread. Some requirements change with the pair, so check the linked official page.
+
+**About this course** calls `POST /api/overview` ([overview.py](buzzplan/overview.py)). The LLM rewrites the catalog description. Code writes prerequisites, related courses and threads, and removes statements the description doesn't support. BuzzPlan has no syllabi, so the overview says when the catalog doesn't describe the assignments. The checks match words, so an unsupported claim can still slip through.
+
+Without an API key, threads are matched by keyword and overviews use the catalog's own sentences.
 
 ### Checking against OSCAR
 DegreeWorks lists every course that *counts* toward a rule, whether or not it's taught next term. BuzzPlan checks this in two places:
@@ -212,20 +243,35 @@ python experiments/evaluation.py                # rerun everything; needs Node.j
 python experiments/evaluation.py --llm          # let the LLM choose the combos -> results/evaluation_llm.md (uses your API key)
 ```
 
+The chatbot is measured separately on 25 fixed messages ([results/chat_evaluation.md](results/chat_evaluation.md)): gpt-4.1-mini handled 22 to 24 of 25 as expected across runs, and the no-LLM rules 16 of 25. Rerun it with `python experiments/chat_evaluation.py`.
+
+| Other features | Result |
+|---|---|
+| Plan to the finish ([details](results/pathway_evaluation.md)) | 56 of 56 routes for the 20 students broke no rule |
+| Past offerings as a forecast, undergraduate CS | Fall 2026: 88% precision, 92% recall. Spring 2026: 93% and 89%. The method was adjusted after seeing these terms |
+| Topic search, 13 new queries ([details](results/retrieval_evaluation.md)) | precision@5 of 0.42, against 0.30 for the old keyword search (best possible 0.88) |
+| Thread advice, 12 goals ([details](results/thread_evaluation.md)) | Expected thread first: 12 of 12 with the LLM, 10 of 12 by keyword |
+
+The expected answers for search and threads were written by Claude, not by advisors.
+
 The students are synthetic, so this does not show whether people find the plans useful. The smaller labelled answer key, `data/reference/valid_courses_key.csv`, was labelled by Claude from OSCAR on December 10, 2026 (evidence in `valid_courses_oscar_evidence.json`). To confirm a row yourself, put your name in `checked_by` and rerun.
 
 ## Project layout
 - `run.sh`, `run.bat`: launchers (setup, then start the app)
-- `dist/`: the web app (`index.html`, `styles.css`, `app.js` UI, `planner.js` scheduler and calendar export, `tier2.js` completion and threads)
+- `dist/`: the web app (`index.html`, `styles.css`, `app.js` UI, `planner.js` scheduler and calendar export, `chat.js` chat panel, `advisor.js` routes, threads and overviews, `tier2.js` completion and threads)
 - `data/`: bundled timetable, catalog and OSCAR data (`raw/`), source documents, extraction results, reference sets, thread groups and a sample audit
-- `experiments/`, `results/`: the planning evaluation, the prerequisite-extraction and course-availability experiments, and their results
+- `experiments/`, `results/`: the planning, chatbot, pathway, search and thread evaluations, the prerequisite-extraction and course-availability experiments, and their results
 - `tests/`: the test suite
 - `buzzplan/`: the Python package
   - `server.py`, `__main__.py`: HTTP API and CLI
   - `check.py`: Check mode
   - `audit.py`: DegreeWorks audit parser (PDF via pypdf, or copied text)
   - `suggest.py`: picks next term's courses from an audit (`PlanBuilder`)
+  - `pathway.py`, `history.py`: routes to the finish, and when courses were taught before
+  - `threads.py`, `overview.py`: CS thread advice and course overviews
+  - `retrieval.py`: topic search over the catalog
   - `interests.py`: interest-based combos (LLM chooses among eligible courses; keyword fallback)
+  - `chat.py`: chat facts, action checks and the no-LLM rules
   - `oscar.py`: live OSCAR section/seat lookups; replaces planned courses OSCAR doesn't list
   - `tier2.py`: prerequisite graph analysis and thread-group matching
   - `prereq.py`: expression model, canonical form, evaluation against a transcript (min grades, OR, concurrent, `1X51` wildcards)

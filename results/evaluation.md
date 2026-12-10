@@ -102,32 +102,32 @@ Switching to the opposite interest changed the courses for 13 of 13 students, an
 
 ## 4. Performance
 
-Darwin arm64, Python 3.13.2. No LLM or network time. Loading the timetable takes 178 ms on the server (once) and 216 ms in the scheduler.
+Darwin arm64, Python 3.13.2. No LLM or network time. Loading the timetable takes 226 ms on the server (once) and 72 ms in the scheduler.
 
 | Courses to filter | Median ms | p95 ms |
 |---|---|---|
-| 50 | 11.83 | 59.02 |
-| 100 | 24.23 | 24.52 |
-| 200 | 32.04 | 34.19 |
-| 400 | 62.95 | 103.26 |
-| 800 | 116.67 | 294.94 |
-| 1604 | 208.1 | 448.97 |
+| 50 | 12.06 | 51.42 |
+| 100 | 24.5 | 24.7 |
+| 200 | 32.08 | 32.36 |
+| 400 | 63.15 | 67.47 |
+| 800 | 111.95 | 118.26 |
+| 1604 | 195.88 | 300.78 |
 
 | Courses to schedule | Median ms | p95 ms | Hit the 50,000-step cap |
 |---|---|---|---|
-| 2 | 0.07 | 0.27 | 0 of 40 |
-| 3 | 0.09 | 0.34 | 0 of 40 |
-| 4 | 0.16 | 0.93 | 0 of 40 |
-| 5 | 0.17 | 0.61 | 0 of 40 |
-| 6 | 0.29 | 11.88 | 1 of 40 |
-| 7 | 0.23 | 3.04 | 0 of 40 |
-| 8 | 0.24 | 3.28 | 0 of 40 |
+| 2 | 0.07 | 0.29 | 0 of 40 |
+| 3 | 0.09 | 0.32 | 0 of 40 |
+| 4 | 0.16 | 0.94 | 0 of 40 |
+| 5 | 0.18 | 0.65 | 0 of 40 |
+| 6 | 0.28 | 11.01 | 1 of 40 |
+| 7 | 0.22 | 2.9 | 0 of 40 |
+| 8 | 0.23 | 2.96 | 0 of 40 |
 
 | Students planned, start to finish | Median ms each | p95 ms | Total s |
 |---|---|---|---|
-| 20 | 29.86 | 64.11 | 0.68 |
-| 100 | 24.34 | 41.83 | 2.48 |
-| 500 | 24.08 | 50.1 | 12.31 |
+| 20 | 23.95 | 37.57 | 0.46 |
+| 100 | 23.33 | 38.83 | 2.28 |
+| 500 | 24.41 | 45.63 | 12.6 |
 
 ## Limits
 

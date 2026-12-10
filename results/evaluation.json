@@ -377,11 +377,11 @@
     "missed": 120,
     "missed_by_reason": {
       "directed study": {
-        "CS 4903": 20,
         "CS 4901": 20,
-        "CS 4698": 20,
-        "CS 4902": 20,
         "CS 4699": 20,
+        "CS 4698": 20,
+        "CS 4903": 20,
+        "CS 4902": 20,
         "CS 4980": 20
       },
       "linked lab or recitation": {},
@@ -504,82 +504,82 @@
     "filtering": [
       {
         "courses": 50,
-        "median_ms": 11.83,
-        "p95_ms": 59.02
+        "median_ms": 12.06,
+        "p95_ms": 51.42
       },
       {
         "courses": 100,
-        "median_ms": 24.23,
-        "p95_ms": 24.52
+        "median_ms": 24.5,
+        "p95_ms": 24.7
       },
       {
         "courses": 200,
-        "median_ms": 32.04,
-        "p95_ms": 34.19
+        "median_ms": 32.08,
+        "p95_ms": 32.36
       },
       {
         "courses": 400,
-        "median_ms": 62.95,
-        "p95_ms": 103.26
+        "median_ms": 63.15,
+        "p95_ms": 67.47
       },
       {
         "courses": 800,
-        "median_ms": 116.67,
-        "p95_ms": 294.94
+        "median_ms": 111.95,
+        "p95_ms": 118.26
       },
       {
         "courses": 1604,
-        "median_ms": 208.1,
-        "p95_ms": 448.97
+        "median_ms": 195.88,
+        "p95_ms": 300.78
       }
     ],
     "scheduling": [
       {
         "courses": 2,
         "median_ms": 0.07,
-        "p95_ms": 0.27,
+        "p95_ms": 0.29,
         "hit_search_cap": 0,
         "samples": 40
       },
       {
         "courses": 3,
         "median_ms": 0.09,
-        "p95_ms": 0.34,
+        "p95_ms": 0.32,
         "hit_search_cap": 0,
         "samples": 40
       },
       {
         "courses": 4,
         "median_ms": 0.16,
-        "p95_ms": 0.93,
+        "p95_ms": 0.94,
         "hit_search_cap": 0,
         "samples": 40
       },
       {
         "courses": 5,
-        "median_ms": 0.17,
-        "p95_ms": 0.61,
+        "median_ms": 0.18,
+        "p95_ms": 0.65,
         "hit_search_cap": 0,
         "samples": 40
       },
       {
         "courses": 6,
-        "median_ms": 0.29,
-        "p95_ms": 11.88,
+        "median_ms": 0.28,
+        "p95_ms": 11.01,
         "hit_search_cap": 1,
         "samples": 40
       },
       {
         "courses": 7,
-        "median_ms": 0.23,
-        "p95_ms": 3.04,
+        "median_ms": 0.22,
+        "p95_ms": 2.9,
         "hit_search_cap": 0,
         "samples": 40
       },
       {
         "courses": 8,
-        "median_ms": 0.24,
-        "p95_ms": 3.28,
+        "median_ms": 0.23,
+        "p95_ms": 2.96,
         "hit_search_cap": 0,
         "samples": 40
       }
@@ -587,28 +587,28 @@
     "end_to_end": [
       {
         "students": 20,
-        "median_ms": 29.86,
-        "p95_ms": 64.11,
-        "total_s": 0.68
+        "median_ms": 23.95,
+        "p95_ms": 37.57,
+        "total_s": 0.46
       },
       {
         "students": 100,
-        "median_ms": 24.34,
-        "p95_ms": 41.83,
-        "total_s": 2.48
+        "median_ms": 23.33,
+        "p95_ms": 38.83,
+        "total_s": 2.28
       },
       {
         "students": 500,
-        "median_ms": 24.08,
-        "p95_ms": 50.1,
-        "total_s": 12.31
+        "median_ms": 24.41,
+        "p95_ms": 45.63,
+        "total_s": 12.6
       }
     ],
     "catalog_load": {
-      "median_ms": 177.51,
-      "p95_ms": 296.71
+      "median_ms": 226.1,
+      "p95_ms": 327.43
     },
-    "browser_timetable_load_ms": 216.1,
+    "browser_timetable_load_ms": 72.0,
     "machine": "Darwin arm64, Python 3.13.2"
   }
 }

@@ -1,0 +1,4263 @@
+{
+ "summary": {
+  "development": {
+   "Old keyword search": {
+    "precision@5": 0.288,
+    "recall@10": 0.331,
+    "mrr": 0.468,
+    "relevant_share_of_results": 0.279,
+    "quiet_when_nothing_fits": "2 of 4",
+    "median_ms": 9.5
+   },
+   "BM25 without the alias table": {
+    "precision@5": 0.232,
+    "recall@10": 0.249,
+    "mrr": 0.433,
+    "relevant_share_of_results": 0.493,
+    "quiet_when_nothing_fits": "4 of 4",
+    "median_ms": 0.04
+   },
+   "BM25 (shipped)": {
+    "precision@5": 0.696,
+    "recall@10": 0.808,
+    "mrr": 0.98,
+    "relevant_share_of_results": 0.68,
+    "quiet_when_nothing_fits": "4 of 4",
+    "median_ms": 0.18
+   }
+  },
+  "held_out_1": {
+   "Old keyword search": {
+    "precision@5": 0.3,
+    "recall@10": 0.249,
+    "mrr": 0.521,
+    "relevant_share_of_results": 0.197,
+    "quiet_when_nothing_fits": "1 of 4",
+    "median_ms": 12.79
+   },
+   "BM25 without the alias table": {
+    "precision@5": 0.367,
+    "recall@10": 0.295,
+    "mrr": 0.521,
+    "relevant_share_of_results": 0.525,
+    "quiet_when_nothing_fits": "4 of 4",
+    "median_ms": 0.28
+   },
+   "BM25 (shipped)": {
+    "precision@5": 0.65,
+    "recall@10": 0.572,
+    "mrr": 0.875,
+    "relevant_share_of_results": 0.557,
+    "quiet_when_nothing_fits": "4 of 4",
+    "median_ms": 0.49
+   }
+  },
+  "held_out_2": {
+   "Old keyword search": {
+    "precision@5": 0.3,
+    "recall@10": 0.204,
+    "mrr": 0.5,
+    "relevant_share_of_results": 0.205,
+    "quiet_when_nothing_fits": "0 of 3",
+    "median_ms": 7.4
+   },
+   "BM25 without the alias table": {
+    "precision@5": 0.36,
+    "recall@10": 0.347,
+    "mrr": 0.55,
+    "relevant_share_of_results": 0.323,
+    "quiet_when_nothing_fits": "3 of 3",
+    "median_ms": 0.39
+   },
+   "BM25 (shipped)": {
+    "precision@5": 0.42,
+    "recall@10": 0.424,
+    "mrr": 0.67,
+    "relevant_share_of_results": 0.432,
+    "quiet_when_nothing_fits": "3 of 3",
+    "median_ms": 0.41
+   }
+  },
+  "held_out_1_first_run": {
+   "precision@5": 0.367,
+   "recall@10": 0.377,
+   "mrr": 0.476,
+   "relevant_share_of_results": 0.521,
+   "quiet_when_nothing_fits": "4 of 4"
+  }
+ },
+ "rows": {
+  "development": {
+   "Old keyword search": [
+    {
+     "kind": "topic",
+     "query": "which courses fit machine learning?",
+     "results": [
+      "CS 4641",
+      "ECE 4252",
+      "ECON 4161",
+      "ISYE 4600",
+      "MATH 3740",
+      "ME 4710",
+      "MGT 4452",
+      "MSE 4710",
+      "CS 4644",
+      "BMED 3211"
+     ],
+     "ms": 30.0959580054041,
+     "relevant": [
+      "CEE 3090",
+      "CS 3600",
+      "CS 4641",
+      "CS 4644",
+      "ECE 4252",
+      "ECON 4161",
+      "ISYE 4600",
+      "ISYE 4601",
+      "ISYE 4602",
+      "MATH 3740",
+      "ME 4710",
+      "MGT 4452",
+      "MSE 4710"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6923076923076923,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "classes about renewable energy",
+     "results": [
+      "ECE 4470",
+      "CEE 4360",
+      "ECE 3072",
+      "ECON 3300",
+      "CHBE 4759",
+      "CHEM 3700",
+      "CHEM 4113",
+      "CHEM 4759",
+      "ECE 3058",
+      "GT 4813"
+     ],
+     "ms": 7.044375000987202,
+     "relevant": [
+      "CEE 4360",
+      "CHEM 3700",
+      "ECE 3072",
+      "ECE 4470",
+      "ECON 3300"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "cybersecurity",
+     "results": [
+      "CS 4262",
+      "CS 4271",
+      "CS 4239",
+      "CS 3237",
+      "CS 4263",
+      "CS 4238",
+      "CS 4725",
+      "ECE 4156",
+      "PUBP 4725",
+      "AS 4420"
+     ],
+     "ms": 32.627458014758304,
+     "relevant": [
+      "CS 3235",
+      "CS 3237",
+      "CS 4117",
+      "CS 4238",
+      "CS 4239",
+      "CS 4243",
+      "CS 4262",
+      "CS 4263",
+      "CS 4271",
+      "CS 4725",
+      "ECE 4115",
+      "ECE 4117",
+      "ECE 4156",
+      "PUBP 4725"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6428571428571429,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "quantum computing",
+     "results": [
+      "PHYS 4782",
+      "CS 1100",
+      "CS 1301",
+      "CS 1301R",
+      "CS 1371",
+      "CS 2740",
+      "CS 3001",
+      "CS 4365",
+      "CS 4605",
+      "CS 4675"
+     ],
+     "ms": 7.0035000098869205,
+     "relevant": [
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "video games and computer graphics",
+     "results": [
+      "HTS 2087",
+      "CS 4455",
+      "ECON 2030",
+      "LMC 4710",
+      "LMC 4725",
+      "CEE 1070",
+      "ECON 4180",
+      "ID 2102",
+      "LMC 2410",
+      "AE 2221"
+     ],
+     "ms": 28.738833003444597,
+     "relevant": [
+      "CS 2261",
+      "CS 4455",
+      "ID 4316",
+      "LMC 2410",
+      "LMC 4710",
+      "LMC 4725"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.6666666666666666,
+     "mrr": 0.5
+    },
+    {
+     "kind": "career",
+     "query": "I want to be a UX designer after graduation",
+     "results": [
+      "ID 2320",
+      "ID 2401"
+     ],
+     "ms": 3.6965000035706908,
+     "relevant": [
+      "CS 3751",
+      "CS 4470",
+      "ID 2024",
+      "ID 2320",
+      "ID 3042",
+      "ID 3052",
+      "ID 3320",
+      "ID 3824",
+      "ID 4062",
+      "ID 4824",
+      "ISYE 4009",
+      "LMC 3705",
+      "LMC 3710",
+      "PSYC 3751"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.07142857142857142,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to start my own company",
+     "results": [
+      "COE 2701",
+      "CS 2701",
+      "MGT 4072"
+     ],
+     "ms": 6.643166998401284,
+     "relevant": [
+      "BC 4660",
+      "COE 2701",
+      "CS 2701",
+      "CS 4723",
+      "MGT 4072",
+      "MGT 4194",
+      "MGT 4667",
+      "MGT 4670"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.375,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to work as a quant trader",
+     "results": [
+      "BMED 3110",
+      "BMED 3610",
+      "CHEM 2216",
+      "CHEM 2216L",
+      "EAS 2655",
+      "MGT 2255",
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "ms": 6.602541980100796,
+     "relevant": [
+      "MGT 3076",
+      "MGT 3078",
+      "MGT 4067",
+      "MGT 4068"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "I'm hoping to become a doctor, which classes would help?",
+     "results": [],
+     "ms": 6.5453750139568,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1108",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 3756",
+      "BIOS 4440",
+      "BIOS 4520",
+      "BIOS 4565",
+      "BIOS 4570",
+      "BIOS 4651",
+      "BMED 3100",
+      "FREN 3551",
+      "HTS 2080",
+      "HTS 3087",
+      "PUBP 4630",
+      "SPAN 3064"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "I'd love a job at SpaceX designing rockets",
+     "results": [
+      "BIOS 4590",
+      "CS 4540",
+      "CS 4650",
+      "CS 4675",
+      "LMC 4602",
+      "LMC 4710",
+      "MGT 3300"
+     ],
+     "ms": 9.780124993994832,
+     "relevant": [
+      "AE 1355",
+      "AE 1601",
+      "AE 2355",
+      "AE 3330",
+      "AE 3355",
+      "AE 4321",
+      "AE 4322",
+      "AE 4355",
+      "AE 4361",
+      "AE 4451",
+      "AE 4532"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "what should I take for law school",
+     "results": [],
+     "ms": 0.06812499486841261,
+     "relevant": [
+      "BC 4803",
+      "ECON 4370",
+      "MGT 2106",
+      "PUBP 3000",
+      "PUBP 3016",
+      "PUBP 3610",
+      "PUBP 4609",
+      "PUBP 4630",
+      "PUBP 4640",
+      "PUBP 4652",
+      "PUBP 4823"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "data scientist electives",
+     "results": [
+      "CEE 3090",
+      "CHBE 4746",
+      "CP 4060",
+      "CS 1332",
+      "CS 2316",
+      "CS 4400",
+      "CS 4423",
+      "CS 4440",
+      "CX 4240",
+      "CX 4242"
+     ],
+     "ms": 6.477916002040729,
+     "relevant": [
+      "CEE 3090",
+      "CP 4060",
+      "CS 2316",
+      "CS 4641",
+      "CX 4240",
+      "CX 4242",
+      "ISYE 4031",
+      "ISYE 4034",
+      "ISYE 4600",
+      "ISYE 4602",
+      "MGT 4050",
+      "MGT 4655"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.4166666666666667,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "any NLP classes?",
+     "results": [
+      "CS 4650",
+      "LING 2100",
+      "LING 3100",
+      "LING 4100",
+      "PSYC 2760",
+      "SPAN 4160",
+      "SPAN 4170",
+      "CHIN 3401",
+      "CHIN 4032",
+      "ARBC 3002"
+     ],
+     "ms": 16.322625015163794,
+     "relevant": [
+      "CS 4650",
+      "LING 2100",
+      "LING 4100"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "HCI electives",
+     "results": [
+      "CS 3751",
+      "PSYC 3751",
+      "CS 4455",
+      "ID 4062",
+      "ISYE 4009",
+      "CS 4470",
+      "ID 3052",
+      "ID 3320",
+      "ID 4824",
+      "LMC 3710"
+     ],
+     "ms": 23.842375027015805,
+     "relevant": [
+      "CS 3751",
+      "CS 4470",
+      "CS 4472",
+      "CS 4605",
+      "ID 2320",
+      "ID 3052",
+      "ISYE 4009",
+      "LMC 3710",
+      "PSYC 3751"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "anything on OS stuff",
+     "results": [],
+     "ms": 7.416291977278888,
+     "relevant": [
+      "CS 2200",
+      "CS 3210",
+      "CS 4210",
+      "ECE 3058",
+      "ECE 4180"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "crypto classes like bitcoin",
+     "results": [
+      "CS 4265",
+      "MGT 4074",
+      "CS 4262",
+      "ECE 4156"
+     ],
+     "ms": 7.238417019834742,
+     "relevant": [
+      "CS 4265",
+      "MGT 4074"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "comp bio",
+     "results": [
+      "AE 1355",
+      "AE 2355",
+      "AE 3355",
+      "AE 4355",
+      "AE 4793",
+      "CEE 4793",
+      "CHBE 4793",
+      "CHEM 4485",
+      "CS 1100",
+      "CS 1301"
+     ],
+     "ms": 3.8631249917671084,
+     "relevant": [
+      "BIOS 3400",
+      "BIOS 4530",
+      "BMED 3211",
+      "BMED 3520",
+      "MATH 4755"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "easy stats class",
+     "results": [],
+     "ms": 6.4251250005327165,
+     "relevant": [
+      "BIOS 4401",
+      "BMED 2400",
+      "CEE 3770",
+      "ECE 3077",
+      "ECON 2250",
+      "ISYE 3030",
+      "ISYE 3770",
+      "MATH 3215",
+      "MATH 3236",
+      "MATH 3670",
+      "MATH 3740",
+      "MATH 4262",
+      "MGT 2250",
+      "MSE 3025",
+      "PSYC 2020",
+      "PUBP 3120"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "making computers understand human language",
+     "results": [
+      "LING 4100",
+      "CS 4650",
+      "MGT 3102",
+      "PSYC 2760",
+      "PSYC 4011",
+      "ARBC 1501",
+      "ARCH 4410",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 4440"
+     ],
+     "ms": 17.002290987875313,
+     "relevant": [
+      "CS 4650",
+      "LING 4100"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "teaching machines to recognize what is in a photo",
+     "results": [
+      "BIOS 4696",
+      "BIOS 4697",
+      "CETL 2000",
+      "CHEM 4696",
+      "NEUR 4697",
+      "PSYC 4696",
+      "PSYC 4697",
+      "ARBC 3002",
+      "ARBC 3501",
+      "CEE 3010"
+     ],
+     "ms": 13.531165983295068,
+     "relevant": [
+      "CS 4476",
+      "CS 4644",
+      "ECE 4271"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "how to stop hackers",
+     "results": [],
+     "ms": 6.601417000638321,
+     "relevant": [
+      "CS 3235",
+      "CS 3237",
+      "CS 4117",
+      "CS 4238",
+      "CS 4239",
+      "CS 4243",
+      "CS 4262",
+      "CS 4263",
+      "CS 4271",
+      "CS 4725",
+      "ECE 4115",
+      "ECE 4117",
+      "ECE 4156",
+      "PUBP 4725"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "why people buy the things they buy",
+     "results": [
+      "AS 3320",
+      "CS 3237",
+      "HTS 3010",
+      "ID 2320",
+      "INTA 3130",
+      "PSYC 2760"
+     ],
+     "ms": 6.558875000337139,
+     "relevant": [
+      "MGT 4331"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "budgeting my paycheck and saving for retirement",
+     "results": [
+      "ACCT 2102",
+      "MGT 3062",
+      "MGT 3078"
+     ],
+     "ms": 13.102041004458442,
+     "relevant": [
+      "GT 4100"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "how the brain stores what we learn",
+     "results": [
+      "CHIN 1501",
+      "CHIN 2501",
+      "CS 4641",
+      "CS 4644",
+      "ECE 4252",
+      "ECON 4161",
+      "ISYE 4600",
+      "ISYE 4601",
+      "KOR 4150",
+      "MATH 3740"
+     ],
+     "ms": 9.574083000188693,
+     "relevant": [
+      "CS 3790",
+      "NEUR 3001",
+      "NEUR 4300",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "making my own songs on a laptop",
+     "results": [
+      "ARCH 4410",
+      "CHBE 4601",
+      "INTA 4050",
+      "ISYE 4601",
+      "MUSI 2015",
+      "ACCT 2102",
+      "AS 3320",
+      "CHBE 4746",
+      "ECON 2030",
+      "ECON 4370"
+     ],
+     "ms": 9.502583008725196,
+     "relevant": [
+      "MUSI 2015",
+      "MUSI 2526",
+      "MUSI 4458",
+      "MUSI 4630"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.25,
+     "mrr": 0.2
+    },
+    {
+     "kind": "nothing",
+     "query": "underwater basket weaving",
+     "results": [],
+     "ms": 9.853249997831881,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "veterinary care for horses",
+     "results": [
+      "EAS 4101",
+      "ECON 4010",
+      "ECON 4510",
+      "MGT 3599",
+      "BC 2631",
+      "BMED 1000",
+      "BMED 4000",
+      "CHBE 4601",
+      "ECE 1100",
+      "GT 1000"
+     ],
+     "ms": 9.637000010116026,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "culinary school pastry baking",
+     "results": [],
+     "ms": 10.0575830147136,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "which professor gives the easiest A?",
+     "results": [
+      "ECON 4803",
+      "HTS 2823",
+      "HTS 3803",
+      "HTS 3813",
+      "MGT 4074",
+      "MGT 4803",
+      "MGT 4811",
+      "MGT 4833"
+     ],
+     "ms": 9.689500002423301,
+     "relevant": []
+    }
+   ],
+   "BM25 without the alias table": [
+    {
+     "kind": "topic",
+     "query": "which courses fit machine learning?",
+     "results": [
+      "ECON 4161",
+      "CS 4641",
+      "ECE 4252",
+      "ME 4710",
+      "MSE 4710",
+      "MGT 4452",
+      "ISYE 4600",
+      "MATH 3740",
+      "CS 3600",
+      "BMED 3211"
+     ],
+     "ms": 0.5819170037284493,
+     "relevant": [
+      "CEE 3090",
+      "CS 3600",
+      "CS 4641",
+      "CS 4644",
+      "ECE 4252",
+      "ECON 4161",
+      "ISYE 4600",
+      "ISYE 4601",
+      "ISYE 4602",
+      "MATH 3740",
+      "ME 4710",
+      "MGT 4452",
+      "MSE 4710"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6923076923076923,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "classes about renewable energy",
+     "results": [
+      "ECE 4470",
+      "CEE 4360",
+      "ECE 3072",
+      "ID 3301"
+     ],
+     "ms": 0.22950000129640102,
+     "relevant": [
+      "CEE 4360",
+      "CHEM 3700",
+      "ECE 3072",
+      "ECE 4470",
+      "ECON 3300"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.6,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "cybersecurity",
+     "results": [
+      "CS 3237",
+      "CS 4239",
+      "CS 4263",
+      "CS 4271"
+     ],
+     "ms": 0.038875004975125194,
+     "relevant": [
+      "CS 3235",
+      "CS 3237",
+      "CS 4117",
+      "CS 4238",
+      "CS 4239",
+      "CS 4243",
+      "CS 4262",
+      "CS 4263",
+      "CS 4271",
+      "CS 4725",
+      "ECE 4115",
+      "ECE 4117",
+      "ECE 4156",
+      "PUBP 4725"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.2857142857142857,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "quantum computing",
+     "results": [
+      "PHYS 4782",
+      "PHYS 4260"
+     ],
+     "ms": 0.8355420141015202,
+     "relevant": [
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "video games and computer graphics",
+     "results": [
+      "CS 4455",
+      "LMC 4710",
+      "LMC 3402",
+      "HTS 2087"
+     ],
+     "ms": 0.9215419995598495,
+     "relevant": [
+      "CS 2261",
+      "CS 4455",
+      "ID 4316",
+      "LMC 2410",
+      "LMC 4710",
+      "LMC 4725"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.3333333333333333,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to be a UX designer after graduation",
+     "results": [],
+     "ms": 0.9577919845469296,
+     "relevant": [
+      "CS 3751",
+      "CS 4470",
+      "ID 2024",
+      "ID 2320",
+      "ID 3042",
+      "ID 3052",
+      "ID 3320",
+      "ID 3824",
+      "ID 4062",
+      "ID 4824",
+      "ISYE 4009",
+      "LMC 3705",
+      "LMC 3710",
+      "PSYC 3751"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to start my own company",
+     "results": [
+      "MGT 3664",
+      "ECE 4053",
+      "ME 4702",
+      "ECON 4510"
+     ],
+     "ms": 0.0448749924544245,
+     "relevant": [
+      "BC 4660",
+      "COE 2701",
+      "CS 2701",
+      "CS 4723",
+      "MGT 4072",
+      "MGT 4194",
+      "MGT 4667",
+      "MGT 4670"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to work as a quant trader",
+     "results": [
+      "MGT 4067",
+      "MGT 4068",
+      "MGT 4056",
+      "ECON 2101",
+      "PUBP 4640"
+     ],
+     "ms": 0.06412499351426959,
+     "relevant": [
+      "MGT 3076",
+      "MGT 3078",
+      "MGT 4067",
+      "MGT 4068"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I'm hoping to become a doctor, which classes would help?",
+     "results": [],
+     "ms": 0.022292020730674267,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1108",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 3756",
+      "BIOS 4440",
+      "BIOS 4520",
+      "BIOS 4565",
+      "BIOS 4570",
+      "BIOS 4651",
+      "BMED 3100",
+      "FREN 3551",
+      "HTS 2080",
+      "HTS 3087",
+      "PUBP 4630",
+      "SPAN 3064"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "I'd love a job at SpaceX designing rockets",
+     "results": [
+      "AE 4451"
+     ],
+     "ms": 0.9209590207319707,
+     "relevant": [
+      "AE 1355",
+      "AE 1601",
+      "AE 2355",
+      "AE 3330",
+      "AE 3355",
+      "AE 4321",
+      "AE 4322",
+      "AE 4355",
+      "AE 4361",
+      "AE 4451",
+      "AE 4532"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.09090909090909091,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "what should I take for law school",
+     "results": [
+      "PUBP 3610",
+      "BC 4803",
+      "PUBP 4630",
+      "PUBP 4640"
+     ],
+     "ms": 0.22491600248031318,
+     "relevant": [
+      "BC 4803",
+      "ECON 4370",
+      "MGT 2106",
+      "PUBP 3000",
+      "PUBP 3016",
+      "PUBP 3610",
+      "PUBP 4609",
+      "PUBP 4630",
+      "PUBP 4640",
+      "PUBP 4652",
+      "PUBP 4823"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.36363636363636365,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "data scientist electives",
+     "results": [
+      "HTS 2101",
+      "EAS 4200"
+     ],
+     "ms": 0.2441669930703938,
+     "relevant": [
+      "CEE 3090",
+      "CP 4060",
+      "CS 2316",
+      "CS 4641",
+      "CX 4240",
+      "CX 4242",
+      "ISYE 4031",
+      "ISYE 4034",
+      "ISYE 4600",
+      "ISYE 4602",
+      "MGT 4050",
+      "MGT 4655"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "any NLP classes?",
+     "results": [],
+     "ms": 0.010791001841425896,
+     "relevant": [
+      "CS 4650",
+      "LING 2100",
+      "LING 4100"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "HCI electives",
+     "results": [],
+     "ms": 0.0077500008046627045,
+     "relevant": [
+      "CS 3751",
+      "CS 4470",
+      "CS 4472",
+      "CS 4605",
+      "ID 2320",
+      "ID 3052",
+      "ISYE 4009",
+      "LMC 3710",
+      "PSYC 3751"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "anything on OS stuff",
+     "results": [],
+     "ms": 0.01087499549612403,
+     "relevant": [
+      "CS 2200",
+      "CS 3210",
+      "CS 4210",
+      "ECE 3058",
+      "ECE 4180"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "crypto classes like bitcoin",
+     "results": [
+      "MGT 4074",
+      "CS 4265"
+     ],
+     "ms": 0.026958994567394257,
+     "relevant": [
+      "CS 4265",
+      "MGT 4074"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "comp bio",
+     "results": [
+      "EAS 4802",
+      "MSE 4335",
+      "CHBE 4530",
+      "BIOS 2301"
+     ],
+     "ms": 0.03404199378564954,
+     "relevant": [
+      "BIOS 3400",
+      "BIOS 4530",
+      "BMED 3211",
+      "BMED 3520",
+      "MATH 4755"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "easy stats class",
+     "results": [
+      "POL 2101",
+      "MGT 4029",
+      "POL 1101",
+      "PHYS 4262",
+      "CEE 3055",
+      "ECON 4180",
+      "CHEM 3411",
+      "BMED 3100",
+      "CHEM 4485",
+      "PHYS 4261"
+     ],
+     "ms": 0.21437500254251063,
+     "relevant": [
+      "BIOS 4401",
+      "BMED 2400",
+      "CEE 3770",
+      "ECE 3077",
+      "ECON 2250",
+      "ISYE 3030",
+      "ISYE 3770",
+      "MATH 3215",
+      "MATH 3236",
+      "MATH 3670",
+      "MATH 3740",
+      "MATH 4262",
+      "MGT 2250",
+      "MSE 3025",
+      "PSYC 2020",
+      "PUBP 3120"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "making computers understand human language",
+     "results": [
+      "PSYC 2760",
+      "CS 4650",
+      "LING 4100",
+      "MGT 3102",
+      "CS 2110"
+     ],
+     "ms": 1.3176669890526682,
+     "relevant": [
+      "CS 4650",
+      "LING 4100"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 0.5
+    },
+    {
+     "kind": "paraphrase",
+     "query": "teaching machines to recognize what is in a photo",
+     "results": [],
+     "ms": 0.20008301362395287,
+     "relevant": [
+      "CS 4476",
+      "CS 4644",
+      "ECE 4271"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "how to stop hackers",
+     "results": [],
+     "ms": 0.017416023183614016,
+     "relevant": [
+      "CS 3235",
+      "CS 3237",
+      "CS 4117",
+      "CS 4238",
+      "CS 4239",
+      "CS 4243",
+      "CS 4262",
+      "CS 4263",
+      "CS 4271",
+      "CS 4725",
+      "ECE 4115",
+      "ECE 4117",
+      "ECE 4156",
+      "PUBP 4725"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "why people buy the things they buy",
+     "results": [],
+     "ms": 0.015166995581239462,
+     "relevant": [
+      "MGT 4331"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "budgeting my paycheck and saving for retirement",
+     "results": [],
+     "ms": 0.03937497967854142,
+     "relevant": [
+      "GT 4100"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "how the brain stores what we learn",
+     "results": [
+      "CP 4510",
+      "NEUR 3003",
+      "NEUR 4300",
+      "NEUR 3010"
+     ],
+     "ms": 0.044832995627075434,
+     "relevant": [
+      "CS 3790",
+      "NEUR 3001",
+      "NEUR 4300",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.1111111111111111,
+     "mrr": 0.3333333333333333
+    },
+    {
+     "kind": "paraphrase",
+     "query": "making my own songs on a laptop",
+     "results": [
+      "MUSI 2015",
+      "MUSI 3630"
+     ],
+     "ms": 0.029667018679901958,
+     "relevant": [
+      "MUSI 2015",
+      "MUSI 2526",
+      "MUSI 4458",
+      "MUSI 4630"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.25,
+     "mrr": 1.0
+    },
+    {
+     "kind": "nothing",
+     "query": "underwater basket weaving",
+     "results": [],
+     "ms": 0.024334003683179617,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "veterinary care for horses",
+     "results": [],
+     "ms": 0.11654099216684699,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "culinary school pastry baking",
+     "results": [],
+     "ms": 0.064416992245242,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "which professor gives the easiest A?",
+     "results": [],
+     "ms": 0.010957999620586634,
+     "relevant": []
+    }
+   ],
+   "BM25 (shipped)": [
+    {
+     "kind": "topic",
+     "query": "which courses fit machine learning?",
+     "results": [
+      "CS 4644",
+      "ECON 4161",
+      "CS 4641",
+      "ECE 4252",
+      "MGT 4452",
+      "ME 4710",
+      "MSE 4710",
+      "ISYE 4600",
+      "MATH 3740",
+      "BMED 3211"
+     ],
+     "ms": 0.09366599260829389,
+     "relevant": [
+      "CEE 3090",
+      "CS 3600",
+      "CS 4641",
+      "CS 4644",
+      "ECE 4252",
+      "ECON 4161",
+      "ISYE 4600",
+      "ISYE 4601",
+      "ISYE 4602",
+      "MATH 3740",
+      "ME 4710",
+      "MGT 4452",
+      "MSE 4710"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6923076923076923,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "classes about renewable energy",
+     "results": [
+      "ECE 4470",
+      "CHEM 3700",
+      "ID 3301",
+      "ECE 3072",
+      "CEE 4360"
+     ],
+     "ms": 0.0770839978940785,
+     "relevant": [
+      "CEE 4360",
+      "CHEM 3700",
+      "ECE 3072",
+      "ECE 4470",
+      "ECON 3300"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.8,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "cybersecurity",
+     "results": [
+      "CS 4239",
+      "CS 4262",
+      "CS 4271",
+      "ECE 4115",
+      "CS 4238",
+      "CS 3237",
+      "CS 4263",
+      "CS 3235",
+      "CS 4725",
+      "PUBP 4725"
+     ],
+     "ms": 0.2168749924749136,
+     "relevant": [
+      "CS 3235",
+      "CS 3237",
+      "CS 4117",
+      "CS 4238",
+      "CS 4239",
+      "CS 4243",
+      "CS 4262",
+      "CS 4263",
+      "CS 4271",
+      "CS 4725",
+      "ECE 4115",
+      "ECE 4117",
+      "ECE 4156",
+      "PUBP 4725"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.7142857142857143,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "quantum computing",
+     "results": [
+      "PHYS 4782",
+      "PHYS 4260"
+     ],
+     "ms": 0.7925000099930912,
+     "relevant": [
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "video games and computer graphics",
+     "results": [
+      "CS 4455",
+      "HTS 2087",
+      "LMC 4710",
+      "ECON 4180",
+      "LMC 2410",
+      "LMC 4725",
+      "ECON 2030"
+     ],
+     "ms": 0.8691250113770366,
+     "relevant": [
+      "CS 2261",
+      "CS 4455",
+      "ID 4316",
+      "LMC 2410",
+      "LMC 4710",
+      "LMC 4725"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to be a UX designer after graduation",
+     "results": [
+      "PSYC 3751",
+      "CS 3751",
+      "ID 2320",
+      "ID 4824",
+      "LMC 3705",
+      "ID 3320",
+      "LMC 3710",
+      "CS 4470",
+      "ID 4062",
+      "ISYE 4009"
+     ],
+     "ms": 1.0813330009113997,
+     "relevant": [
+      "CS 3751",
+      "CS 4470",
+      "ID 2024",
+      "ID 2320",
+      "ID 3042",
+      "ID 3052",
+      "ID 3320",
+      "ID 3824",
+      "ID 4062",
+      "ID 4824",
+      "ISYE 4009",
+      "LMC 3705",
+      "LMC 3710",
+      "PSYC 3751"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.7142857142857143,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to start my own company",
+     "results": [
+      "MGT 4670",
+      "MGT 4667",
+      "MGT 4194",
+      "MGT 4072",
+      "COE 2701",
+      "CS 2701",
+      "BC 4660",
+      "ECE 3011",
+      "ECE 2002",
+      "CS 4723"
+     ],
+     "ms": 0.1016249880194664,
+     "relevant": [
+      "BC 4660",
+      "COE 2701",
+      "CS 2701",
+      "CS 4723",
+      "MGT 4072",
+      "MGT 4194",
+      "MGT 4667",
+      "MGT 4670"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to work as a quant trader",
+     "results": [
+      "MGT 4067",
+      "MGT 3076",
+      "MGT 3078",
+      "ISYE 4311",
+      "ECON 2101",
+      "BC 4660",
+      "MGT 4068",
+      "MGT 4056",
+      "PUBP 4640"
+     ],
+     "ms": 0.11591700604185462,
+     "relevant": [
+      "MGT 3076",
+      "MGT 3078",
+      "MGT 4067",
+      "MGT 4068"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I'm hoping to become a doctor, which classes would help?",
+     "results": [
+      "BMED 3100",
+      "LMC 3318",
+      "HTS 2080",
+      "BIOS 4418",
+      "BIOS 3755",
+      "BIOS 3756",
+      "BIOS 4100",
+      "CS 4711",
+      "BIOS 3753",
+      "BMED 3600"
+     ],
+     "ms": 0.7134999905247241,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1108",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 3756",
+      "BIOS 4440",
+      "BIOS 4520",
+      "BIOS 4565",
+      "BIOS 4570",
+      "BIOS 4651",
+      "BMED 3100",
+      "FREN 3551",
+      "HTS 2080",
+      "HTS 3087",
+      "PUBP 4630",
+      "SPAN 3064"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.3125,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I'd love a job at SpaceX designing rockets",
+     "results": [
+      "AE 4322",
+      "AE 4321",
+      "AE 4451",
+      "AE 4361",
+      "AE 1355",
+      "AE 2355",
+      "AE 3355",
+      "AE 4355",
+      "AE 4532"
+     ],
+     "ms": 0.9757079824339598,
+     "relevant": [
+      "AE 1355",
+      "AE 1601",
+      "AE 2355",
+      "AE 3330",
+      "AE 3355",
+      "AE 4321",
+      "AE 4322",
+      "AE 4355",
+      "AE 4361",
+      "AE 4451",
+      "AE 4532"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.8181818181818182,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "what should I take for law school",
+     "results": [
+      "PUBP 3610",
+      "PUBP 3016",
+      "PUBP 4609",
+      "PUBP 3000",
+      "MGT 2106",
+      "ECON 4370",
+      "PUBP 4440",
+      "BC 4803",
+      "PUBP 4630",
+      "PUBP 4640"
+     ],
+     "ms": 0.2763340016826987,
+     "relevant": [
+      "BC 4803",
+      "ECON 4370",
+      "MGT 2106",
+      "PUBP 3000",
+      "PUBP 3016",
+      "PUBP 3610",
+      "PUBP 4609",
+      "PUBP 4630",
+      "PUBP 4640",
+      "PUBP 4652",
+      "PUBP 4823"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.8181818181818182,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "data scientist electives",
+     "results": [
+      "CP 4060",
+      "ISYE 4602",
+      "CX 4242",
+      "MGT 4050",
+      "CEE 3090",
+      "CX 4240",
+      "MGT 4655",
+      "ME 4710",
+      "MSE 4710",
+      "ISYE 4034"
+     ],
+     "ms": 0.2691249828785658,
+     "relevant": [
+      "CEE 3090",
+      "CP 4060",
+      "CS 2316",
+      "CS 4641",
+      "CX 4240",
+      "CX 4242",
+      "ISYE 4031",
+      "ISYE 4034",
+      "ISYE 4600",
+      "ISYE 4602",
+      "MGT 4050",
+      "MGT 4655"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "any NLP classes?",
+     "results": [
+      "CS 4650",
+      "LING 2100",
+      "PSYC 2760",
+      "LING 4100"
+     ],
+     "ms": 0.06058401777409017,
+     "relevant": [
+      "CS 4650",
+      "LING 2100",
+      "LING 4100"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "HCI electives",
+     "results": [
+      "PSYC 3751",
+      "CS 3751",
+      "CS 4470",
+      "ID 4824",
+      "LMC 3710",
+      "ISYE 4009",
+      "ID 3320",
+      "ID 4062",
+      "ID 3042",
+      "ID 3052"
+     ],
+     "ms": 0.17120898701250553,
+     "relevant": [
+      "CS 3751",
+      "CS 4470",
+      "CS 4472",
+      "CS 4605",
+      "ID 2320",
+      "ID 3052",
+      "ISYE 4009",
+      "LMC 3710",
+      "PSYC 3751"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "anything on OS stuff",
+     "results": [
+      "CS 3210",
+      "CS 4210",
+      "ECE 4180",
+      "CS 3235",
+      "CS 2200",
+      "ECE 2035",
+      "ECE 3058"
+     ],
+     "ms": 0.06566700176335871,
+     "relevant": [
+      "CS 2200",
+      "CS 3210",
+      "CS 4210",
+      "ECE 3058",
+      "ECE 4180"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "crypto classes like bitcoin",
+     "results": [
+      "CS 4265",
+      "MGT 4074"
+     ],
+     "ms": 0.03995801671408117,
+     "relevant": [
+      "CS 4265",
+      "MGT 4074"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "comp bio",
+     "results": [
+      "BMED 3211",
+      "BIOS 3400",
+      "MATH 4755",
+      "BIOS 4530",
+      "CHEM 4521",
+      "BIOS 3600",
+      "BMED 3520"
+     ],
+     "ms": 0.09941600728780031,
+     "relevant": [
+      "BIOS 3400",
+      "BIOS 4530",
+      "BMED 3211",
+      "BMED 3520",
+      "MATH 4755"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "easy stats class",
+     "results": [
+      "MATH 3740",
+      "MATH 3215",
+      "PUBP 3120",
+      "MATH 3670",
+      "PSYC 2020",
+      "ECON 2250",
+      "MATH 3236",
+      "ISYE 3770",
+      "ECE 3077",
+      "CEE 3770"
+     ],
+     "ms": 0.503875024151057,
+     "relevant": [
+      "BIOS 4401",
+      "BMED 2400",
+      "CEE 3770",
+      "ECE 3077",
+      "ECON 2250",
+      "ISYE 3030",
+      "ISYE 3770",
+      "MATH 3215",
+      "MATH 3236",
+      "MATH 3670",
+      "MATH 3740",
+      "MATH 4262",
+      "MGT 2250",
+      "MSE 3025",
+      "PSYC 2020",
+      "PUBP 3120"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.625,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "making computers understand human language",
+     "results": [
+      "PSYC 2760",
+      "CS 4650",
+      "LING 4100",
+      "MGT 3102",
+      "CS 2110"
+     ],
+     "ms": 1.3130829902365804,
+     "relevant": [
+      "CS 4650",
+      "LING 4100"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 0.5
+    },
+    {
+     "kind": "paraphrase",
+     "query": "teaching machines to recognize what is in a photo",
+     "results": [
+      "CS 4476",
+      "LMC 3407",
+      "LMC 2730",
+      "CHEM 3700",
+      "MP 4750",
+      "NRE 4750",
+      "LMC 2720",
+      "ECE 4271",
+      "CP 4040"
+     ],
+     "ms": 0.2919160178862512,
+     "relevant": [
+      "CS 4476",
+      "CS 4644",
+      "ECE 4271"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "how to stop hackers",
+     "results": [
+      "CS 4239",
+      "CS 4262",
+      "CS 4271",
+      "ECE 4115",
+      "CS 4238",
+      "CS 3237",
+      "CS 4263",
+      "CS 3235",
+      "CS 4725",
+      "PUBP 4725"
+     ],
+     "ms": 0.21841700072400272,
+     "relevant": [
+      "CS 3235",
+      "CS 3237",
+      "CS 4117",
+      "CS 4238",
+      "CS 4239",
+      "CS 4243",
+      "CS 4262",
+      "CS 4263",
+      "CS 4271",
+      "CS 4725",
+      "ECE 4115",
+      "ECE 4117",
+      "ECE 4156",
+      "PUBP 4725"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.7142857142857143,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "why people buy the things they buy",
+     "results": [
+      "MGT 4331",
+      "MGT 4309",
+      "MGT 3313",
+      "MGT 4311",
+      "MGT 3310",
+      "MGT 4312",
+      "MGT 3300",
+      "MGT 4067",
+      "MGT 4345",
+      "ID 4833"
+     ],
+     "ms": 0.17695798305794597,
+     "relevant": [
+      "MGT 4331"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "budgeting my paycheck and saving for retirement",
+     "results": [
+      "GT 4100",
+      "MGT 3062",
+      "ACCT 2102",
+      "MGT 3078"
+     ],
+     "ms": 0.05020800745114684,
+     "relevant": [
+      "GT 4100"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "how the brain stores what we learn",
+     "results": [
+      "NEUR 4300",
+      "NEUR 3010",
+      "NEUR 3003",
+      "PSYC 4090",
+      "NEUR 3002",
+      "NEUR 2010L",
+      "NEUR 2010",
+      "NEUR 2000",
+      "NEUR 4001",
+      "NEUR 3001"
+     ],
+     "ms": 0.19574997713789344,
+     "relevant": [
+      "CS 3790",
+      "NEUR 3001",
+      "NEUR 4300",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.3333333333333333,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "making my own songs on a laptop",
+     "results": [
+      "MUSI 2015",
+      "MUSI 4630",
+      "MUSI 2526",
+      "CS 4590",
+      "MUSI 4459",
+      "MUSI 3630",
+      "MUSI 4677",
+      "MUSI 4458",
+      "MUSI 2013",
+      "MUSI 4706"
+     ],
+     "ms": 0.19941601203754544,
+     "relevant": [
+      "MUSI 2015",
+      "MUSI 2526",
+      "MUSI 4458",
+      "MUSI 4630"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "nothing",
+     "query": "underwater basket weaving",
+     "results": [],
+     "ms": 0.02070798655040562,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "veterinary care for horses",
+     "results": [],
+     "ms": 0.11566700413823128,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "culinary school pastry baking",
+     "results": [],
+     "ms": 0.0653750030323863,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "which professor gives the easiest A?",
+     "results": [],
+     "ms": 0.01158300437964499,
+     "relevant": []
+    }
+   ]
+  },
+  "held_out_1": {
+   "Old keyword search": [
+    {
+     "kind": "topic",
+     "query": "Looking for classes in cognitive psychology this semester.",
+     "results": [
+      "PSYC 3012",
+      "PSYC 4011",
+      "CS 3790",
+      "CS 4263",
+      "ECON 2030",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 2210",
+      "PSYC 2230",
+      "PSYC 2803"
+     ],
+     "ms": 10.618792002787814,
+     "relevant": [
+      "CS 3790",
+      "PHIL 3790",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "Can you find me quantum mechanics courses available?",
+     "results": [
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4142",
+      "PHYS 4782",
+      "AE 3610",
+      "CEE 3040",
+      "CHBE 3205",
+      "CHEM 3412",
+      "COE 3001",
+      "EAS 4200"
+     ],
+     "ms": 14.343999995617196,
+     "relevant": [
+      "CHEM 3412",
+      "MSE 3015",
+      "PHYS 2304",
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.5714285714285714,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "Where can I find courses on financial accounting?",
+     "results": [
+      "MGT 3000",
+      "ACCT 2101",
+      "MGT 4043",
+      "ACCT 2102",
+      "MGT 3062",
+      "MGT 3079",
+      "MGT 4015",
+      "MGT 4026",
+      "MGT 4029",
+      "MGT 4041"
+     ],
+     "ms": 13.69620900368318,
+     "relevant": [
+      "ACCT 2101",
+      "ACCT 2102",
+      "MGT 3000",
+      "MGT 4026",
+      "MGT 4029",
+      "MGT 4041",
+      "MGT 4043",
+      "MGT 4045",
+      "MGT 4910"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.7777777777777778,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "Help me find courses relevant for a mechanical engineer.",
+     "results": [
+      "ME 4182",
+      "ME 4901",
+      "CEE 3020",
+      "CHBE 4050",
+      "CHBE 4775",
+      "CHEM 4775",
+      "ME 4042",
+      "ME 4775",
+      "MSE 4105",
+      "MSE 4775"
+     ],
+     "ms": 13.717333000386134,
+     "relevant": [
+      "ME 1670",
+      "ME 2016",
+      "ME 2110",
+      "ME 2202",
+      "ME 3017",
+      "ME 3057",
+      "ME 3058",
+      "ME 3180",
+      "ME 3210",
+      "ME 3322",
+      "ME 3340",
+      "ME 3345",
+      "ME 4012",
+      "ME 4014",
+      "ME 4042",
+      "ME 4182",
+      "ME 4189",
+      "ME 4214",
+      "ME 4215",
+      "ME 4315",
+      "ME 4405",
+      "ME 4451",
+      "ME 4452"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.08695652173913043,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I'm aiming to be a marketing analyst, which courses are recommended?",
+     "results": [
+      "MGT 3300",
+      "MGT 3310",
+      "MGT 3313",
+      "MGT 4309",
+      "MGT 4311",
+      "MGT 4312",
+      "MGT 4345",
+      "BC 4270",
+      "ISYE 4515"
+     ],
+     "ms": 10.083666013088077,
+     "relevant": [
+      "MGT 3300",
+      "MGT 3310",
+      "MGT 3313",
+      "MGT 4050",
+      "MGT 4304",
+      "MGT 4309",
+      "MGT 4311",
+      "MGT 4312",
+      "MGT 4331",
+      "MGT 4345",
+      "MGT 4367"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6363636363636364,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "Show me the cheapest compsci classes this quarter.",
+     "results": [],
+     "ms": 12.821209005778655,
+     "relevant": [
+      "CS 1100",
+      "CS 1301",
+      "CS 1315",
+      "CS 1331",
+      "CS 1332",
+      "CS 1371",
+      "CS 2050",
+      "CS 2110",
+      "CS 2200",
+      "CS 2316",
+      "CS 2340",
+      "CS 2740"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "Find me some bio classes about cells.",
+     "results": [
+      "BIOS 3450",
+      "BIOS 4460",
+      "CHBE 4759",
+      "CHEM 3700",
+      "CHEM 4759",
+      "CS 4660",
+      "ECE 4470",
+      "ISYE 4133",
+      "ME 4759",
+      "MSE 4759"
+     ],
+     "ms": 6.468125007813796,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1107L",
+      "BIOS 3450",
+      "BMED 3600",
+      "BMED 3610",
+      "NEUR 3001",
+      "PHYS 4301"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.14285714285714285,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "Looking for econ 101 or similar intro classes.",
+     "results": [
+      "ECON 2250",
+      "ECON 4161",
+      "ECON 4370",
+      "ECON 4411",
+      "ISYE 3025",
+      "AE 1601",
+      "AE 2610",
+      "AE 2810",
+      "AE 3330",
+      "AE 4580"
+     ],
+     "ms": 12.754625000525266,
+     "relevant": [
+      "ECON 2030",
+      "ECON 2050",
+      "ECON 2101",
+      "ECON 2105",
+      "ECON 2106"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "I want to learn about how computers think and solve problems.",
+     "results": [
+      "BMED 2250",
+      "COE 1201",
+      "ISYE 4601",
+      "ME 4710",
+      "MGT 4452",
+      "MSE 4710",
+      "AECT 1000",
+      "ARCH 4901",
+      "ARCH 4903",
+      "CEE 4901"
+     ],
+     "ms": 16.867541009560227,
+     "relevant": [
+      "CS 3600",
+      "CS 3790",
+      "CS 4635",
+      "CS 4641",
+      "CS 4644",
+      "CS 4649",
+      "HTS 2087",
+      "PHIL 3790",
+      "PSYC 3790"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "Courses about the study of living things at the microscopic level.",
+     "results": [
+      "VIP 2600",
+      "VIP 2601",
+      "VIP 2698",
+      "VIP 3600",
+      "VIP 3601",
+      "VIP 3602",
+      "VIP 4600",
+      "VIP 4601",
+      "VIP 4698",
+      "ACCT 2101"
+     ],
+     "ms": 16.55012500123121,
+     "relevant": [
+      "BIOS 3380",
+      "BIOS 3381",
+      "BIOS 3450",
+      "BIOS 4410",
+      "BIOS 4418",
+      "BIOS 4607",
+      "BMED 3600",
+      "PHYS 4301"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "Looking for classes that teach how to design and build bridges or machines.",
+     "results": [
+      "ARCH 2017",
+      "ARCH 3017",
+      "BC 4050",
+      "CEE 4530",
+      "CS 4723",
+      "ECE 3011",
+      "ECE 4013",
+      "ECE 4014",
+      "ID 2401",
+      "AE 1355"
+     ],
+     "ms": 19.46862501790747,
+     "relevant": [
+      "ARCH 4015",
+      "CEE 3051",
+      "CEE 3055",
+      "CEE 4510",
+      "CEE 4530",
+      "ME 2110",
+      "ME 3180",
+      "ME 3210",
+      "ME 4182"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.1111111111111111,
+     "mrr": 0.25
+    },
+    {
+     "kind": "paraphrase",
+     "query": "I want to study about how people behave and interact socially.",
+     "results": [
+      "AS 3320",
+      "CS 3237",
+      "ID 3052",
+      "ID 3824",
+      "ID 4824",
+      "LMC 3710",
+      "LMC 4720",
+      "ME 4042",
+      "ACCT 2101",
+      "ACCT 2102"
+     ],
+     "ms": 16.110458003822714,
+     "relevant": [
+      "HTS 3017",
+      "HTS 3026",
+      "HTS 3102",
+      "MGT 3101",
+      "PSYC 1101",
+      "PSYC 2210",
+      "SOC 1101"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "nothing",
+     "query": "Can you find courses in magical wizardry?",
+     "results": [
+      "BIOS 4460",
+      "CS 4660",
+      "ISYE 4133"
+     ],
+     "ms": 9.824125008890405,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Are there any bachelor's classes in medieval alchemy?",
+     "results": [],
+     "ms": 10.146124986931682,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Do you have undergraduate courses on astrology?",
+     "results": [
+      "AE 2698",
+      "AE 2699",
+      "AE 4698",
+      "AE 4699",
+      "BIOS 4696",
+      "BIOS 4697",
+      "BIOS 4699",
+      "BMED 4698",
+      "BMED 4699",
+      "CEE 2699"
+     ],
+     "ms": 7.059625000692904,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Looking for courses on how to be a professional gamer.",
+     "results": [
+      "CHBE 4601",
+      "CHEM 2601",
+      "CS 3001",
+      "ECE 3005",
+      "ECON 4990",
+      "ID 4202",
+      "INTN 2000",
+      "INTN 2003",
+      "INTN 4000",
+      "INTN 4003"
+     ],
+     "ms": 10.13908299501054,
+     "relevant": []
+    }
+   ],
+   "BM25 without the alias table": [
+    {
+     "kind": "topic",
+     "query": "Looking for classes in cognitive psychology this semester.",
+     "results": [
+      "PSYC 3012",
+      "PSYC 4011",
+      "PSYC 3790",
+      "PSYC 4090"
+     ],
+     "ms": 0.3309159947093576,
+     "relevant": [
+      "CS 3790",
+      "PHIL 3790",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "Can you find me quantum mechanics courses available?",
+     "results": [
+      "PHYS 4143",
+      "PHYS 3143",
+      "PHYS 4782",
+      "CHEM 3412",
+      "PHYS 2303",
+      "NRE 3301",
+      "MSE 3015",
+      "PHYS 4142",
+      "PHYS 4260"
+     ],
+     "ms": 0.5659580056089908,
+     "relevant": [
+      "CHEM 3412",
+      "MSE 3015",
+      "PHYS 2304",
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.8571428571428571,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "Where can I find courses on financial accounting?",
+     "results": [
+      "ACCT 2101",
+      "MGT 3000",
+      "MGT 4043",
+      "MGT 4015",
+      "MGT 4045",
+      "ACCT 2102"
+     ],
+     "ms": 0.14849999570287764,
+     "relevant": [
+      "ACCT 2101",
+      "ACCT 2102",
+      "MGT 3000",
+      "MGT 4026",
+      "MGT 4029",
+      "MGT 4041",
+      "MGT 4043",
+      "MGT 4045",
+      "MGT 4910"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.5555555555555556,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "Help me find courses relevant for a mechanical engineer.",
+     "results": [
+      "ME 4182",
+      "ME 2016",
+      "ME 3057",
+      "ME 3340",
+      "ME 4214",
+      "ME 4757",
+      "ME 4189",
+      "ME 4451",
+      "ME 4775",
+      "ME 4042"
+     ],
+     "ms": 2.1710410073865205,
+     "relevant": [
+      "ME 1670",
+      "ME 2016",
+      "ME 2110",
+      "ME 2202",
+      "ME 3017",
+      "ME 3057",
+      "ME 3058",
+      "ME 3180",
+      "ME 3210",
+      "ME 3322",
+      "ME 3340",
+      "ME 3345",
+      "ME 4012",
+      "ME 4014",
+      "ME 4042",
+      "ME 4182",
+      "ME 4189",
+      "ME 4214",
+      "ME 4215",
+      "ME 4315",
+      "ME 4405",
+      "ME 4451",
+      "ME 4452"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.34782608695652173,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I'm aiming to be a marketing analyst, which courses are recommended?",
+     "results": [],
+     "ms": 0.17258297884836793,
+     "relevant": [
+      "MGT 3300",
+      "MGT 3310",
+      "MGT 3313",
+      "MGT 4050",
+      "MGT 4304",
+      "MGT 4309",
+      "MGT 4311",
+      "MGT 4312",
+      "MGT 4331",
+      "MGT 4345",
+      "MGT 4367"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "Show me the cheapest compsci classes this quarter.",
+     "results": [],
+     "ms": 0.018999999156221747,
+     "relevant": [
+      "CS 1100",
+      "CS 1301",
+      "CS 1315",
+      "CS 1331",
+      "CS 1332",
+      "CS 1371",
+      "CS 2050",
+      "CS 2110",
+      "CS 2200",
+      "CS 2316",
+      "CS 2340",
+      "CS 2740"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "Find me some bio classes about cells.",
+     "results": [
+      "EAS 4802",
+      "MSE 4335",
+      "CHBE 4530",
+      "PHYS 4301",
+      "BIOS 3450",
+      "NEUR 3001",
+      "BMED 3600",
+      "BMED 3610",
+      "BIOS 2301",
+      "CHEM 3700"
+     ],
+     "ms": 0.11449999874457717,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1107L",
+      "BIOS 3450",
+      "BMED 3600",
+      "BMED 3610",
+      "NEUR 3001",
+      "PHYS 4301"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.7142857142857143,
+     "mrr": 0.25
+    },
+    {
+     "kind": "slang",
+     "query": "Looking for econ 101 or similar intro classes.",
+     "results": [
+      "ECON 4803"
+     ],
+     "ms": 1.9156670023221523,
+     "relevant": [
+      "ECON 2030",
+      "ECON 2050",
+      "ECON 2101",
+      "ECON 2105",
+      "ECON 2106"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "I want to learn about how computers think and solve problems.",
+     "results": [
+      "ECE 3600",
+      "CS 2200",
+      "CS 4290",
+      "CS 2110",
+      "ME 4042",
+      "ECE 4150",
+      "CS 4605",
+      "CS 1301",
+      "CS 2740",
+      "ECE 4115"
+     ],
+     "ms": 0.7970829901751131,
+     "relevant": [
+      "CS 3600",
+      "CS 3790",
+      "CS 4635",
+      "CS 4641",
+      "CS 4644",
+      "CS 4649",
+      "HTS 2087",
+      "PHIL 3790",
+      "PSYC 3790"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "Courses about the study of living things at the microscopic level.",
+     "results": [],
+     "ms": 0.23020801017992198,
+     "relevant": [
+      "BIOS 3380",
+      "BIOS 3381",
+      "BIOS 3450",
+      "BIOS 4410",
+      "BIOS 4418",
+      "BIOS 4607",
+      "BMED 3600",
+      "PHYS 4301"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "Looking for classes that teach how to design and build bridges or machines.",
+     "results": [
+      "ME 3180",
+      "MGT 4452",
+      "CS 3600",
+      "CX 4220"
+     ],
+     "ms": 1.1852079769596457,
+     "relevant": [
+      "ARCH 4015",
+      "CEE 3051",
+      "CEE 3055",
+      "CEE 4510",
+      "CEE 4530",
+      "ME 2110",
+      "ME 3180",
+      "ME 3210",
+      "ME 4182"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.1111111111111111,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "I want to study about how people behave and interact socially.",
+     "results": [
+      "PSYC 2210",
+      "PSYC 1101",
+      "CS 4455",
+      "EAS 1600",
+      "MSL 4002"
+     ],
+     "ms": 0.38374998257495463,
+     "relevant": [
+      "HTS 3017",
+      "HTS 3026",
+      "HTS 3102",
+      "MGT 3101",
+      "PSYC 1101",
+      "PSYC 2210",
+      "SOC 1101"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.2857142857142857,
+     "mrr": 1.0
+    },
+    {
+     "kind": "nothing",
+     "query": "Can you find courses in magical wizardry?",
+     "results": [],
+     "ms": 0.024999986635521054,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Are there any bachelor's classes in medieval alchemy?",
+     "results": [],
+     "ms": 0.030625000363215804,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Do you have undergraduate courses on astrology?",
+     "results": [],
+     "ms": 0.43533401913009584,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Looking for courses on how to be a professional gamer.",
+     "results": [],
+     "ms": 0.17541699344292283,
+     "relevant": []
+    }
+   ],
+   "BM25 (shipped)": [
+    {
+     "kind": "topic",
+     "query": "Looking for classes in cognitive psychology this semester.",
+     "results": [
+      "PSYC 3012",
+      "PSYC 4011",
+      "PSYC 3790",
+      "PSYC 4090"
+     ],
+     "ms": 0.2583330206107348,
+     "relevant": [
+      "CS 3790",
+      "PHIL 3790",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "Can you find me quantum mechanics courses available?",
+     "results": [
+      "PHYS 4143",
+      "PHYS 3143",
+      "PHYS 4782",
+      "CHEM 3412",
+      "PHYS 2303",
+      "NRE 3301",
+      "MSE 3015",
+      "PHYS 4142",
+      "PHYS 4260"
+     ],
+     "ms": 0.5334159941412508,
+     "relevant": [
+      "CHEM 3412",
+      "MSE 3015",
+      "PHYS 2304",
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4260",
+      "PHYS 4782"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.8571428571428571,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "Where can I find courses on financial accounting?",
+     "results": [
+      "ACCT 2101",
+      "MGT 3000",
+      "MGT 4043",
+      "MGT 4015",
+      "MGT 4045",
+      "ACCT 2102"
+     ],
+     "ms": 0.14687501243315637,
+     "relevant": [
+      "ACCT 2101",
+      "ACCT 2102",
+      "MGT 3000",
+      "MGT 4026",
+      "MGT 4029",
+      "MGT 4041",
+      "MGT 4043",
+      "MGT 4045",
+      "MGT 4910"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.5555555555555556,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "Help me find courses relevant for a mechanical engineer.",
+     "results": [
+      "ME 4182",
+      "ME 2016",
+      "ME 3057",
+      "ME 3340",
+      "ME 4214",
+      "ME 4757",
+      "ME 4189",
+      "ME 4451",
+      "ME 4775",
+      "ME 4042"
+     ],
+     "ms": 2.255416999105364,
+     "relevant": [
+      "ME 1670",
+      "ME 2016",
+      "ME 2110",
+      "ME 2202",
+      "ME 3017",
+      "ME 3057",
+      "ME 3058",
+      "ME 3180",
+      "ME 3210",
+      "ME 3322",
+      "ME 3340",
+      "ME 3345",
+      "ME 4012",
+      "ME 4014",
+      "ME 4042",
+      "ME 4182",
+      "ME 4189",
+      "ME 4214",
+      "ME 4215",
+      "ME 4315",
+      "ME 4405",
+      "ME 4451",
+      "ME 4452"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.34782608695652173,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I'm aiming to be a marketing analyst, which courses are recommended?",
+     "results": [
+      "MGT 4304",
+      "MGT 3313",
+      "MGT 4309",
+      "MGT 4311",
+      "MGT 3310",
+      "MGT 4312",
+      "MGT 3300",
+      "MGT 4067",
+      "MGT 4345",
+      "ECON 3110"
+     ],
+     "ms": 0.2229590027127415,
+     "relevant": [
+      "MGT 3300",
+      "MGT 3310",
+      "MGT 3313",
+      "MGT 4050",
+      "MGT 4304",
+      "MGT 4309",
+      "MGT 4311",
+      "MGT 4312",
+      "MGT 4331",
+      "MGT 4345",
+      "MGT 4367"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.7272727272727273,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "Show me the cheapest compsci classes this quarter.",
+     "results": [
+      "CS 2110",
+      "CS 1331",
+      "CS 4240",
+      "CS 2050",
+      "CS 4455",
+      "ECE 4122",
+      "ECE 2035",
+      "MATH 4580",
+      "MGT 3745",
+      "CS 2340"
+     ],
+     "ms": 1.2665830145124346,
+     "relevant": [
+      "CS 1100",
+      "CS 1301",
+      "CS 1315",
+      "CS 1331",
+      "CS 1332",
+      "CS 1371",
+      "CS 2050",
+      "CS 2110",
+      "CS 2200",
+      "CS 2316",
+      "CS 2340",
+      "CS 2740"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.3333333333333333,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "Find me some bio classes about cells.",
+     "results": [
+      "BIOS 3450",
+      "PHYS 4301",
+      "BMED 3600",
+      "EAS 4802",
+      "BIOS 1107",
+      "BIOS 1107L",
+      "MSE 4335",
+      "CHBE 4530",
+      "BMED 3610",
+      "BIOS 2301"
+     ],
+     "ms": 0.43112499406561255,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1107L",
+      "BIOS 3450",
+      "BMED 3600",
+      "BMED 3610",
+      "NEUR 3001",
+      "PHYS 4301"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.8571428571428571,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "Looking for econ 101 or similar intro classes.",
+     "results": [
+      "ECON 4803",
+      "ECON 2105",
+      "ECON 2106",
+      "ECON 3120",
+      "ECON 3110",
+      "ECON 2101",
+      "ECON 4160",
+      "ECON 4520",
+      "ECON 4161",
+      "ISYE 3025"
+     ],
+     "ms": 2.299083978869021,
+     "relevant": [
+      "ECON 2030",
+      "ECON 2050",
+      "ECON 2101",
+      "ECON 2105",
+      "ECON 2106"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.6,
+     "mrr": 0.5
+    },
+    {
+     "kind": "paraphrase",
+     "query": "I want to learn about how computers think and solve problems.",
+     "results": [
+      "ECE 3600",
+      "CS 2200",
+      "CS 4290",
+      "CS 2110",
+      "ME 4042",
+      "ECE 4150",
+      "CS 4605",
+      "CS 1301",
+      "CS 2740",
+      "ECE 4115"
+     ],
+     "ms": 0.8067910093814135,
+     "relevant": [
+      "CS 3600",
+      "CS 3790",
+      "CS 4635",
+      "CS 4641",
+      "CS 4644",
+      "CS 4649",
+      "HTS 2087",
+      "PHIL 3790",
+      "PSYC 3790"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "Courses about the study of living things at the microscopic level.",
+     "results": [
+      "BIOS 4410",
+      "BIOS 2300",
+      "BIOS 3380",
+      "BIOS 1208",
+      "BIOS 1208L",
+      "BIOS 3381",
+      "BIOS 3450",
+      "BIOS 4607",
+      "BIOS 4418",
+      "PHYS 4301"
+     ],
+     "ms": 0.6948749942239374,
+     "relevant": [
+      "BIOS 3380",
+      "BIOS 3381",
+      "BIOS 3450",
+      "BIOS 4410",
+      "BIOS 4418",
+      "BIOS 4607",
+      "BMED 3600",
+      "PHYS 4301"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.875,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "Looking for classes that teach how to design and build bridges or machines.",
+     "results": [
+      "CEE 3051",
+      "ARCH 4015",
+      "CEE 4510",
+      "ID 2024",
+      "ISYE 3106",
+      "CS 3220",
+      "CS 4455"
+     ],
+     "ms": 1.592957996763289,
+     "relevant": [
+      "ARCH 4015",
+      "CEE 3051",
+      "CEE 3055",
+      "CEE 4510",
+      "CEE 4530",
+      "ME 2110",
+      "ME 3180",
+      "ME 3210",
+      "ME 4182"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.3333333333333333,
+     "mrr": 1.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "I want to study about how people behave and interact socially.",
+     "results": [
+      "PSYC 2210",
+      "PSYC 1101",
+      "NEUR 3003",
+      "MGT 4331",
+      "MGT 3101",
+      "BMED 4803",
+      "HTS 3102",
+      "CS 4455",
+      "SOC 1101",
+      "HTS 2101"
+     ],
+     "ms": 0.7993339968379587,
+     "relevant": [
+      "HTS 3017",
+      "HTS 3026",
+      "HTS 3102",
+      "MGT 3101",
+      "PSYC 1101",
+      "PSYC 2210",
+      "SOC 1101"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.7142857142857143,
+     "mrr": 1.0
+    },
+    {
+     "kind": "nothing",
+     "query": "Can you find courses in magical wizardry?",
+     "results": [],
+     "ms": 0.026583991711959243,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Are there any bachelor's classes in medieval alchemy?",
+     "results": [],
+     "ms": 0.02691600820980966,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Do you have undergraduate courses on astrology?",
+     "results": [],
+     "ms": 0.4468749975785613,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "Looking for courses on how to be a professional gamer.",
+     "results": [],
+     "ms": 0.17324998043477535,
+     "relevant": []
+    }
+   ]
+  },
+  "held_out_2": {
+   "Old keyword search": [
+    {
+     "kind": "topic",
+     "query": "environmental chemistry courses?",
+     "results": [
+      "CEE 2803",
+      "CEE 1070",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 2300",
+      "CEE 3090",
+      "CEE 3340",
+      "CEE 4300",
+      "CEE 4305",
+      "CEE 4350"
+     ],
+     "ms": 7.399916998110712,
+     "relevant": [
+      "CEE 2300",
+      "CEE 2803",
+      "CEE 3340",
+      "CEE 4310",
+      "EAS 4300",
+      "EAS 4420",
+      "EAS 4602"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.42857142857142855,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "classes on cryptography offered?",
+     "results": [
+      "CS 4262",
+      "CX 3803",
+      "CX 4803",
+      "ME 2803",
+      "MUSI 3121",
+      "MUSI 3131",
+      "MUSI 3511",
+      "MUSI 3551",
+      "MUSI 3611"
+     ],
+     "ms": 6.825334014138207,
+     "relevant": [
+      "CS 4262",
+      "CS 4265",
+      "ECE 4156",
+      "MATH 4150"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.25,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "biology of marine life classes?",
+     "results": [
+      "BIOS 1220",
+      "CHEM 4532",
+      "MATH 4755",
+      "BIOS 1107",
+      "BIOS 1107L",
+      "BIOS 1108",
+      "BIOS 1108L",
+      "BIOS 1208",
+      "BIOS 1208L",
+      "BIOS 3400"
+     ],
+     "ms": 9.743542002979666,
+     "relevant": [
+      "BIOS 4417",
+      "EAS 4300"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "topic",
+     "query": "quantum field theory lectures available?",
+     "results": [
+      "CS 4510",
+      "MATH 2603",
+      "CX 4140",
+      "MATH 3012",
+      "PHYS 4782",
+      "CHEM 4485",
+      "CS 1315",
+      "CS 2050",
+      "CS 3510",
+      "CS 3511"
+     ],
+     "ms": 35.54887502104975,
+     "relevant": [
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4263"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "career",
+     "query": "what courses to take if I want to become a civil engineer?",
+     "results": [
+      "CEE 1070",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 3020",
+      "CEE 3090",
+      "CEE 4100",
+      "AE 1601",
+      "AE 2611",
+      "BMED 1000",
+      "BMED 2110"
+     ],
+     "ms": 6.4885000174399465,
+     "relevant": [
+      "CEE 1070",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 2300",
+      "CEE 3010",
+      "CEE 3020",
+      "CEE 3040",
+      "CEE 3051",
+      "CEE 3055",
+      "CEE 3400",
+      "CEE 4090",
+      "CEE 4100",
+      "CEE 4120",
+      "CEE 4140",
+      "CEE 4150",
+      "CEE 4180",
+      "CEE 4200",
+      "CEE 4225",
+      "CEE 4510",
+      "CEE 4530",
+      "CEE 4600"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.23809523809523808,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to work in urban planning, which courses can help?",
+     "results": [
+      "CP 2020",
+      "ARCH 4151",
+      "ARCH 4447",
+      "CEE 4600",
+      "CP 2233",
+      "CP 4030",
+      "CP 4060",
+      "CS 4649",
+      "HTS 3011",
+      "HTS 3012"
+     ],
+     "ms": 6.544750009197742,
+     "relevant": [
+      "ARCH 4151",
+      "ARCH 4447",
+      "BC 4270",
+      "CEE 4600",
+      "CP 2020",
+      "CP 2030",
+      "CP 2233",
+      "CP 4030",
+      "CP 4060",
+      "HTS 3011",
+      "HTS 3012"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.8181818181818182,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "planning to be a digital artist, which courses should I pick?",
+     "results": [
+      "CEE 4600",
+      "CP 2020",
+      "CS 4649",
+      "ECE 2020",
+      "ECE 2031",
+      "ECE 3150",
+      "ECE 4271",
+      "MGT 2210",
+      "MGT 4311",
+      "MUSI 4459"
+     ],
+     "ms": 12.604167015524581,
+     "relevant": [
+      "AECT 1000",
+      "AECT 1500",
+      "AECT 3000",
+      "ARCH 4410",
+      "ID 2102",
+      "ID 2401",
+      "ID 4316",
+      "LMC 2700",
+      "LMC 2720",
+      "LMC 2730",
+      "LMC 3402"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "looking for bio (biology) electives.",
+     "results": [
+      "BIOS 1107",
+      "BIOS 1107L",
+      "BIOS 1108",
+      "BIOS 1108L",
+      "BIOS 1208",
+      "BIOS 1208L",
+      "BIOS 1220",
+      "BIOS 3400",
+      "BIOS 3450",
+      "BIOS 3600"
+     ],
+     "ms": 6.550334015628323,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1108",
+      "BIOS 1208",
+      "BIOS 1220",
+      "BIOS 2300",
+      "BIOS 2600",
+      "BIOS 3380",
+      "BIOS 3400",
+      "BIOS 3450",
+      "BIOS 3600",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 4410",
+      "BIOS 4417",
+      "BIOS 4418",
+      "BIOS 4440",
+      "BIOS 4520",
+      "BIOS 4530",
+      "BIOS 4565",
+      "BIOS 4570",
+      "BIOS 4607",
+      "BIOS 4651",
+      "MATH 4755"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.30434782608695654,
+     "mrr": 1.0
+    },
+    {
+     "kind": "slang",
+     "query": "got any courses in comp lit (comparative literature)?",
+     "results": [
+      "INTA 1200",
+      "INTA 3203",
+      "LING 4100",
+      "ML 2500",
+      "AE 1355",
+      "AE 2355",
+      "AE 3355",
+      "AE 4355",
+      "AE 4793",
+      "BIOS 4530"
+     ],
+     "ms": 10.01383300172165,
+     "relevant": [
+      "KOR 4002",
+      "LMC 2000",
+      "LMC 3202",
+      "LMC 3204",
+      "LMC 3210",
+      "LMC 3212",
+      "LMC 3226",
+      "LMC 3228",
+      "LMC 3316",
+      "LMC 3512",
+      "LMC 3514",
+      "RUSS 3222",
+      "RUSS 4320"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "looking for classes on the study of human behavior and mind.",
+     "results": [
+      "BIOS 3753",
+      "CS 3237",
+      "PSYC 3005",
+      "APPH 1040",
+      "BIOS 3755",
+      "BIOS 4440",
+      "BIOS 4530",
+      "BIOS 4565",
+      "BMED 4803",
+      "CEE 2300"
+     ],
+     "ms": 15.837040991755202,
+     "relevant": [
+      "CS 3790",
+      "NEUR 3003",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 2103",
+      "PSYC 2210",
+      "PSYC 2230",
+      "PSYC 2240",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "nothing",
+     "query": "are there courses on vampire studies?",
+     "results": [
+      "HTS 3100",
+      "LMC 2200",
+      "LMC 2400",
+      "LMC 2410",
+      "LMC 2600",
+      "LMC 3202",
+      "LMC 3252",
+      "LMC 3262",
+      "LMC 3455",
+      "MGT 4833"
+     ],
+     "ms": 6.667709007160738,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "can I find any classes about time travel?",
+     "results": [
+      "BIOS 4460",
+      "CS 4660",
+      "ISYE 4133"
+     ],
+     "ms": 6.702416983898729,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "are there undergraduate courses on alien languages?",
+     "results": [
+      "AE 2698",
+      "AE 2699",
+      "AE 4698",
+      "AE 4699",
+      "BIOS 4696",
+      "BIOS 4697",
+      "BIOS 4699",
+      "BMED 4698",
+      "BMED 4699",
+      "CEE 2699"
+     ],
+     "ms": 9.952874999726191,
+     "relevant": []
+    }
+   ],
+   "BM25 without the alias table": [
+    {
+     "kind": "topic",
+     "query": "environmental chemistry courses?",
+     "results": [
+      "CEE 2803",
+      "EAS 4420",
+      "CEE 2300",
+      "CHEM 3411",
+      "CHEM 2216",
+      "CHEM 3216",
+      "CHEM 3216L",
+      "CHEM 4521",
+      "CHEM 2216L",
+      "CHEM 3481"
+     ],
+     "ms": 0.9261670056730509,
+     "relevant": [
+      "CEE 2300",
+      "CEE 2803",
+      "CEE 3340",
+      "CEE 4310",
+      "EAS 4300",
+      "EAS 4420",
+      "EAS 4602"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.42857142857142855,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "classes on cryptography offered?",
+     "results": [
+      "CS 4262",
+      "ME 2803",
+      "ECE 4156",
+      "CX 3803",
+      "CX 4803",
+      "ME 4767",
+      "MUSI 3511",
+      "MUSI 3121",
+      "MUSI 3131",
+      "MUSI 3611"
+     ],
+     "ms": 0.12887499178759754,
+     "relevant": [
+      "CS 4262",
+      "CS 4265",
+      "ECE 4156",
+      "MATH 4150"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "biology of marine life classes?",
+     "results": [
+      "BIOS 4417",
+      "CHEM 4532",
+      "BIOS 1220",
+      "MATH 4755",
+      "EAS 4300",
+      "NS 1000"
+     ],
+     "ms": 0.4278330015949905,
+     "relevant": [
+      "BIOS 4417",
+      "EAS 4300"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "quantum field theory lectures available?",
+     "results": [
+      "PHYS 4782",
+      "PHYS 4143",
+      "PHYS 4260",
+      "PHYS 3143",
+      "CHEM 3412",
+      "MSE 3015",
+      "PHYS 2304",
+      "PHYS 2303",
+      "NRE 3301",
+      "PHYS 4142"
+     ],
+     "ms": 0.8199580188374966,
+     "relevant": [
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4263"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.6666666666666666,
+     "mrr": 0.5
+    },
+    {
+     "kind": "career",
+     "query": "what courses to take if I want to become a civil engineer?",
+     "results": [
+      "CEE 3020",
+      "CEE 4100",
+      "EAS 4200",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 1070",
+      "CEE 3090"
+     ],
+     "ms": 1.8557919829618186,
+     "relevant": [
+      "CEE 1070",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 2300",
+      "CEE 3010",
+      "CEE 3020",
+      "CEE 3040",
+      "CEE 3051",
+      "CEE 3055",
+      "CEE 3400",
+      "CEE 4090",
+      "CEE 4100",
+      "CEE 4120",
+      "CEE 4140",
+      "CEE 4150",
+      "CEE 4180",
+      "CEE 4200",
+      "CEE 4225",
+      "CEE 4510",
+      "CEE 4530",
+      "CEE 4600"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.23809523809523808,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to work in urban planning, which courses can help?",
+     "results": [
+      "ARCH 4447",
+      "CP 4060",
+      "HTS 3012",
+      "CP 2020",
+      "ARCH 4151",
+      "CP 2233",
+      "AE 4331",
+      "AE 4332",
+      "ARCH 3017",
+      "HTS 3011"
+     ],
+     "ms": 0.10124998516403139,
+     "relevant": [
+      "ARCH 4151",
+      "ARCH 4447",
+      "BC 4270",
+      "CEE 4600",
+      "CP 2020",
+      "CP 2030",
+      "CP 2233",
+      "CP 4030",
+      "CP 4060",
+      "HTS 3011",
+      "HTS 3012"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.6363636363636364,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "planning to be a digital artist, which courses should I pick?",
+     "results": [],
+     "ms": 0.18737500067800283,
+     "relevant": [
+      "AECT 1000",
+      "AECT 1500",
+      "AECT 3000",
+      "ARCH 4410",
+      "ID 2102",
+      "ID 2401",
+      "ID 4316",
+      "LMC 2700",
+      "LMC 2720",
+      "LMC 2730",
+      "LMC 3402"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "looking for bio (biology) electives.",
+     "results": [
+      "EAS 4802",
+      "MSE 4335",
+      "CHBE 4530",
+      "BIOS 2301"
+     ],
+     "ms": 0.3276249917689711,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1108",
+      "BIOS 1208",
+      "BIOS 1220",
+      "BIOS 2300",
+      "BIOS 2600",
+      "BIOS 3380",
+      "BIOS 3400",
+      "BIOS 3450",
+      "BIOS 3600",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 4410",
+      "BIOS 4417",
+      "BIOS 4418",
+      "BIOS 4440",
+      "BIOS 4520",
+      "BIOS 4530",
+      "BIOS 4565",
+      "BIOS 4570",
+      "BIOS 4607",
+      "BIOS 4651",
+      "MATH 4755"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "got any courses in comp lit (comparative literature)?",
+     "results": [],
+     "ms": 0.3943750052712858,
+     "relevant": [
+      "KOR 4002",
+      "LMC 2000",
+      "LMC 3202",
+      "LMC 3204",
+      "LMC 3210",
+      "LMC 3212",
+      "LMC 3226",
+      "LMC 3228",
+      "LMC 3316",
+      "LMC 3512",
+      "LMC 3514",
+      "RUSS 3222",
+      "RUSS 4320"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "looking for classes on the study of human behavior and mind.",
+     "results": [
+      "PSYC 2015",
+      "PSYC 2012",
+      "APPH 1040",
+      "CS 3237",
+      "CEE 2300",
+      "HTS 2087",
+      "PSYC 3005",
+      "NRE 4351"
+     ],
+     "ms": 0.3499580197967589,
+     "relevant": [
+      "CS 3790",
+      "NEUR 3003",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 2103",
+      "PSYC 2210",
+      "PSYC 2230",
+      "PSYC 2240",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "nothing",
+     "query": "are there courses on vampire studies?",
+     "results": [],
+     "ms": 0.5194580007810146,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "can I find any classes about time travel?",
+     "results": [],
+     "ms": 0.01841600169427693,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "are there undergraduate courses on alien languages?",
+     "results": [],
+     "ms": 0.5963330040685833,
+     "relevant": []
+    }
+   ],
+   "BM25 (shipped)": [
+    {
+     "kind": "topic",
+     "query": "environmental chemistry courses?",
+     "results": [
+      "CEE 2803",
+      "EAS 4420",
+      "CEE 2300",
+      "CHEM 3411",
+      "CHEM 2216",
+      "CHEM 3216",
+      "CHEM 3216L",
+      "CHEM 4521",
+      "CHEM 2216L",
+      "CHEM 3481"
+     ],
+     "ms": 0.8380420040339231,
+     "relevant": [
+      "CEE 2300",
+      "CEE 2803",
+      "CEE 3340",
+      "CEE 4310",
+      "EAS 4300",
+      "EAS 4420",
+      "EAS 4602"
+     ],
+     "precision@5": 0.6,
+     "recall@10": 0.42857142857142855,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "classes on cryptography offered?",
+     "results": [
+      "CS 4262",
+      "ECE 4156",
+      "ECE 4115",
+      "CS 3235",
+      "CS 4238",
+      "CS 4725",
+      "PUBP 4725",
+      "INTA 3131",
+      "AS 4420",
+      "CS 4271"
+     ],
+     "ms": 0.20012501045130193,
+     "relevant": [
+      "CS 4262",
+      "CS 4265",
+      "ECE 4156",
+      "MATH 4150"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "biology of marine life classes?",
+     "results": [
+      "BIOS 4417",
+      "CHEM 4532",
+      "BIOS 1220",
+      "MATH 4755",
+      "EAS 4300",
+      "NS 1000"
+     ],
+     "ms": 0.4067910194862634,
+     "relevant": [
+      "BIOS 4417",
+      "EAS 4300"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "kind": "topic",
+     "query": "quantum field theory lectures available?",
+     "results": [
+      "PHYS 4782",
+      "PHYS 4143",
+      "PHYS 4260",
+      "PHYS 3143",
+      "CHEM 3412",
+      "MSE 3015",
+      "PHYS 2304",
+      "PHYS 2303",
+      "NRE 3301",
+      "PHYS 4142"
+     ],
+     "ms": 0.7662920106668025,
+     "relevant": [
+      "PHYS 3143",
+      "PHYS 4143",
+      "PHYS 4263"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.6666666666666666,
+     "mrr": 0.5
+    },
+    {
+     "kind": "career",
+     "query": "what courses to take if I want to become a civil engineer?",
+     "results": [
+      "CEE 3020",
+      "CEE 4100",
+      "EAS 4200",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 1070",
+      "CEE 3090"
+     ],
+     "ms": 1.8006250029429793,
+     "relevant": [
+      "CEE 1070",
+      "CEE 1090",
+      "CEE 2090",
+      "CEE 2300",
+      "CEE 3010",
+      "CEE 3020",
+      "CEE 3040",
+      "CEE 3051",
+      "CEE 3055",
+      "CEE 3400",
+      "CEE 4090",
+      "CEE 4100",
+      "CEE 4120",
+      "CEE 4140",
+      "CEE 4150",
+      "CEE 4180",
+      "CEE 4200",
+      "CEE 4225",
+      "CEE 4510",
+      "CEE 4530",
+      "CEE 4600"
+     ],
+     "precision@5": 0.8,
+     "recall@10": 0.23809523809523808,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "I want to work in urban planning, which courses can help?",
+     "results": [
+      "HTS 3012",
+      "CP 2020",
+      "ARCH 4151",
+      "HTS 3011",
+      "CP 4060",
+      "CP 4040",
+      "CP 4030",
+      "CP 2233",
+      "ARCH 4447",
+      "CP 2030"
+     ],
+     "ms": 0.22416701540350914,
+     "relevant": [
+      "ARCH 4151",
+      "ARCH 4447",
+      "BC 4270",
+      "CEE 4600",
+      "CP 2020",
+      "CP 2030",
+      "CP 2233",
+      "CP 4030",
+      "CP 4060",
+      "HTS 3011",
+      "HTS 3012"
+     ],
+     "precision@5": 1.0,
+     "recall@10": 0.8181818181818182,
+     "mrr": 1.0
+    },
+    {
+     "kind": "career",
+     "query": "planning to be a digital artist, which courses should I pick?",
+     "results": [],
+     "ms": 0.17549999756738544,
+     "relevant": [
+      "AECT 1000",
+      "AECT 1500",
+      "AECT 3000",
+      "ARCH 4410",
+      "ID 2102",
+      "ID 2401",
+      "ID 4316",
+      "LMC 2700",
+      "LMC 2720",
+      "LMC 2730",
+      "LMC 3402"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "slang",
+     "query": "looking for bio (biology) electives.",
+     "results": [
+      "EAS 4802",
+      "MSE 4335",
+      "CHBE 4530",
+      "BIOS 2301",
+      "BIOS 1220",
+      "BIOS 3400",
+      "BIOS 3600",
+      "BIOS 4460",
+      "BIOS 1208",
+      "BIOS 1208L"
+     ],
+     "ms": 0.34074997529387474,
+     "relevant": [
+      "BIOS 1107",
+      "BIOS 1108",
+      "BIOS 1208",
+      "BIOS 1220",
+      "BIOS 2300",
+      "BIOS 2600",
+      "BIOS 3380",
+      "BIOS 3400",
+      "BIOS 3450",
+      "BIOS 3600",
+      "BIOS 3753",
+      "BIOS 3755",
+      "BIOS 4410",
+      "BIOS 4417",
+      "BIOS 4418",
+      "BIOS 4440",
+      "BIOS 4520",
+      "BIOS 4530",
+      "BIOS 4565",
+      "BIOS 4570",
+      "BIOS 4607",
+      "BIOS 4651",
+      "MATH 4755"
+     ],
+     "precision@5": 0.2,
+     "recall@10": 0.17391304347826086,
+     "mrr": 0.2
+    },
+    {
+     "kind": "slang",
+     "query": "got any courses in comp lit (comparative literature)?",
+     "results": [
+      "ML 2500"
+     ],
+     "ms": 0.3854169917758554,
+     "relevant": [
+      "KOR 4002",
+      "LMC 2000",
+      "LMC 3202",
+      "LMC 3204",
+      "LMC 3210",
+      "LMC 3212",
+      "LMC 3226",
+      "LMC 3228",
+      "LMC 3316",
+      "LMC 3512",
+      "LMC 3514",
+      "RUSS 3222",
+      "RUSS 4320"
+     ],
+     "precision@5": 0.0,
+     "recall@10": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "kind": "paraphrase",
+     "query": "looking for classes on the study of human behavior and mind.",
+     "results": [
+      "NEUR 3003",
+      "NEUR 4300",
+      "PSYC 3012",
+      "NEUR 2010L",
+      "NEUR 2010",
+      "NEUR 2000",
+      "PSYC 4011",
+      "PSYC 4090",
+      "NEUR 3010",
+      "PSYC 3790"
+     ],
+     "ms": 0.48708298709243536,
+     "relevant": [
+      "CS 3790",
+      "NEUR 3003",
+      "PHIL 3790",
+      "PSYC 1101",
+      "PSYC 2103",
+      "PSYC 2210",
+      "PSYC 2230",
+      "PSYC 2240",
+      "PSYC 3012",
+      "PSYC 3790",
+      "PSYC 4011",
+      "PSYC 4090"
+     ],
+     "precision@5": 0.4,
+     "recall@10": 0.4166666666666667,
+     "mrr": 1.0
+    },
+    {
+     "kind": "nothing",
+     "query": "are there courses on vampire studies?",
+     "results": [],
+     "ms": 0.5162089946679771,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "can I find any classes about time travel?",
+     "results": [],
+     "ms": 0.016708014300093055,
+     "relevant": []
+    },
+    {
+     "kind": "nothing",
+     "query": "are there undergraduate courses on alien languages?",
+     "results": [],
+     "ms": 0.5800840153824538,
+     "relevant": []
+    }
+   ]
+  }
+ }
+}

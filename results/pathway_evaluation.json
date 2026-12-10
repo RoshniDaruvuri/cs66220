@@ -1,0 +1,2823 @@
+{
+ "feed_updated": "2026-11-04T15:03:51.961Z",
+ "history_terms": [
+  "202208",
+  "202302",
+  "202305",
+  "202308",
+  "202402",
+  "202405",
+  "202408",
+  "202502",
+  "202505",
+  "202508",
+  "202602",
+  "202605",
+  "202608"
+ ],
+ "pathways": {
+  "settings": {
+   "base": {
+    "students": 20,
+    "pathways": 56,
+    "valid": 56,
+    "complete": 56,
+    "broken": {
+     "prerequisite order": 0,
+     "repeated course": 0,
+     "credit limit": 0,
+     "requirement coverage": 0,
+     "season never offered": 0,
+     "first-term timetable": 0,
+     "advisor note": 0,
+     "registered course moved": 0,
+     "unneeded prerequisite": 0,
+     "claims complete but isn't": 0
+    },
+    "failures": [],
+    "stats": {
+     "later courses": 429,
+     "shared credit": 0,
+     "confidence high": 349,
+     "confidence medium": 55,
+     "confidence low": 25
+    },
+    "pathways_per_student": {
+     "2": 4,
+     "3": 16
+    },
+    "ms": {
+     "median": 93.4,
+     "p95": 179.0,
+     "max": 179.0
+    },
+    "first_term_agrees": 18
+   },
+   "summers": {
+    "students": 20,
+    "pathways": 54,
+    "valid": 54,
+    "complete": 54,
+    "broken": {
+     "prerequisite order": 0,
+     "repeated course": 0,
+     "credit limit": 0,
+     "requirement coverage": 0,
+     "season never offered": 0,
+     "first-term timetable": 0,
+     "advisor note": 0,
+     "registered course moved": 0,
+     "unneeded prerequisite": 0,
+     "claims complete but isn't": 0
+    },
+    "failures": [],
+    "stats": {
+     "later courses": 403,
+     "shared credit": 0,
+     "confidence high": 303,
+     "confidence medium": 54,
+     "confidence low": 46
+    },
+    "pathways_per_student": {
+     "1": 1,
+     "2": 4,
+     "3": 15
+    },
+    "ms": {
+     "median": 88.0,
+     "p95": 177.2,
+     "max": 177.2
+    }
+   },
+   "18 credits a term": {
+    "students": 20,
+    "pathways": 56,
+    "valid": 56,
+    "complete": 56,
+    "broken": {
+     "prerequisite order": 0,
+     "repeated course": 0,
+     "credit limit": 0,
+     "requirement coverage": 0,
+     "season never offered": 0,
+     "first-term timetable": 0,
+     "advisor note": 0,
+     "registered course moved": 0,
+     "unneeded prerequisite": 0,
+     "claims complete but isn't": 0
+    },
+    "failures": [],
+    "stats": {
+     "later courses": 395,
+     "shared credit": 0,
+     "confidence high": 317,
+     "confidence medium": 51,
+     "confidence low": 27
+    },
+    "pathways_per_student": {
+     "2": 4,
+     "3": 16
+    },
+    "ms": {
+     "median": 123.7,
+     "p95": 314.4,
+     "max": 314.4
+    }
+   },
+   "9 credits a term": {
+    "students": 20,
+    "pathways": 57,
+    "valid": 57,
+    "complete": 57,
+    "broken": {
+     "prerequisite order": 0,
+     "repeated course": 0,
+     "credit limit": 0,
+     "requirement coverage": 0,
+     "season never offered": 0,
+     "first-term timetable": 0,
+     "advisor note": 0,
+     "registered course moved": 0,
+     "unneeded prerequisite": 0,
+     "claims complete but isn't": 0
+    },
+    "failures": [],
+    "stats": {
+     "later courses": 529,
+     "shared credit": 0,
+     "confidence high": 421,
+     "confidence medium": 79,
+     "confidence low": 29
+    },
+    "pathways_per_student": {
+     "2": 3,
+     "3": 17
+    },
+    "ms": {
+     "median": 85.0,
+     "p95": 154.7,
+     "max": 154.7
+    }
+   }
+  },
+  "profiles": [
+   {
+    "id": "P01",
+    "first_term_note": null,
+    "stage": "first-year",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 62.0,
+      "max_credits": 17.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 15.5 credits a term (at most 17); as few terms as any option here, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain",
+       "no_recent_offering"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 1332",
+        "CS 2110",
+        "CS 2050",
+        "CS 4263",
+        "ENGL 1102"
+       ],
+       "Fall 2027": [
+        "MATH 1554",
+        "CS 3600",
+        "CS 4267",
+        "CS 2200",
+        "CS 2340"
+       ],
+       "Spring 2028": [
+        "MATH 2550",
+        "MATH 3012",
+        "CS 4649",
+        "CS 3510",
+        "CS 4635",
+        "CS 4641"
+       ],
+       "Fall 2028": [
+        "MATH 3215",
+        "CS 4726",
+        "CS 4460",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2029",
+      "semesters": 5,
+      "total_credits": 62.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2029, averaging 12.4 credits a term (at most 13); 1 term more than the shortest option, and 4 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "one_season",
+       "long_chain",
+       "no_recent_offering",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 1332",
+        "CS 2110",
+        "CS 2050",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "MATH 1554",
+        "CS 3600",
+        "CS 4267",
+        "ENGL 1102"
+       ],
+       "Spring 2028": [
+        "MATH 2550",
+        "MATH 3012",
+        "CS 4649",
+        "CS 2200"
+       ],
+       "Fall 2028": [
+        "CS 2340",
+        "MATH 3215",
+        "CS 3510",
+        "CS 4635"
+       ],
+       "Spring 2029": [
+        "CS 4641",
+        "CS 4726",
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     },
+     {
+      "id": "steady",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 62.0,
+      "max_credits": 17.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 15.5 credits a term (at most 17); as few terms as any option here, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 1332",
+        "CS 2110",
+        "CS 2050",
+        "CS 4263",
+        "ENGL 1102"
+       ],
+       "Fall 2027": [
+        "MATH 1554",
+        "CS 3510",
+        "CS 2200",
+        "CS 2340",
+        "CS 3600"
+       ],
+       "Spring 2028": [
+        "MATH 3012",
+        "MATH 2550",
+        "CS 4725",
+        "CS 4641",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "MATH 3215",
+        "CS 4644",
+        "CS 4650",
+        "CS 4590"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P02",
+    "first_term_note": null,
+    "stage": "first-year",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2029",
+      "semesters": 5,
+      "total_credits": 60.0,
+      "max_credits": 14.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2029, averaging 12 credits a term (at most 14); 2 terms fewer than the next option, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 1332",
+        "CS 2110",
+        "CS 2050",
+        "ENGL 1102"
+       ],
+       "Fall 2027": [
+        "MATH 1554",
+        "PSYC 1101",
+        "CS 2200",
+        "CS 2340"
+       ],
+       "Spring 2028": [
+        "MATH 2550",
+        "MATH 3012",
+        "CS 3510",
+        "CS 3600",
+        "CS 4641"
+       ],
+       "Fall 2028": [
+        "ISYE 3770",
+        "CS 4460",
+        "CS 4400",
+        "CS 4590"
+       ],
+       "Spring 2029": [
+        "PSYC 2015",
+        "CS 4605"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2030",
+      "semesters": 7,
+      "total_credits": 60.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2030, averaging 8.6 credits a term (at most 10); 2 terms more than the shortest option, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 1332",
+        "CS 2110",
+        "CS 2050"
+       ],
+       "Fall 2027": [
+        "MATH 1554",
+        "PSYC 1101",
+        "ENGL 1102"
+       ],
+       "Spring 2028": [
+        "MATH 2550",
+        "MATH 3012",
+        "CS 2200"
+       ],
+       "Fall 2028": [
+        "ISYE 3770",
+        "CS 2340",
+        "CS 3510"
+       ],
+       "Spring 2029": [
+        "PSYC 2015",
+        "CS 3600",
+        "CS 4641"
+       ],
+       "Fall 2029": [
+        "CS 4460",
+        "CS 4400",
+        "CS 4590"
+       ],
+       "Spring 2030": [
+        "CS 4605"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P03",
+    "first_term_note": null,
+    "stage": "early sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 51.0,
+      "max_credits": 17.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 12.8 credits a term (at most 17); as few terms as any option here, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 2110",
+        "CS 3510",
+        "MATH 2551",
+        "CS 2340",
+        "MATH 3012"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4263"
+       ],
+       "Spring 2028": [
+        "CS 4641",
+        "CS 4644",
+        "CS 4650",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "CS 4460"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 51.0,
+      "max_credits": 14.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 12.8 credits a term (at most 14); as few terms as any option here, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 2110",
+        "CS 3510",
+        "MATH 2551",
+        "CS 2340"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "MATH 3012",
+        "MATH 3215"
+       ],
+       "Spring 2028": [
+        "CS 3600",
+        "CS 4263",
+        "CS 4641",
+        "CS 4644"
+       ],
+       "Fall 2028": [
+        "CS 4650",
+        "CS 4726",
+        "CS 4460",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "steady",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 51.0,
+      "max_credits": 17.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 12.8 credits a term (at most 17); as few terms as any option here, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 2110",
+        "CS 3510",
+        "MATH 2551",
+        "CS 2340",
+        "MATH 3012"
+       ],
+       "Fall 2027": [
+        "CS 2200",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4263",
+        "CS 4641"
+       ],
+       "Spring 2028": [
+        "CS 4725",
+        "CS 4644",
+        "CS 4650",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "CS 4590"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P04",
+    "first_term_note": null,
+    "stage": "early sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 49.0,
+      "max_credits": 17.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 16.3 credits a term (at most 17); 1 term fewer than the next option.",
+      "unplanned": [],
+      "risks": [
+       "long_chain"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 2551",
+        "CS 2340",
+        "CS 4803",
+        "PSYC 1101"
+       ],
+       "Fall 2027": [
+        "CS 2110",
+        "ISYE 3770",
+        "MATH 3012",
+        "CS 3600",
+        "CS 4641"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 2200",
+        "CS 4263",
+        "CS 4590",
+        "CS 4660"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 49.0,
+      "max_credits": 14.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 12.2 credits a term (at most 14); 1 term more than the shortest option, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 2551",
+        "CS 2340",
+        "CS 4803"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 2110",
+        "ISYE 3770",
+        "MATH 3012"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 2200",
+        "CS 3600",
+        "CS 4641"
+       ],
+       "Fall 2028": [
+        "CS 4460",
+        "CS 4400",
+        "CS 4590"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P05",
+    "first_term_note": null,
+    "stage": "early sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 49.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 12.2 credits a term (at most 13); as few terms as any option here, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 2110",
+        "CS 3510",
+        "MATH 2550",
+        "CS 2340"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "MATH 3012",
+        "MATH 3215"
+       ],
+       "Spring 2028": [
+        "CS 3600",
+        "CS 4263",
+        "CS 4641",
+        "CS 4644"
+       ],
+       "Fall 2028": [
+        "CS 4650",
+        "CS 4726",
+        "CS 4460",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2029",
+      "semesters": 6,
+      "total_credits": 49.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2029, averaging 8.2 credits a term (at most 10); 2 terms more than the shortest option, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 2110",
+        "CS 3510",
+        "MATH 2550"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "CS 2340"
+       ],
+       "Spring 2028": [
+        "MATH 3012",
+        "MATH 3215",
+        "CS 3600"
+       ],
+       "Fall 2028": [
+        "CS 4263",
+        "CS 4641",
+        "CS 4644"
+       ],
+       "Spring 2029": [
+        "CS 4650",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2029": [
+        "CS 4460"
+       ]
+      }
+     },
+     {
+      "id": "steady",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 49.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 12.2 credits a term (at most 13); as few terms as any option here, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 2110",
+        "CS 3510",
+        "MATH 2550",
+        "CS 2340"
+       ],
+       "Fall 2027": [
+        "CS 2200",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 3600"
+       ],
+       "Spring 2028": [
+        "CS 4725",
+        "CS 4263",
+        "CS 4641",
+        "CS 4644"
+       ],
+       "Fall 2028": [
+        "CS 4650",
+        "CS 4726",
+        "CS 4400",
+        "CS 4590"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P06",
+    "first_term_note": null,
+    "stage": "late sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 40.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 13.3 credits a term (at most 16); as few terms as any option here, 6 courses match your interests, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "CS 4510",
+        "CS 4635",
+        "CS 4641"
+       ],
+       "Spring 2028": [
+        "CS 4726",
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 40.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 13.3 credits a term (at most 16); as few terms as any option here, 6 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4649",
+        "CS 4641",
+        "CS 4263",
+        "CS 3600",
+        "CS 3510"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 4644",
+        "CS 2200",
+        "MATH 3012",
+        "MATH 3215"
+       ],
+       "Spring 2028": [
+        "CS 4726",
+        "CS 4635",
+        "CS 4650"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 40.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 10 credits a term (at most 13); 1 term more than the shortest option, 5 courses match your interests, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 3600"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "CS 4263",
+        "CS 4510"
+       ],
+       "Spring 2028": [
+        "CS 4635",
+        "CS 4641",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "CS 4460"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P07",
+    "first_term_note": null,
+    "stage": "late sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 40.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 13.3 credits a term (at most 16); 1 term fewer than the next option, 5 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4725"
+       ],
+       "Fall 2027": [
+        "CS 2200",
+        "CS 4263",
+        "CS 4510",
+        "CS 4635",
+        "CS 4641"
+       ],
+       "Spring 2028": [
+        "CS 4726",
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 43.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 8,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 10.8 credits a term (at most 15); 1 term more than the shortest option, 3 more credits in total than the smallest plan, 8 courses match your interests, and 4 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "one_season",
+       "long_chain",
+       "no_recent_offering",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3012",
+        "CS 4725",
+        "CS 3510",
+        "MATH 3215",
+        "CS 3600"
+       ],
+       "Fall 2027": [
+        "CS 2200",
+        "CS 4267",
+        "CS 4644",
+        "CS 4641"
+       ],
+       "Spring 2028": [
+        "CS 3251",
+        "CS 4649",
+        "CS 4271",
+        "CS 4239"
+       ],
+       "Fall 2028": [
+        "CS 4262"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 40.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 10 credits a term (at most 13); 1 term more than the shortest option, 5 courses match your interests, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 3600"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "CS 4263",
+        "CS 4510"
+       ],
+       "Spring 2028": [
+        "CS 4635",
+        "CS 4641",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "CS 4460"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P08",
+    "first_term_note": null,
+    "stage": "late sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 38.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 12.7 credits a term (at most 16); as few terms as any option here, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "ISYE 3770",
+        "CS 3600",
+        "CS 4641"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 2200",
+        "CS 4460",
+        "CS 4400",
+        "CS 4510"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 4540"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 38.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 12.7 credits a term (at most 16); as few terms as any option here, 6 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "no_recent_offering"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4641",
+        "CS 3600",
+        "CS 3510",
+        "MATH 3012",
+        "ISYE 3770"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 2200",
+        "CS 4644",
+        "CS 4635",
+        "CS 4650"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 4649"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 38.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 12.7 credits a term (at most 13); as few terms as any option here, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "ISYE 3770",
+        "CS 3600"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 2200",
+        "CS 4641",
+        "CS 4460"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 4400",
+        "CS 4510",
+        "CS 4540"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P09",
+    "first_term_note": null,
+    "stage": "late sophomore",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 40.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 10 credits a term (at most 13); 1 term fewer than the next option, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 4725"
+       ],
+       "Fall 2027": [
+        "CS 2200",
+        "CS 3600",
+        "CS 4263",
+        "CS 4510"
+       ],
+       "Spring 2028": [
+        "CS 4641",
+        "CS 4644",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "CS 4460"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2029",
+      "semesters": 5,
+      "total_credits": 40.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2029, averaging 8 credits a term (at most 10); 1 term more than the shortest option, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 3510",
+        "MATH 3012",
+        "MATH 3215"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 2200",
+        "CS 3600"
+       ],
+       "Spring 2028": [
+        "CS 4263",
+        "CS 4510",
+        "CS 4641"
+       ],
+       "Fall 2028": [
+        "CS 4644",
+        "CS 4726",
+        "CS 4460"
+       ],
+       "Spring 2029": [
+        "CS 4400"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P10",
+    "first_term_note": null,
+    "stage": "junior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 31.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 15.5 credits a term (at most 16); as few terms as any option here, 1 more credit in total than the smallest plan, 5 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 3600",
+        "CS 4725",
+        "CS 4476",
+        "CS 4117"
+       ],
+       "Fall 2027": [
+        "CS 4510",
+        "CS 4635",
+        "CS 4726",
+        "CS 4220",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 30.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 15 credits a term (at most 15); as few terms as any option here, 6 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4649",
+        "CS 4644",
+        "CS 4641",
+        "CS 4240",
+        "CS 3600"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "MATH 3215",
+        "CS 4263",
+        "CS 4726",
+        "CS 4635"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 30.0,
+      "max_credits": 12.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 10 credits a term (at most 12); 1 term more than the shortest option, 5 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 3600",
+        "CS 4725",
+        "CS 4476"
+       ],
+       "Fall 2027": [
+        "CS 4263",
+        "CS 4510",
+        "CS 4635",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P11",
+    "first_term_note": null,
+    "stage": "junior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 31.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 3,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 15.5 credits a term (at most 16); 1 term fewer than the next option, 3 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "ISYE 3770",
+        "CS 3600",
+        "CS 4117",
+        "CS 4476",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "CS 4510",
+        "CS 4635",
+        "CS 4726",
+        "CS 4220",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 34.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 11.3 credits a term (at most 16); 1 term more than the shortest option, 3 more credits in total than the smallest plan, 6 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4117",
+        "CS 4263",
+        "CS 4261",
+        "CS 4644",
+        "CS 4476"
+       ],
+       "Fall 2027": [
+        "CS 3251",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4641"
+       ],
+       "Spring 2028": [
+        "CS 4262",
+        "CS 4271"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 31.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 3,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 10.3 credits a term (at most 13); 1 term more than the shortest option, 3 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "ISYE 3770",
+        "CS 3600",
+        "CS 4117",
+        "CS 4476"
+       ],
+       "Fall 2027": [
+        "CS 4263",
+        "CS 4510",
+        "CS 4635",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P12",
+    "first_term_note": "Spring 2027 differs from planning that semester alone: starting PSYC 1101, ISYE 3770, CS 4265 now finishes sooner.",
+    "stage": "junior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": false,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 28.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 14 credits a term (at most 15); 1 term fewer than the next option, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "PSYC 1101",
+        "ISYE 3770",
+        "CS 4641",
+        "CS 4240",
+        "CS 4265"
+       ],
+       "Fall 2027": [
+        "PSYC 2015",
+        "CS 3600",
+        "CS 4263",
+        "CS 4220"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 28.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 9.3 credits a term (at most 15); 1 term more than the shortest option, and 6 courses match your interests.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "CS 4649",
+        "CS 4644",
+        "CS 4641",
+        "CS 4240",
+        "MATH 3215"
+       ],
+       "Fall 2027": [
+        "CS 3600",
+        "PSYC 1101"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 4635"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 28.0,
+      "max_credits": 12.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 9.3 credits a term (at most 12); 1 term more than the shortest option, 5 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 4641",
+        "CS 4725",
+        "CS 4240"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 3600",
+        "CS 4220",
+        "CS 4400"
+       ],
+       "Spring 2028": [
+        "PSYC 2015"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P13",
+    "first_term_note": null,
+    "stage": "junior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 31.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 10.3 credits a term (at most 13); as few terms as any option here, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 4117",
+        "CS 4641",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "CS 3600",
+        "CS 4510",
+        "CS 4644",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 33.0,
+      "max_credits": 12.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 11 credits a term (at most 12); as few terms as any option here, 2 more credits in total than the smallest plan, 6 courses match your interests, and 4 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "one_season",
+       "no_recent_offering",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4725",
+        "CS 3251",
+        "CS 4641"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 4262",
+        "CS 4644",
+        "MATH 3215"
+       ],
+       "Spring 2028": [
+        "CS 4649",
+        "CS 3600",
+        "CS 4271",
+        "CS 4239"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 31.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 7.8 credits a term (at most 10); 1 term more than the shortest option, 4 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 4117",
+        "CS 4641"
+       ],
+       "Fall 2027": [
+        "CS 3600",
+        "CS 4263",
+        "CS 4510"
+       ],
+       "Spring 2028": [
+        "CS 4644",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Fall 2028": [
+        "CS 4220"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P14",
+    "first_term_note": null,
+    "stage": "senior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 22.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 2,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 11 credits a term (at most 13); as few terms as any option here, 1 more credit in total than the smallest plan, and 2 courses match your interests.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "CS 4117",
+        "CS 4476",
+        "CS 4261",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "CS 4510",
+        "CS 4726",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 21.0,
+      "max_credits": 12.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 10.5 credits a term (at most 12); as few terms as any option here, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4644",
+        "CS 4635",
+        "CS 4240",
+        "CS 4510"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 4263",
+        "CS 4726"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 22.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 2,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 7.3 credits a term (at most 10); 1 term more than the shortest option, 1 more credit in total than the smallest plan, and 2 courses match your interests.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "CS 4117",
+        "CS 4476",
+        "CS 4261"
+       ],
+       "Fall 2027": [
+        "CS 4263",
+        "CS 4510",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4400"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P15",
+    "first_term_note": null,
+    "stage": "senior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 22.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 11 credits a term (at most 16); as few terms as any option here, and 4 courses match your interests.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "CS 4725",
+        "CS 4510",
+        "CS 4117",
+        "CS 4263",
+        "CS 4635"
+       ],
+       "Fall 2027": [
+        "CS 4400",
+        "CS 4726"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 24.0,
+      "max_credits": 9.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 8 credits a term (at most 9); 1 term more than the shortest option, 2 more credits in total than the smallest plan, 6 courses match your interests, and 3 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4725",
+        "CS 3251",
+        "CS 4510"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 4262",
+        "CS 4644"
+       ],
+       "Spring 2028": [
+        "CS 4271",
+        "CS 4239"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 22.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 11 credits a term (at most 13); as few terms as any option here, and 4 courses match your interests.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "CS 4725",
+        "CS 4510",
+        "CS 4117",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "CS 4635",
+        "CS 4400",
+        "CS 4726"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P16",
+    "first_term_note": "Spring 2027 differs from planning that semester alone: starting PSYC 1101 now finishes sooner.",
+    "stage": "senior",
+    "case": "typical",
+    "first_term_matches_next_semester_plan": false,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 20.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 2,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 10 credits a term (at most 10); 1 term fewer than the next option, 2 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "PSYC 1101",
+        "CS 4117",
+        "CS 4240"
+       ],
+       "Fall 2027": [
+        "PSYC 2015",
+        "CS 4261",
+        "CS 4220"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 22.0,
+      "max_credits": 10.0,
+      "complete": true,
+      "extra_prerequisite_credits": 6.0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 7.3 credits a term (at most 10); 1 term more than the shortest option, 2 more credits in total than the smallest plan, 4 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "PSYC 1101",
+        "CS 3251",
+        "CS 4271"
+       ],
+       "Fall 2027": [
+        "PSYC 2015",
+        "CS 4267",
+        "CS 4262"
+       ],
+       "Spring 2028": [
+        "CS 4725"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 20.0,
+      "max_credits": 7.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 2,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 6.7 credits a term (at most 7); 1 term more than the shortest option, 2 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4725",
+        "CS 4117"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 4220"
+       ],
+       "Spring 2028": [
+        "PSYC 2015",
+        "CS 4400"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P17",
+    "first_term_note": null,
+    "stage": "late sophomore",
+    "case": "grade too low for prerequisites",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 43.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 14.3 credits a term (at most 16); as few terms as any option here, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3012",
+        "MATH 3215",
+        "CS 4725",
+        "CS 4263",
+        "CS 4472"
+       ],
+       "Fall 2027": [
+        "CS 1332",
+        "CS 3510",
+        "CS 2200",
+        "CS 4726",
+        "CS 4400"
+       ],
+       "Spring 2028": [
+        "CS 4476",
+        "CS 3600",
+        "CS 4510",
+        "CS 4641"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 43.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 14.3 credits a term (at most 16); as few terms as any option here, 6 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "long_chain",
+       "no_recent_offering",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4725",
+        "MATH 3012",
+        "MATH 3215",
+        "CS 4263",
+        "CS 1332"
+       ],
+       "Fall 2027": [
+        "CS 3600",
+        "CS 3510",
+        "CS 2200",
+        "CS 4726",
+        "CS 4392"
+       ],
+       "Spring 2028": [
+        "CS 4649",
+        "CS 4644",
+        "CS 4635",
+        "CS 4641"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Fall 2028",
+      "semesters": 4,
+      "total_credits": 43.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 4,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2028, averaging 10.8 credits a term (at most 13); 1 term more than the shortest option, 4 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "long_chain"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3012",
+        "MATH 3215",
+        "CS 4725",
+        "CS 4263"
+       ],
+       "Fall 2027": [
+        "CS 1332",
+        "CS 3510",
+        "CS 2200",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4476",
+        "CS 3600",
+        "CS 4510",
+        "CS 4641"
+       ],
+       "Fall 2028": [
+        "CS 4400",
+        "CS 4590"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P18",
+    "first_term_note": null,
+    "stage": "junior",
+    "case": "advisor note rules courses out",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 31.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 15.5 credits a term (at most 16); as few terms as any option here, 1 more credit in total than the smallest plan, and 5 courses match your interests.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 3600",
+        "CS 4117",
+        "CS 4476",
+        "CS 4240"
+       ],
+       "Fall 2027": [
+        "CS 4263",
+        "CS 4510",
+        "CS 4635",
+        "CS 4726",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 30.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 15 credits a term (at most 15); as few terms as any option here, 6 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4649",
+        "CS 4644",
+        "CS 4240",
+        "CS 3600",
+        "MATH 3215"
+       ],
+       "Fall 2027": [
+        "CS 4267",
+        "CS 4635",
+        "CS 4263",
+        "CS 4726",
+        "CS 4650"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 31.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 5,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 10.3 credits a term (at most 13); 1 term more than the shortest option, 1 more credit in total than the smallest plan, 5 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "MATH 3215",
+        "CS 3600",
+        "CS 4117",
+        "CS 4476"
+       ],
+       "Fall 2027": [
+        "CS 4263",
+        "CS 4510",
+        "CS 4635",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P19",
+    "first_term_note": null,
+    "stage": "junior",
+    "case": "already registered for a course",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 31.0,
+      "max_credits": 16.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 3,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 15.5 credits a term (at most 16); 1 term fewer than the next option, 3 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4263",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4117",
+        "CS 4476"
+       ],
+       "Fall 2027": [
+        "CS 4510",
+        "CS 4635",
+        "CS 4726",
+        "CS 4220",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "interest",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 33.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 6,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 11 credits a term (at most 15); 1 term more than the shortest option, 2 more credits in total than the smallest plan, 6 courses match your interests, and 2 courses depend on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season",
+       "weak_estimate"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4263",
+        "CS 3251",
+        "CS 4725",
+        "CS 4476",
+        "CS 4644"
+       ],
+       "Fall 2027": [
+        "CS 4262",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4641",
+        "CS 4267"
+       ],
+       "Spring 2028": [
+        "CS 4271"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 31.0,
+      "max_credits": 13.0,
+      "complete": true,
+      "extra_prerequisite_credits": 0,
+      "interest_matches": 3,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 10.3 credits a term (at most 13); 1 term more than the shortest option, 3 courses match your interests, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "CS 4263",
+        "MATH 3215",
+        "CS 3600",
+        "CS 4117"
+       ],
+       "Fall 2027": [
+        "CS 4510",
+        "CS 4635",
+        "CS 4641",
+        "CS 4726"
+       ],
+       "Spring 2028": [
+        "CS 4400",
+        "CS 4240"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "P20",
+    "first_term_note": null,
+    "stage": "junior",
+    "case": "very narrow availability",
+    "first_term_matches_next_semester_plan": true,
+    "pathways": [
+     {
+      "id": "fastest",
+      "finish_label": "Fall 2027",
+      "semesters": 2,
+      "total_credits": 28.0,
+      "max_credits": 15.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Fall 2027, averaging 14 credits a term (at most 15); 1 term fewer than the next option.",
+      "unplanned": [],
+      "risks": [],
+      "terms": {
+       "Spring 2027": [
+        "ISYE 3770",
+        "CS 4644",
+        "CS 4660",
+        "CS 4803",
+        "PSYC 1101"
+       ],
+       "Fall 2027": [
+        "PSYC 2015",
+        "CS 3600",
+        "CS 4290",
+        "CS 4400"
+       ]
+      }
+     },
+     {
+      "id": "lighter",
+      "finish_label": "Spring 2028",
+      "semesters": 3,
+      "total_credits": 28.0,
+      "max_credits": 12.0,
+      "complete": true,
+      "extra_prerequisite_credits": 3.0,
+      "interest_matches": 0,
+      "tradeoff": "Covers the remaining audit requirements by Spring 2028, averaging 9.3 credits a term (at most 12); 1 term more than the shortest option, and 1 course depends on a single season or an uncertain offering.",
+      "unplanned": [],
+      "risks": [
+       "one_season"
+      ],
+      "terms": {
+       "Spring 2027": [
+        "ISYE 3770",
+        "CS 4644",
+        "CS 4660",
+        "CS 4803"
+       ],
+       "Fall 2027": [
+        "PSYC 1101",
+        "CS 3600",
+        "CS 4220",
+        "CS 4400"
+       ],
+       "Spring 2028": [
+        "PSYC 2015"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "planted_errors": {
+   "repeated course": [
+    56,
+    56
+   ],
+   "credit limit": [
+    56,
+    56
+   ],
+   "requirement coverage": [
+    56,
+    56
+   ],
+   "claims complete but isn't": [
+    56,
+    56
+   ],
+   "advisor note": [
+    3,
+    3
+   ],
+   "registered course moved": [
+    3,
+    3
+   ],
+   "prerequisite order": [
+    51,
+    51
+   ]
+  },
+  "naive": {
+   "pathways": 20,
+   "valid": 0,
+   "broken": {
+    "prerequisite order": 20,
+    "repeated course": 0,
+    "credit limit": 0,
+    "requirement coverage": 0,
+    "season never offered": 17,
+    "first-term timetable": 9,
+    "advisor note": 0,
+    "registered course moved": 0,
+    "unneeded prerequisite": 0,
+    "claims complete but isn't": 0
+   }
+  }
+ },
+ "backtest": {
+  "runs": [
+   {
+    "target": "202608",
+    "known_before": "202608",
+    "same_season_terms": 4,
+    "group": "all courses",
+    "estimate": {
+     "predicted": 1794,
+     "actual": 1804,
+     "correct": 1529,
+     "precision": 0.852,
+     "recall": 0.848
+    },
+    "half_of_past_terms": {
+     "predicted": 1849,
+     "actual": 1804,
+     "correct": 1493,
+     "precision": 0.807,
+     "recall": 0.828
+    },
+    "never_seen_before": 85
+   },
+   {
+    "target": "202608",
+    "known_before": "202608",
+    "same_season_terms": 4,
+    "group": "undergraduate",
+    "estimate": {
+     "predicted": 1054,
+     "actual": 1054,
+     "correct": 908,
+     "precision": 0.861,
+     "recall": 0.861
+    },
+    "half_of_past_terms": {
+     "predicted": 1074,
+     "actual": 1054,
+     "correct": 883,
+     "precision": 0.822,
+     "recall": 0.838
+    },
+    "never_seen_before": 44
+   },
+   {
+    "target": "202608",
+    "known_before": "202608",
+    "same_season_terms": 4,
+    "group": "undergraduate CS",
+    "estimate": {
+     "predicted": 68,
+     "actual": 65,
+     "correct": 60,
+     "precision": 0.882,
+     "recall": 0.923
+    },
+    "half_of_past_terms": {
+     "predicted": 68,
+     "actual": 65,
+     "correct": 59,
+     "precision": 0.868,
+     "recall": 0.908
+    },
+    "never_seen_before": 3
+   },
+   {
+    "target": "202602",
+    "known_before": "202602",
+    "same_season_terms": 3,
+    "group": "all courses",
+    "estimate": {
+     "predicted": 1701,
+     "actual": 1746,
+     "correct": 1409,
+     "precision": 0.828,
+     "recall": 0.807
+    },
+    "half_of_past_terms": {
+     "predicted": 1619,
+     "actual": 1746,
+     "correct": 1346,
+     "precision": 0.831,
+     "recall": 0.771
+    },
+    "never_seen_before": 98
+   },
+   {
+    "target": "202602",
+    "known_before": "202602",
+    "same_season_terms": 3,
+    "group": "undergraduate",
+    "estimate": {
+     "predicted": 1023,
+     "actual": 1054,
+     "correct": 866,
+     "precision": 0.847,
+     "recall": 0.822
+    },
+    "half_of_past_terms": {
+     "predicted": 987,
+     "actual": 1054,
+     "correct": 829,
+     "precision": 0.84,
+     "recall": 0.787
+    },
+    "never_seen_before": 53
+   },
+   {
+    "target": "202602",
+    "known_before": "202602",
+    "same_season_terms": 3,
+    "group": "undergraduate CS",
+    "estimate": {
+     "predicted": 67,
+     "actual": 70,
+     "correct": 62,
+     "precision": 0.925,
+     "recall": 0.886
+    },
+    "half_of_past_terms": {
+     "predicted": 63,
+     "actual": 70,
+     "correct": 55,
+     "precision": 0.873,
+     "recall": 0.786
+    },
+    "never_seen_before": 3
+   },
+   {
+    "target": "202605",
+    "known_before": "202605",
+    "same_season_terms": 3,
+    "group": "all courses",
+    "estimate": {
+     "predicted": 343,
+     "actual": 361,
+     "correct": 277,
+     "precision": 0.808,
+     "recall": 0.767
+    },
+    "half_of_past_terms": {
+     "predicted": 328,
+     "actual": 361,
+     "correct": 263,
+     "precision": 0.802,
+     "recall": 0.729
+    },
+    "never_seen_before": 9
+   },
+   {
+    "target": "202605",
+    "known_before": "202605",
+    "same_season_terms": 3,
+    "group": "undergraduate",
+    "estimate": {
+     "predicted": 226,
+     "actual": 248,
+     "correct": 186,
+     "precision": 0.823,
+     "recall": 0.75
+    },
+    "half_of_past_terms": {
+     "predicted": 228,
+     "actual": 248,
+     "correct": 186,
+     "precision": 0.816,
+     "recall": 0.75
+    },
+    "never_seen_before": 4
+   },
+   {
+    "target": "202605",
+    "known_before": "202605",
+    "same_season_terms": 3,
+    "group": "undergraduate CS",
+    "estimate": {
+     "predicted": 27,
+     "actual": 34,
+     "correct": 22,
+     "precision": 0.815,
+     "recall": 0.647
+    },
+    "half_of_past_terms": {
+     "predicted": 27,
+     "actual": 34,
+     "correct": 23,
+     "precision": 0.852,
+     "recall": 0.676
+    },
+    "never_seen_before": 1
+   },
+   {
+    "target": "202508",
+    "known_before": "202508",
+    "same_season_terms": 3,
+    "group": "all courses",
+    "estimate": {
+     "predicted": 1746,
+     "actual": 1794,
+     "correct": 1487,
+     "precision": 0.852,
+     "recall": 0.829
+    },
+    "half_of_past_terms": {
+     "predicted": 1650,
+     "actual": 1794,
+     "correct": 1413,
+     "precision": 0.856,
+     "recall": 0.788
+    },
+    "never_seen_before": 103
+   },
+   {
+    "target": "202508",
+    "known_before": "202508",
+    "same_season_terms": 3,
+    "group": "undergraduate",
+    "estimate": {
+     "predicted": 1014,
+     "actual": 1054,
+     "correct": 877,
+     "precision": 0.865,
+     "recall": 0.832
+    },
+    "half_of_past_terms": {
+     "predicted": 966,
+     "actual": 1054,
+     "correct": 834,
+     "precision": 0.863,
+     "recall": 0.791
+    },
+    "never_seen_before": 59
+   },
+   {
+    "target": "202508",
+    "known_before": "202508",
+    "same_season_terms": 3,
+    "group": "undergraduate CS",
+    "estimate": {
+     "predicted": 66,
+     "actual": 68,
+     "correct": 62,
+     "precision": 0.939,
+     "recall": 0.912
+    },
+    "half_of_past_terms": {
+     "predicted": 64,
+     "actual": 68,
+     "correct": 58,
+     "precision": 0.906,
+     "recall": 0.853
+    },
+    "never_seen_before": 3
+   },
+   {
+    "target": "202608",
+    "known_before": "202508",
+    "same_season_terms": 3,
+    "group": "all courses",
+    "estimate": {
+     "predicted": 1746,
+     "actual": 1804,
+     "correct": 1440,
+     "precision": 0.825,
+     "recall": 0.798
+    },
+    "half_of_past_terms": {
+     "predicted": 1650,
+     "actual": 1804,
+     "correct": 1370,
+     "precision": 0.83,
+     "recall": 0.759
+    },
+    "never_seen_before": 160
+   },
+   {
+    "target": "202608",
+    "known_before": "202508",
+    "same_season_terms": 3,
+    "group": "undergraduate",
+    "estimate": {
+     "predicted": 1014,
+     "actual": 1054,
+     "correct": 843,
+     "precision": 0.831,
+     "recall": 0.8
+    },
+    "half_of_past_terms": {
+     "predicted": 966,
+     "actual": 1054,
+     "correct": 812,
+     "precision": 0.841,
+     "recall": 0.77
+    },
+    "never_seen_before": 89
+   },
+   {
+    "target": "202608",
+    "known_before": "202508",
+    "same_season_terms": 3,
+    "group": "undergraduate CS",
+    "estimate": {
+     "predicted": 66,
+     "actual": 65,
+     "correct": 59,
+     "precision": 0.894,
+     "recall": 0.908
+    },
+    "half_of_past_terms": {
+     "predicted": 64,
+     "actual": 65,
+     "correct": 55,
+     "precision": 0.859,
+     "recall": 0.846
+    },
+    "never_seen_before": 4
+   },
+   {
+    "target": "202602",
+    "known_before": "202502",
+    "same_season_terms": 2,
+    "group": "all courses",
+    "estimate": {
+     "predicted": 1665,
+     "actual": 1746,
+     "correct": 1357,
+     "precision": 0.815,
+     "recall": 0.777
+    },
+    "half_of_past_terms": {
+     "predicted": 1970,
+     "actual": 1746,
+     "correct": 1435,
+     "precision": 0.728,
+     "recall": 0.822
+    },
+    "never_seen_before": 178
+   },
+   {
+    "target": "202602",
+    "known_before": "202502",
+    "same_season_terms": 2,
+    "group": "undergraduate",
+    "estimate": {
+     "predicted": 1004,
+     "actual": 1054,
+     "correct": 826,
+     "precision": 0.823,
+     "recall": 0.784
+    },
+    "half_of_past_terms": {
+     "predicted": 1160,
+     "actual": 1054,
+     "correct": 870,
+     "precision": 0.75,
+     "recall": 0.825
+    },
+    "never_seen_before": 101
+   },
+   {
+    "target": "202602",
+    "known_before": "202502",
+    "same_season_terms": 2,
+    "group": "undergraduate CS",
+    "estimate": {
+     "predicted": 64,
+     "actual": 70,
+     "correct": 56,
+     "precision": 0.875,
+     "recall": 0.8
+    },
+    "half_of_past_terms": {
+     "predicted": 67,
+     "actual": 70,
+     "correct": 57,
+     "precision": 0.851,
+     "recall": 0.814
+    },
+    "never_seen_before": 9
+   }
+  ],
+  "confidence": {
+   "likely, high": {
+    "offered": 659,
+    "courses": 703
+   },
+   "likely, low": {
+    "offered": 110,
+    "courses": 177
+   },
+   "likely, medium": {
+    "offered": 139,
+    "courses": 174
+   },
+   "unlikely, high": {
+    "offered": 39,
+    "courses": 693
+   },
+   "unlikely, low": {
+    "offered": 45,
+    "courses": 137
+   },
+   "unlikely, medium": {
+    "offered": 18,
+    "courses": 136
+   }
+  },
+  "missed_cs": [
+   "CS 2740",
+   "CS 2803",
+   "CS 3300",
+   "CS 4392",
+   "CS 4462"
+  ],
+  "wrong_cs": [
+   "CS 3312",
+   "CS 3801",
+   "CS 4239",
+   "CS 4240",
+   "CS 4420",
+   "CS 4472",
+   "CS 4476",
+   "CS 4801"
+  ]
+ }
+}

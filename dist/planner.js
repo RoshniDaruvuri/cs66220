@@ -33,13 +33,20 @@ function generate(courseIds,prefs={},completed=[]){
  const p=preferences(prefs),done=new Set(completed.map(norm));
  const selected=[...new Set(courseIds.map(norm))].filter(id=>!done.has(id)).map(id=>courses.find(c=>c.id===id)).filter(Boolean);
  if(!selected.length||selected.length>12)return [];
- let options=selected.map(c=>c.sections.filter(s=>s.meetings.every(m=>m.start>=p.earliest&&m.end<=p.latest&&!m.days.includes(p.freeDay))&&(!(s.crns?.length>1)||!selfConflict(s,p.buffer))));
+ let options=selected.map(c=>c.sections.filter(s=>s.meetings.every(m=>m.start>=p.earliest&&m.end<=p.latest&&!m.days.includes(p.freeDay))&&(!(s.crns?.length>1)||!selfConflict(s,p.buffer))&&(!p.allow?.[c.id]||p.allow[c.id](s))));
  if(options.some(x=>!x.length))return [];
  /* Labs of one lecture that meet at the same times make the same week: search one of each, so options stay distinct. */
  options=options.map(list=>{const seen=new Set();return list.filter(s=>{if(!s.crns||s.crns.length<2)return true;const key=s.crns[0]+'|'+s.meetings.map(m=>m.days.join('')+m.start+'-'+m.end).sort().join(',');return !seen.has(key)&&seen.add(key);});});
  let visits=0;const results=[];
  function walk(i,list){if(++visits>50000)return;if(i===options.length){const metrics=analyze(list,p);results.push({sections:[...list],score:metrics.score,metrics});return;}for(const s of options[i])if(list.every(x=>!overlaps(x,s,p.buffer)))walk(i+1,[...list,s]);}
  walk(0,[]);const best=results.sort((a,b)=>b.score-a.score||a.metrics.gapMinutes-b.metrics.gapMinutes).slice(0,5);best.forEach(r=>{r.searchTruncated=visits>50000;});best.truncated=visits>50000;best.visits=visits;return best;
+}
+/* Best acceptable section of one course that fits around sections already chosen, or null. */
+function placeCourse(others,id,prefs,accept){
+ const p=preferences(prefs),c=courses.find(x=>x.id===id);
+ const fits=(c?.sections||[]).filter(s=>accept(s)&&s.meetings.every(m=>m.start>=p.earliest&&m.end<=p.latest&&!m.days.includes(p.freeDay))&&(!(s.crns?.length>1)||!selfConflict(s,p.buffer))&&others.every(o=>!overlaps(o,s,p.buffer)));
+ const score=s=>analyze([...others,s],p).score;
+ return fits.length?[...others,fits.reduce((best,s)=>score(s)>score(best)?s:best)]:null;
 }
 function parseCompleted(text){return [...new Set((String(text).toUpperCase().match(/\b[A-Z]{2,5}[\s-]*\d{4}[A-Z]?\b/g)||[]).map(norm))];}
 const pad=n=>String(n).padStart(2,'0');
@@ -105,5 +112,5 @@ async function loadLiveTerm(termCode='202702'){
  const url='https://gt-scheduler.github.io/crawler-v2/'+termCode+'.json';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
  try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('The term data could not be loaded ('+response.status+').');return normalizeLiveTerm(await response.json(),String(termCode));}finally{clearTimeout(timeout);}
 }
-root.BuzzPlanner={courses,overlaps,generate,analyze,parseCompleted,exportICS,setCourses,resetCourses,loadLiveTerm,normalizeLiveTerm};
+root.BuzzPlanner={courses,overlaps,generate,placeCourse,analyze,parseCompleted,exportICS,setCourses,resetCourses,loadLiveTerm,normalizeLiveTerm};
 })(typeof window!=='undefined'?window:globalThis);
