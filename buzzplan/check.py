@@ -42,9 +42,10 @@ class Meeting:
     def timed(self) -> bool:
         return self.start is not None and bool(self.days)
 
-    def overlaps(self, other: "Meeting") -> bool:
+    def overlaps(self, other: "Meeting", buffer: int = 0) -> bool:
+        """``buffer``: minutes needed between the two."""
         return (self.timed and other.timed and bool(set(self.days) & set(other.days))
-                and self.start < other.end and other.start < self.end)
+                and self.start < other.end + buffer and other.start < self.end + buffer)
 
     def describe(self) -> str:
         if not self.timed:
@@ -63,8 +64,8 @@ class Section:
     meetings: tuple[Meeting, ...]
     instructors: tuple[str, ...] = ()
 
-    def conflicts_with(self, other: "Section") -> bool:
-        return any(a.overlaps(b) for a in self.meetings for b in other.meetings)
+    def conflicts_with(self, other: "Section", buffer: int = 0) -> bool:
+        return any(a.overlaps(b, buffer) for a in self.meetings for b in other.meetings)
 
     @property
     def has_tba(self) -> bool:
@@ -269,8 +270,8 @@ def _fits_blocks(option: tuple[Section, ...], blocks: Sequence[Block]) -> bool:
     return not any(m.overlaps(b) for s in option for m in s.meetings for b in bm)
 
 
-def _option_conflicts(a: tuple[Section, ...], b: tuple[Section, ...]) -> bool:
-    return any(x.conflicts_with(y) for x in a for y in b)
+def _option_conflicts(a: tuple[Section, ...], b: tuple[Section, ...], buffer: int = 0) -> bool:
+    return any(x.conflicts_with(y, buffer) for x in a for y in b)
 
 
 def _internal_conflict(option: tuple[Section, ...]) -> bool:
@@ -297,7 +298,7 @@ def _schedule_metrics(options: Sequence[tuple[Section, ...]]) -> tuple[int, int]
 
 
 def find_schedules(choices: Mapping[str, list[tuple[Section, ...]]], limit: int = 3,
-                   max_nodes: int = MAX_SEARCH_NODES) -> tuple[list[dict[str, tuple[Section, ...]]], bool]:
+                   max_nodes: int = MAX_SEARCH_NODES, buffer: int = 0) -> tuple[list[dict[str, tuple[Section, ...]]], bool]:
     """Backtracking search for conflict-free section combinations.
 
     Returns up to ``limit`` schedules (fewest TBA sections, then fewest campus days, then fewest idle
@@ -321,7 +322,7 @@ def find_schedules(choices: Mapping[str, list[tuple[Section, ...]]], limit: int 
             found.append(dict(zip(order, picked)))
             return
         for opt in choices[order[i]]:
-            if all(not _option_conflicts(opt, p) for p in picked):
+            if all(not _option_conflicts(opt, p, buffer) for p in picked):
                 walk(i + 1, picked + [opt])
 
     walk(0, [])

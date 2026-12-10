@@ -1,0 +1,1091 @@
+{
+ "source": "OSCAR (registration.banner.gatech.edu), Spring 2027",
+ "sections_checked_at": "2026-12-10T19:46:18+00:00",
+ "courses": {
+  "CS 2110": {
+   "atlanta_sections": 14,
+   "crns": [
+    "22555",
+    "26676",
+    "26677",
+    "26679",
+    "21206",
+    "27801",
+    "26681",
+    "26682",
+    "26786",
+    "26787"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1331 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Cannot be enrolled in one of the following Levels:",
+    "Graduate Semester (GS)",
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 2200": {
+   "atlanta_sections": 12,
+   "crns": [
+    "20185",
+    "28336",
+    "29228",
+    "28785",
+    "28791",
+    "28792",
+    "31645",
+    "31646",
+    "31647",
+    "35042"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2110 | Undergraduate Semester | C | ",
+    "Or | ( |  |  | Electrical & Computer Engr | 2020 | Undergraduate Semester | C | ",
+    "And |  |  |  | Electrical & Computer Engr | 2035 | Undergraduate Semester | C | )"
+   ],
+   "restrictions": [
+    "Cannot be enrolled in one of the following Levels:",
+    "Graduate Semester (GS)",
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 2340": {
+   "atlanta_sections": 4,
+   "crns": [
+    "24688",
+    "20918",
+    "28482",
+    "35043"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1332 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Cannot be enrolled in one of the following Levels:",
+    "Graduate Semester (GS)",
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 3510": {
+   "atlanta_sections": 3,
+   "crns": [
+    "21207",
+    "27391",
+    "33204"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 2050 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2051 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Mathematics | 2106 | Undergraduate Semester | C | )",
+    "And | ( |  |  | Computer Science | 1332 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Mathematics | 3012 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3022 | Undergraduate Semester | D | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 3511": {
+   "atlanta_sections": 1,
+   "crns": [
+    "31306"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 2050 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2051 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Mathematics | 2106 | Undergraduate Semester | C | )",
+    "And | ( |  |  | Computer Science | 1332 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Mathematics | 3012 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3022 | Undergraduate Semester | D | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 3600": {
+   "atlanta_sections": 1,
+   "crns": [
+    "33171"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1332 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4010": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4057": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Management | 2200 | Undergraduate Semester | D | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4117": {
+   "atlanta_sections": 2,
+   "crns": [
+    "31702",
+    "31839"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Electrical & Computer Engr | 2035 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 2036 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2200 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4220": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2200 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 3057 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 3058 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4238": {
+   "atlanta_sections": 1,
+   "crns": [
+    "30755"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3210 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4239": {
+   "atlanta_sections": 1,
+   "crns": [
+    "30823"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 4235 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 3235 | Undergraduate Semester | C | )",
+    "Or |  |  |  | Computer Science | 4725 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Management | 4058 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4240": {
+   "atlanta_sections": 2,
+   "crns": [
+    "28013",
+    "34905"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1332 | Undergraduate Semester | C | ",
+    "And |  |  |  | Computer Science | 2200 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4243": {
+   "atlanta_sections": 1,
+   "crns": [
+    "31703"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 3235 | Undergraduate Semester | C | ",
+    "And |  |  |  | Computer Science | 3237 | Undergraduate Semester | C | )",
+    "Or |  |  |  | International Affairs | 3044 | Undergraduate Semester | D | ",
+    "Or |  |  |  | International Affairs | 2040 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Public Policy | 3502 | Undergraduate Semester | D | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4251": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3251 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4262": {
+   "atlanta_sections": 1,
+   "crns": [
+    "34961"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3251 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4263": {
+   "atlanta_sections": 1,
+   "crns": [
+    "30783"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4265": {
+   "atlanta_sections": 1,
+   "crns": [
+    "31860"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 3510 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 3511 | Undergraduate Semester | C | )",
+    "And | ( |  |  | Computer Science | 2110 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2261 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2340 | Undergraduate Semester | C | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4267": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4271": {
+   "atlanta_sections": 1,
+   "crns": [
+    "34220"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2110 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 2035 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 2036 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4365": {
+   "atlanta_sections": 1,
+   "crns": [
+    "27972"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3210 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 4400 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4400": {
+   "atlanta_sections": 2,
+   "crns": [
+    "20187",
+    "30508"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1301 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Computer Science | 1315 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Computer Science | 1371 | Undergraduate Semester | D | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4423": {
+   "atlanta_sections": 1,
+   "crns": [
+    "31742"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1332 | Undergraduate Semester | C | ",
+    "And | ( |  |  | Computer Science | 2200 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Electrical & Computer Engr | 3058 | Undergraduate Semester | C | )",
+    "And |  |  |  | Computer Science | 4400 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4455": {
+   "atlanta_sections": 1,
+   "crns": [
+    "20919"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3451 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4470": {
+   "atlanta_sections": 1,
+   "crns": [
+    "33153"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2340 | Undergraduate Semester | C | ",
+    "And | ( |  |  | Computer Science | 3750 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Psychology | 3750 | Undergraduate Semester | C | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4475": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1301 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 1315 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 1371 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4476": {
+   "atlanta_sections": 1,
+   "crns": [
+    "26087"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Mathematics | 2605 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2401 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 24X1 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 2411 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2550 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2561 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2X51 | Undergraduate Semester | T | )",
+    "And | ( |  |  | Mathematics | 1553 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X54 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1554 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1564 | Undergraduate Semester | D | )",
+    "And | ( |  |  |  |  |  |  | ",
+    " | ( |  |  | Computer Science | 2110 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2261 | Undergraduate Semester | C | )",
+    "Or | ( |  |  | Electrical & Computer Engr | 2020 | Undergraduate Semester | C | ",
+    "And |  |  |  | Electrical & Computer Engr | 2035 | Undergraduate Semester | C | )",
+    " |  |  |  |  |  |  |  | )",
+    "And | ( |  |  | Computer Science | 3510 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 3511 | Undergraduate Semester | C | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4488": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1332 | Undergraduate Semester | C | ",
+    "And | ( |  |  | Computer Science | 2110 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 2261 | Undergraduate Semester | C | )",
+    "And |  |  |  | Computer Science | 2340 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4497": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3451 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4510": {
+   "atlanta_sections": 2,
+   "crns": [
+    "23549",
+    "29025"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 3510 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 3511 | Undergraduate Semester | C | )",
+    "And | ( |  |  | Mathematics | 3012 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3022 | Undergraduate Semester | D | )",
+    "And | ( |  |  | Mathematics | 3215 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3235 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3225 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3770 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 3670 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Civil and Environmental Engr | 3770 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Industrial & Systems Engr | 3770 | Undergraduate Semester | D | ",
+    "Or | ( |  |  | Industrial & Systems Engr | 2027 | Undergraduate Semester | D | ",
+    "And | ( |  |  | Industrial & Systems Engr | 2028 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Industrial & Systems Engr | 3030 | Undergraduate Semester | D | )",
+    " |  |  |  |  |  |  |  | )",
+    " |  |  |  |  |  |  |  | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4590": {
+   "atlanta_sections": 1,
+   "crns": [
+    "24105"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4635": {
+   "atlanta_sections": 2,
+   "crns": [
+    "31690",
+    "35718"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3600 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4641": {
+   "atlanta_sections": 3,
+   "crns": [
+    "24701",
+    "33156",
+    "35045"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 1332 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Industrial & Systems Engr | 3133 | Undergraduate Semester | C | )",
+    "And | ( |  |  | Mathematics | 1553 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X53 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1554 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X54 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1564 | Undergraduate Semester | D | )",
+    "And | ( |  |  | Mathematics | 1551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X51 | Undergraduate Semester | T | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4644": {
+   "atlanta_sections": 1,
+   "crns": [
+    "28930"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Mathematics | 2605 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2401 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 24X1 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2411 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2550 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2561 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2X51 | Undergraduate Semester | D | )",
+    "And | ( |  |  | Computer Science | 2110 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Computer Science | 2261 | Undergraduate Semester | D | )",
+    "And | ( |  |  | Computer Science | 3510 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Computer Science | 3511 | Undergraduate Semester | D | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4646": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3600 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4649": {
+   "atlanta_sections": 1,
+   "crns": [
+    "34974"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 1332 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4650": {
+   "atlanta_sections": 1,
+   "crns": [
+    "26715"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Computer Science | 3510 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 3511 | Undergraduate Semester | C | )",
+    "And | ( |  |  | Mathematics | 2550 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2561 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2401 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 24X1 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 2X51 | Undergraduate Semester | T | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4660": {
+   "atlanta_sections": 2,
+   "crns": [
+    "23898",
+    "35785"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4665": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 4660 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4675": {
+   "atlanta_sections": 1,
+   "crns": [
+    "27974"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2200 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 3057 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Electrical & Computer Engr | 3058 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4698": {
+   "atlanta_sections": 86,
+   "crns": [
+    "25435",
+    "26066",
+    "26191",
+    "31547",
+    "30441",
+    "22440",
+    "24940",
+    "30332",
+    "30157",
+    "30299"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)",
+    "Must be enrolled in one of the following Classes:",
+    "Junior (JR)",
+    "Senior (SR)"
+   ]
+  },
+  "CS 4723": {
+   "atlanta_sections": 2,
+   "crns": [
+    "29793",
+    "29794"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2340 | Undergraduate Semester | C | ",
+    "And | ( |  |  | Computer Science | 3001 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 4001 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 4002 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 4003 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Computer Science | 4726 | Undergraduate Semester | C | ",
+    "Or |  |  |  | Serve, Learn, Sustain | 3110 | Undergraduate Semester | C | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4725": {
+   "atlanta_sections": 1,
+   "crns": [
+    "28250"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4726": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4731": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 3600 | Undergraduate Semester | C | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4741": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4770": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Computer Science | 2340 | Undergraduate Semester | C | ",
+    "And |  |  |  | Lit, Communication & Culture | 2700 | Undergraduate Semester | D | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4816": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4854": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4873": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Cannot be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4903": {
+   "atlanta_sections": 74,
+   "crns": [
+    "20094",
+    "20095",
+    "20096",
+    "20097",
+    "24928",
+    "32605",
+    "23890",
+    "34544",
+    "20098",
+    "20799"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "CS 4980": {
+   "atlanta_sections": 76,
+   "crns": [
+    "25197",
+    "22021",
+    "25415",
+    "26263",
+    "29319",
+    "22316",
+    "25957",
+    "22829",
+    "22072",
+    "23738"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "ISYE 3770": {
+   "atlanta_sections": 10,
+   "crns": [
+    "20324",
+    "23943",
+    "27849",
+    "33420",
+    "33421",
+    "33422",
+    "33423",
+    "25758",
+    "24727",
+    "31946"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Mathematics | 2550 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2561 | Undergraduate Semester | D | ",
+    "Or | ( |  |  | Mathematics | 2X51 | Undergraduate Semester | T | ",
+    "And | ( |  |  | Mathematics | 1522 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1553 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1554 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1564 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X53 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1X54 | Undergraduate Semester | T | )",
+    " |  |  |  |  |  |  |  | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "MATH 2550": {
+   "atlanta_sections": 13,
+   "crns": [
+    "26773",
+    "24736",
+    "24737",
+    "24695",
+    "24696",
+    "24697",
+    "30468",
+    "29458",
+    "29459",
+    "24738"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Mathematics | 1552 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X52 | Undergraduate Semester | T | )",
+    "And | ( |  |  | Mathematics | 1553 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1554 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X54 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1564 | Undergraduate Semester | D | )"
+   ],
+   "restrictions": [
+    "Cannot be enrolled in one of the following Levels:",
+    "Graduate Semester (GS)",
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "MATH 2551": {
+   "atlanta_sections": 41,
+   "crns": [
+    "26728",
+    "24342",
+    "24343",
+    "24344",
+    "28824",
+    "29461",
+    "29462",
+    "29463",
+    "24345",
+    "26322"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Mathematics | 1552 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X52 | Undergraduate Semester | T | )",
+    "And | ( |  |  | Mathematics | 1553 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X54 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1554 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1564 | Undergraduate Semester | D | )"
+   ],
+   "restrictions": [
+    "Cannot be enrolled in one of the following Levels:",
+    "Graduate Semester (GS)",
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "MATH 3012": {
+   "atlanta_sections": 7,
+   "crns": [
+    "30455",
+    "20394",
+    "20925",
+    "20555",
+    "29427",
+    "25875",
+    "28797"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " | ( |  |  | Mathematics | 1552 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X52 | Undergraduate Semester | T | )",
+    "And | ( |  |  | Mathematics | 1553 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1554 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 1X54 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 1564 | Undergraduate Semester | D | )"
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "MATH 3022": {
+   "atlanta_sections": 0,
+   "crns": [],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "No prerequisite information available."
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "MATH 3215": {
+   "atlanta_sections": 2,
+   "crns": [
+    "29474",
+    "20395"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Mathematics | 2550 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2X51 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 2551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2561 | Undergraduate Semester | D | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  },
+  "MATH 3670": {
+   "atlanta_sections": 3,
+   "crns": [
+    "28119",
+    "23923",
+    "28120"
+   ],
+   "prerequisites": [
+    "Catalog Prerequisites",
+    "And/Or |  | Test | Score | Subject | Course Number | Level | Grade | ",
+    " |  |  |  | Mathematics | 2550 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2551 | Undergraduate Semester | D | ",
+    "Or |  |  |  | Mathematics | 2X51 | Undergraduate Semester | T | ",
+    "Or |  |  |  | Mathematics | 2561 | Undergraduate Semester | D | "
+   ],
+   "restrictions": [
+    "Must be enrolled in one of the following Campuses:",
+    "Georgia Tech-Atlanta * (A)"
+   ]
+  }
+ }
+}

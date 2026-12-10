@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Iterable, Mapping, Optional, Sequence
+from typing import Iterable, Mapping, Optional, Sequence, Union
 
 from . import prereq
 from .audit import codes_in_text
@@ -60,10 +60,14 @@ class PlanBuilder:
 
     def __init__(self, catalog: Catalog, *, term: str, completed: object = (), in_progress: Sequence[str] = (),
                  registered: Sequence[Mapping] = (), requirements: Sequence[Mapping] = (), notes: Sequence[str] = (),
-                 available: Optional[Iterable[str]] = None, blocked: Sequence[Block] = (), credit_limit: float = 18,
+                 available: Union[Iterable[str], Mapping[str, Iterable[Iterable[str]]], None] = None, buffer: int = 0, blocked: Sequence[Block] = (), credit_limit: float = 18,
                  max_courses: int = 6, unavailable: Mapping[str, str] = {}, cancelled_crns: Iterable[str] = ()):
+        # available: what the browser's calendar can schedule, as course codes or {course: [[CRN, lab CRN], ...]}.
+        # With CRNs, courses are only picked if the calendar can place them; buffer is the travel time it keeps free.
         # unavailable: {course: reason} found by a live OSCAR check; cancelled_crns: sections OSCAR no longer lists
-        self.catalog, self.blocked = catalog, blocked
+        self.catalog, self.blocked, self.buffer = catalog, blocked, buffer
+        self.units = ({prereq.normalize_code(c): {frozenset(u) for u in units} for c, units in available.items()}
+                      if isinstance(available, Mapping) else None)
         self.credit_limit, self.max_courses = credit_limit, max_courses
         self.label = term_label(term)
         done = _completed_map(completed)
@@ -124,6 +128,7 @@ class PlanBuilder:
         if not off:
             return []
         return [o for o in off.options if not _internal_conflict(o) and (not respect_blocks or _fits_blocks(o, self.blocked))
+                and (self.units is None or frozenset(s.crn for s in o) in self.units.get(code, ()))
                 and not any(s.crn in self.cancelled for s in o)]
 
     def not_offered(self, c: str) -> str:
@@ -131,7 +136,16 @@ class PlanBuilder:
             return f"only offered {' / '.join(self.catalog.elsewhere[c])} in {self.label}, not on the Atlanta campus"
         if c not in self.catalog.offerings:
             return f"not offered in {self.label}"
-        return "has linked lab/recitation sections the calendar can't schedule yet; add it in OSCAR"
+        return "has sections or labs the calendar can't schedule (no set times, or labs it can't match to a lecture); add it in OSCAR"
+
+    def outside_times(self, code: str) -> str:
+        """Why no section fits, naming the smallest set of times the student would have to free up."""
+        blocks = [b.as_meeting() for b in self.blocked]
+        clashes = [[m.describe() for s in o for m in s.meetings if any(m.overlaps(b) for b in blocks)]
+                   for o in self.usable(code, respect_blocks=False)]
+        if not clashes:
+            return "no section fits your available times"
+        return "no section fits your available times; the closest one also needs " + " and ".join(dict.fromkeys(min(clashes, key=len)))
 
     def credits_of(self, code: str) -> float:
         return max(o[0].credits for o in self.catalog.offerings[code].options)
@@ -142,11 +156,11 @@ class PlanBuilder:
             return "course limit reached"
         opts = self.usable(code) or (self.usable(code, respect_blocks=False) if fixed else [])
         if not opts:
-            return "no section fits your available times"
+            return self.outside_times(code)
         cr = self.credits_of(code)
         if self.total + cr > self.credit_limit:
             return "over your credit limit"
-        if not find_schedules({**self.choices, code: opts}, limit=1)[0]:
+        if not find_schedules({**self.choices, code: opts}, limit=1, buffer=self.buffer)[0]:
             return "conflicts with the other planned courses in every section combination"
         self.choices[code] = opts
         self.total += cr
@@ -246,7 +260,8 @@ class PlanBuilder:
         for r in self.reqs:
             if r["met"] >= r["need"]:
                 continue
-            if self.candidates(r) and (self.total >= target_credits or len(self.picks) >= self.max_courses):
+            untried = any(c not in r["skips"] for c, _ in self.candidates(r))  # the rest have a more useful reason
+            if untried and (self.total >= target_credits or len(self.picks) >= self.max_courses):
                 reason = "Credit target reached; plan this in a later term."
             elif not r["options"]:
                 reason = "No matching courses were found for this rule."

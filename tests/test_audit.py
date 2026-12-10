@@ -183,7 +183,7 @@ def test_suggest_stops_at_credit_target(feed):
 def test_suggest_explains_courses_the_calendar_cannot_schedule(feed):
     reqs = [{"name": "Lab", "count": 1, "unit": "classes", "courses": ["L 2100"]}]
     r = _suggest(feed, requirements=reqs, available=["A 1000"])  # the browser couldn't schedule L 2100
-    assert not r["picks"] and "linked lab/recitation" in r["unfilled"][0]["reason"]
+    assert not r["picks"] and "the calendar can't schedule" in r["unfilled"][0]["reason"]
 
 
 def test_suggest_endpoint_validates(feed):

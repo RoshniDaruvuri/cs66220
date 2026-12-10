@@ -17,6 +17,8 @@ const norm=s=>String(s).replace(/[^A-Za-z0-9]/g,'').toUpperCase();
 const defaults={earliest:480,latest:1080,freeDay:-1,gapWeight:'balanced',buffer:0,avoidFriday:false};
 function preferences(p){return {...defaults,...p,earliest:Number(p?.earliest??480),latest:Number(p?.latest??1080),freeDay:Number(p?.freeDay??-1),buffer:Math.max(0,Number(p?.buffer??0))};}
 function overlaps(a,b,buffer=0){return a.meetings.some(x=>b.meetings.some(y=>x.days.some(d=>y.days.includes(d))&&x.start<y.end+buffer&&y.start<x.end+buffer));}
+/* A lab that overlaps its own lecture, or leaves too little time to get there */
+const selfConflict=(s,buffer)=>s.meetings.some((a,i)=>s.meetings.slice(i+1).some(b=>a.start<b.end+buffer&&b.start<a.end+buffer&&a.days.some(d=>b.days.includes(d))));
 function analyze(sections,prefs={}){
  const p=preferences(prefs),conflicts=[],preferenceIssues=[],dayMeetings=[[],[],[],[],[]];
  sections.forEach(s=>s.meetings.forEach(m=>m.days.forEach(d=>{dayMeetings[d].push({...m,section:s});if(m.start<p.earliest||m.end>p.latest)preferenceIssues.push(s.code+' is outside preferred hours');if(d===p.freeDay)preferenceIssues.push(s.code+' meets on your requested free day');})));
@@ -31,8 +33,10 @@ function generate(courseIds,prefs={},completed=[]){
  const p=preferences(prefs),done=new Set(completed.map(norm));
  const selected=[...new Set(courseIds.map(norm))].filter(id=>!done.has(id)).map(id=>courses.find(c=>c.id===id)).filter(Boolean);
  if(!selected.length||selected.length>12)return [];
- const options=selected.map(c=>c.sections.filter(s=>s.meetings.every(m=>m.start>=p.earliest&&m.end<=p.latest&&!m.days.includes(p.freeDay))));
+ let options=selected.map(c=>c.sections.filter(s=>s.meetings.every(m=>m.start>=p.earliest&&m.end<=p.latest&&!m.days.includes(p.freeDay))&&(!(s.crns?.length>1)||!selfConflict(s,p.buffer))));
  if(options.some(x=>!x.length))return [];
+ /* Labs of one lecture that meet at the same times make the same week: search one of each, so options stay distinct. */
+ options=options.map(list=>{const seen=new Set();return list.filter(s=>{if(!s.crns||s.crns.length<2)return true;const key=s.crns[0]+'|'+s.meetings.map(m=>m.days.join('')+m.start+'-'+m.end).sort().join(',');return !seen.has(key)&&seen.add(key);});});
  let visits=0;const results=[];
  function walk(i,list){if(++visits>50000)return;if(i===options.length){const metrics=analyze(list,p);results.push({sections:[...list],score:metrics.score,metrics});return;}for(const s of options[i])if(list.every(x=>!overlaps(x,s,p.buffer)))walk(i+1,[...list,s]);}
  walk(0,[]);const best=results.sort((a,b)=>b.score-a.score||a.metrics.gapMinutes-b.metrics.gapMinutes).slice(0,5);best.forEach(r=>{r.searchTruncated=visits>50000;});best.truncated=visits>50000;best.visits=visits;return best;
@@ -46,7 +50,7 @@ function exportICS(sections,startDate,endDate){
  const start=date(startDate),end=date(endDate);if(end<start)throw Error('End date must follow the start date.');
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BuzzPlan//Sample Schedule//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:BuzzPlan '+(sections.some(s=>s.realData)?'schedule snapshot':'sample schedule'),'X-WR-TIMEZONE:America/New_York'];
  const days=['MO','TU','WE','TH','FR'];const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
- sections.forEach(s=>s.meetings.forEach((m,j)=>m.days.forEach(day=>{let first=new Date(start);const dow=(first.getUTCDay()+6)%7;first.setUTCDate(first.getUTCDate()+(day-dow+7)%7);if(first>end)return;const until=new Date(end);until.setUTCDate(until.getUTCDate()-(((until.getUTCDay()+6)%7)-day+7)%7);const count=1+Math.floor((until-first)/604800000);lines.push('BEGIN:VEVENT','UID:'+s.id+'-'+j+'-'+day+'-'+startDate+'@buzzplan','DTSTAMP:'+stamp,'DTSTART;TZID=America/New_York:'+localDate(first,m.start),'DTEND;TZID=America/New_York:'+localDate(first,m.end),'RRULE:FREQ=WEEKLY;COUNT='+count+';BYDAY='+days[day],'SUMMARY:'+escape(s.code+' — '+(s.realData?'section ':'sample section ')+s.label),'LOCATION:'+escape(s.location),'DESCRIPTION:'+(s.realData?'Imported timetable snapshot. Verify registration eligibility and current meeting times in official registration systems.':'Fictional demonstration schedule. Verify all times and dates in official registration systems.')+' Holidays are not excluded.','END:VEVENT');})));
+ sections.forEach(s=>s.meetings.forEach((m,j)=>m.days.forEach(day=>{let first=new Date(start);const dow=(first.getUTCDay()+6)%7;first.setUTCDate(first.getUTCDate()+(day-dow+7)%7);if(first>end)return;const until=new Date(end);until.setUTCDate(until.getUTCDate()-(((until.getUTCDay()+6)%7)-day+7)%7);const count=1+Math.floor((until-first)/604800000);lines.push('BEGIN:VEVENT','UID:'+s.id+'-'+j+'-'+day+'-'+startDate+'@buzzplan','DTSTAMP:'+stamp,'DTSTART;TZID=America/New_York:'+localDate(first,m.start),'DTEND;TZID=America/New_York:'+localDate(first,m.end),'RRULE:FREQ=WEEKLY;COUNT='+count+';BYDAY='+days[day],'SUMMARY:'+escape(s.code+' — '+(s.realData?'section ':'sample section ')+(m.part||s.label)+(s.crns?.length>1&&m.part!==s.label.split(' + ')[0]?' ('+m.type+')':'')),'LOCATION:'+escape(m.location||s.location),'DESCRIPTION:'+(s.realData?'Imported timetable snapshot. Verify registration eligibility and current meeting times in official registration systems.':'Fictional demonstration schedule. Verify all times and dates in official registration systems.')+' Holidays are not excluded.','END:VEVENT');})));
  lines.push('END:VCALENDAR');return lines.join('\r\n')+'\r\n';
 }
 
@@ -54,27 +58,47 @@ function setCourses(next){if(!Array.isArray(next)||!next.every(c=>c.id&&Array.is
 function resetCourses(){return setCourses(sampleCourses);}
 function decodeText(value){return String(value??'').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');}
 function prereqText(tree){if(!tree||!tree.length&&!tree.id)return '';if(tree.id)return tree.id+(tree.grade?' (minimum '+tree.grade+')':'');if(Array.isArray(tree))return '('+tree.slice(1).map(prereqText).filter(Boolean).join(tree[0]==='or'?' OR ':' AND ')+')';return '';}
+const sectionLetter=label=>(String(label).match(/^[A-Za-z]+/)||[String(label)])[0].toUpperCase();
+/* One section in the feed: a lecture, lab, studio or recitation. Labs and recitations carry 0 credits. */
+function readPart(cache,label,s){
+ const raw=Array.isArray(s[1])?s[1]:[],type=decodeText(cache.scheduleTypes?.[s[3]]||'').replace(/\*$/,'').trim(),meetings=[];
+ for(const m of raw){const match=(cache.periods[m[0]]||'').match(/^(\d{2})(\d{2})\s*-\s*(\d{2})(\d{2})$/),dayString=m[1]||'';if(!match||!/^[MTWRF]+$/.test(dayString))continue;
+ const start=Number(match[1])*60+Number(match[2]),end=Number(match[3])*60+Number(match[4]);if(end<=start||end>1440||Number(match[2])>59||Number(match[4])>59)continue;
+ meetings.push({days:[...new Set([...dayString].map(d=>'MTWRF'.indexOf(d)))],start,end,part:label,type,location:decodeText(m[2]),dateRange:cache.dateRanges?.[m[5]]||'',instructors:(m[4]||[]).map(decodeText)});}
+ const campus=decodeText(cache.campuses?.[s[4]]||'');
+ return {label,crn:String(s[0]),credits:typeof s[2]==='number'?s[2]:null,type,campus,atlanta:campus==='Georgia Tech-Atlanta *',meetings,timed:raw.length>0&&meetings.length===raw.length,restrictions:s[8]};
+}
+/* What a student registers for: a lecture, plus its lab if it has one. crns lists every CRN needed. */
+function toSection(course,unit,updatedAt){
+ const [lecture]=unit,meetings=unit.flatMap(p=>p.meetings),label=unit.map(p=>p.label).join(' + '),faculty=[...new Set(lecture.meetings.flatMap(m=>m.instructors))];
+ return {id:course.id+'-'+unit.map(p=>p.label).join('-'),courseId:course.id,code:course.code,title:course.title,credits:lecture.credits,area:course.area,color:course.color,label,crn:unit.map(p=>p.crn).join(' + '),crns:unit.map(p=>p.crn),
+ instructor:faculty.join(', ')||'Instructor TBA',location:[...new Set(meetings.map(m=>m.location))].join(' / '),meetings,knownSchedule:true,realData:true,termCode:course.termCode,campus:lecture.campus,scheduleType:lecture.type,untimedLab:unit.slice(1).filter(p=>!p.meetings.length).map(p=>p.label).join(', '),restrictions:lecture.restrictions,sourceUpdatedAt:updatedAt};
+}
 function normalizeLiveTerm(data,termCode){
  if(data.version!==3||!data.courses||!data.caches?.periods)throw Error('This data format is not supported. No schedule data was replaced.');
  const cache=data.caches,palette=['#051E39','#660064','#066034','#B39051','#EAAA00','#048A81','#BBE6F2','#8F713D'];
  const list=Object.entries(data.courses).map(([code,raw],index)=>{
  const id=norm(code),sample=sampleCourses.find(c=>c.id===id),color=sample?.color||palette[index%palette.length];
- const all=Object.entries(raw[1]||{}),hasComponents=all.some(([,s])=>Number(s[2])===0),course={id,code,title:decodeText(raw[0]),credits:Math.max(0,...all.map(([,s])=>typeof s[2]==='number'?s[2]:0)),area:sample?.area||code.split(' ')[0],color,prereqs:[],prereqText:prereqText(raw[2]),description:decodeText(raw[3]),realData:true,termCode,sections:[],hasUnscheduled:false,needsComponentReview:hasComponents,omittedSectionCount:0,sourceSectionCount:all.length};
- for(const [label,s] of all){
- let valid=Array.isArray(s[1])&&s[1].length>0;const meetings=[];
- for(const m of s[1]||[]){const period=cache.periods[m[0]]||'',match=period.match(/^(\d{2})(\d{2})\s*-\s*(\d{2})(\d{2})$/),dayString=m[1]||'';if(!match||!dayString||!/^[MTWRF]+$/.test(dayString)){valid=false;break;}
- const start=Number(match[1])*60+Number(match[2]),end=Number(match[3])*60+Number(match[4]);if(end<=start||end>1440||Number(match[2])>59||Number(match[4])>59){valid=false;break;}
- meetings.push({days:[...new Set([...dayString].map(d=>'MTWRF'.indexOf(d)))],start,end,location:decodeText(m[2]),dateRange:cache.dateRanges?.[m[5]]||'',instructors:(m[4]||[]).map(decodeText)});
+ const all=Object.entries(raw[1]||{}),course={id,code,title:decodeText(raw[0]),credits:Math.max(0,...all.map(([,s])=>typeof s[2]==='number'?s[2]:0)),area:sample?.area||code.split(' ')[0],color,prereqs:[],prereqText:prereqText(raw[2]),description:decodeText(raw[3]),realData:true,termCode,sections:[],hasUnscheduled:false,needsComponentReview:false,omittedSectionCount:0,sourceSectionCount:all.length};
+ const parts=all.map(([label,s])=>readPart(cache,label,s));
+ course.hasUnscheduled=parts.some(p=>!p.timed);
+ const here=parts.filter(p=>p.atlanta),lectures=here.filter(p=>p.credits>0),labs=here.filter(p=>p.credits===0),used=new Set();
+ for(const lecture of lectures){
+ if(!lecture.timed)continue;
+ /* Lectures pair with the labs that share their letter (A with A01, A02), which is how OSCAR links them. With one lecture, every lab is its lab. Otherwise the pairing is unknown, so the lecture is left out rather than guessed. */
+ let linked=labs.filter(l=>sectionLetter(l.label)===sectionLetter(lecture.label));
+ if(!linked.length&&lectures.length===1)linked=labs;
+ if(labs.length&&!linked.length)continue;
+ /* An unsupervised lab with no times has nothing to schedule, but its CRN is still needed. Other untimed labs are skipped. */
+ const units=labs.length?linked.filter(l=>l.timed||!l.meetings.length&&/^Unsupervised/.test(l.type)).map(l=>[lecture,l]):[[lecture]];
+ for(const unit of units){unit.forEach(p=>used.add(p.label));course.sections.push(toSection(course,unit,data.updatedAt));}
  }
- if(!valid)course.hasUnscheduled=true;
- const campus=decodeText(cache.campuses?.[s[4]]||'');const atlanta=campus==='Georgia Tech-Atlanta *';
- if(!valid||hasComponents||!atlanta||typeof s[2]!=='number'||s[2]<=0){course.omittedSectionCount++;continue;}
- const faculty=[...new Set(meetings.flatMap(m=>m.instructors))];course.sections.push({id:id+'-'+label,courseId:id,code,title:course.title,credits:s[2],area:course.area,color,label,crn:String(s[0]),instructor:faculty.join(', ')||'Instructor TBA',location:[...new Set(meetings.map(m=>m.location))].join(' / '),meetings,knownSchedule:true,realData:true,termCode,campus,scheduleType:decodeText(cache.scheduleTypes?.[s[3]]||''),restrictions:s[8],sourceUpdatedAt:data.updatedAt});
- }
- course.omittedReason=hasComponents?'Separate lab, recitation, or other zero-credit components require registration review. This course is excluded from automatic planning.':course.omittedSectionCount?'TBA, weekend, non-Atlanta, or variable-credit sections are excluded.':'';
+ course.needsComponentReview=labs.length>0&&!course.sections.length;
+ course.omittedSectionCount=parts.length-used.size;
+ course.omittedReason=course.needsComponentReview?'BuzzPlan can’t tell which lab or recitation goes with each lecture, or their times aren’t set. Plan this course in OSCAR.':course.omittedSectionCount?'TBA, weekend, non-Atlanta, variable-credit, or unmatched lab sections are excluded.':'';
  return course;
  });
- return {courses:list,updatedAt:data.updatedAt,version:data.version,sourceUrl:'https://gt-scheduler.github.io/crawler-v2/'+termCode+'.json',termCode,omittedSectionCount:list.reduce((n,c)=>n+c.omittedSectionCount,0),limitation:'Atlanta campus only. TBA, weekend and variable-credit sections are excluded. Courses with separate zero-credit components are excluded because lecture/lab linkage is not verified. Eligibility, seats, corequisites, exam conflicts and holidays are not checked.'};
+ return {courses:list,updatedAt:data.updatedAt,version:data.version,sourceUrl:'https://gt-scheduler.github.io/crawler-v2/'+termCode+'.json',termCode,omittedSectionCount:list.reduce((n,c)=>n+c.omittedSectionCount,0),limitation:'Atlanta campus only. TBA, weekend and variable-credit sections are excluded. Labs and recitations are paired with lectures by section letter; lectures whose labs can’t be matched are excluded. Eligibility, seats, corequisites, exam conflicts and holidays are not checked.'};
 }
 async function loadLiveTerm(termCode='202702'){
  if(!/^\d{6}$/.test(String(termCode)))throw Error('Choose a valid six-digit term code.');

@@ -156,10 +156,16 @@ class App:
                 raise ValueError(f"'{key}' must be a number between {lo} and {hi}.")
             return v
 
-        available = body.get("available")
+        available = body.get("available")  # course codes, or {course: [[CRN, lab CRN], ...]} from the browser's calendar
+        if isinstance(available, dict):
+            if len(available) > 20000 or not all(isinstance(units, list) and all(
+                    isinstance(u, list) and all(isinstance(crn, str) for crn in u) for u in units) for units in available.values()):
+                raise ValueError("'available' must be a list of course codes or {course: [[CRN, ...], ...]}.")
+        elif available is not None:
+            available = _codes(body, "available", 20000)
         return {"term": self.term, "completed": completed, "in_progress": _codes(body, "in_progress", 40),
                 "registered": registered, "requirements": reqs, "notes": notes,
-                "available": _codes(body, "available", 20000) if available is not None else None,
+                "available": available, "buffer": int(num("buffer", 0, 0, 120)),
                 "blocked": parse_blocks(body.get("blocked")), "target_credits": num("target_credits", 15, 1, 30),
                 "credit_limit": num("credit_limit", 18, 1, 30), "max_courses": int(num("max_courses", 6, 1, 8))}
 

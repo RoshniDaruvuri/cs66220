@@ -1,0 +1,614 @@
+{
+  "term": "202702",
+  "feed_updated": "2026-11-04T15:03:51.961Z",
+  "combos_by": "rules (keyword match, no LLM)",
+  "correctness": {
+    "schedules": 86,
+    "valid": 86,
+    "violations": {
+      "requirement": 0,
+      "prerequisite": 0,
+      "credits": 0,
+      "offered": 0,
+      "conflict": 0,
+      "preference": 0,
+      "already taken": 0,
+      "advisor note": 0,
+      "missing lab": 0
+    },
+    "profiles": [
+      {
+        "profile": "P01",
+        "stage": "first-year",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 1332",
+          "CS 2110",
+          "CS 2050",
+          "ENGL 1102",
+          "CS 4660"
+        ],
+        "top_credits": 16.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P02",
+        "stage": "first-year",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 1332",
+          "CS 2110",
+          "CS 2050",
+          "ENGL 1102"
+        ],
+        "top_credits": 13.0,
+        "target": 12,
+        "has_schedule": true
+      },
+      {
+        "profile": "P03",
+        "stage": "early sophomore",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 2110",
+          "CS 3510",
+          "MATH 2551",
+          "CS 2340",
+          "MATH 3012"
+        ],
+        "top_credits": 17.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P04",
+        "stage": "early sophomore",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 3510",
+          "MATH 2551",
+          "CS 2340",
+          "CS 4803"
+        ],
+        "top_credits": 13.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P05",
+        "stage": "early sophomore",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 2110",
+          "CS 3510",
+          "MATH 2550",
+          "CS 2340"
+        ],
+        "top_credits": 12.0,
+        "target": 12,
+        "has_schedule": true
+      },
+      {
+        "profile": "P06",
+        "stage": "late sophomore",
+        "case": "typical",
+        "schedules": 4,
+        "valid": 4,
+        "top_courses": [
+          "CS 4649",
+          "CS 4641",
+          "CS 4263",
+          "CS 3600",
+          "CS 3510"
+        ],
+        "top_credits": 15.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P07",
+        "stage": "late sophomore",
+        "case": "typical",
+        "schedules": 10,
+        "valid": 10,
+        "top_courses": [
+          "CS 4725",
+          "CS 4263",
+          "CS 4472",
+          "MATH 3012",
+          "CS 4641"
+        ],
+        "top_credits": 15.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P08",
+        "stage": "late sophomore",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 4641",
+          "CS 3600",
+          "CS 3510",
+          "MATH 3012",
+          "ISYE 3770"
+        ],
+        "top_credits": 15.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P09",
+        "stage": "late sophomore",
+        "case": "typical",
+        "schedules": 5,
+        "valid": 5,
+        "top_courses": [
+          "CS 3510",
+          "MATH 3012",
+          "MATH 3215",
+          "CS 4725"
+        ],
+        "top_credits": 12.0,
+        "target": 12,
+        "has_schedule": true
+      },
+      {
+        "profile": "P10",
+        "stage": "junior",
+        "case": "typical",
+        "schedules": 6,
+        "valid": 6,
+        "top_courses": [
+          "CS 4649",
+          "CS 4644",
+          "CS 4641",
+          "CS 4240",
+          "CS 3600"
+        ],
+        "top_credits": 15.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P11",
+        "stage": "junior",
+        "case": "typical",
+        "schedules": 3,
+        "valid": 3,
+        "top_courses": [
+          "CS 4117",
+          "CS 4263",
+          "CS 4261",
+          "CS 4644",
+          "CS 4476"
+        ],
+        "top_credits": 16.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P12",
+        "stage": "junior",
+        "case": "typical",
+        "schedules": 4,
+        "valid": 4,
+        "top_courses": [
+          "CS 4649",
+          "CS 4644",
+          "CS 4641",
+          "CS 4240",
+          "MATH 3215"
+        ],
+        "top_credits": 15.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P13",
+        "stage": "junior",
+        "case": "typical",
+        "schedules": 2,
+        "valid": 2,
+        "top_courses": [
+          "CS 4725",
+          "CS 4117",
+          "CS 4263",
+          "CS 4265"
+        ],
+        "top_credits": 13.0,
+        "target": 12,
+        "has_schedule": true
+      },
+      {
+        "profile": "P14",
+        "stage": "senior",
+        "case": "typical",
+        "schedules": 2,
+        "valid": 2,
+        "top_courses": [
+          "CS 4644",
+          "CS 4635",
+          "CS 4240",
+          "CS 4510"
+        ],
+        "top_credits": 12.0,
+        "target": 12,
+        "has_schedule": true
+      },
+      {
+        "profile": "P15",
+        "stage": "senior",
+        "case": "typical",
+        "schedules": 3,
+        "valid": 3,
+        "top_courses": [
+          "CS 4725",
+          "CS 4117",
+          "CS 4263",
+          "CS 4290"
+        ],
+        "top_credits": 13.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P16",
+        "stage": "senior",
+        "case": "typical",
+        "schedules": 3,
+        "valid": 3,
+        "top_courses": [
+          "CS 4271",
+          "CS 4117",
+          "CS 4261"
+        ],
+        "top_credits": 10.0,
+        "target": 9,
+        "has_schedule": true
+      },
+      {
+        "profile": "P17",
+        "stage": "late sophomore",
+        "case": "grade too low for prerequisites",
+        "schedules": 7,
+        "valid": 7,
+        "top_courses": [
+          "CS 4725",
+          "MATH 3012",
+          "MATH 3215",
+          "CS 4263"
+        ],
+        "top_credits": 12.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P18",
+        "stage": "junior",
+        "case": "advisor note rules courses out",
+        "schedules": 4,
+        "valid": 4,
+        "top_courses": [
+          "CS 4649",
+          "CS 4644",
+          "CS 4240",
+          "CS 3600",
+          "MATH 3215"
+        ],
+        "top_credits": 15.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P19",
+        "stage": "junior",
+        "case": "already registered for a course",
+        "schedules": 2,
+        "valid": 2,
+        "top_courses": [
+          "CS 4263",
+          "CS 4725",
+          "CS 4117",
+          "CS 4261",
+          "CS 4644"
+        ],
+        "top_credits": 16.0,
+        "target": 15,
+        "has_schedule": true
+      },
+      {
+        "profile": "P20",
+        "stage": "junior",
+        "case": "very narrow availability",
+        "schedules": 1,
+        "valid": 1,
+        "top_courses": [
+          "ISYE 3770",
+          "CS 4644",
+          "CS 4660",
+          "CS 4803"
+        ],
+        "top_credits": 12.0,
+        "target": 15,
+        "has_schedule": true
+      }
+    ],
+    "early_picks": 22,
+    "early_4000_level_picks": 2,
+    "profiles_with_schedule": 20,
+    "within_3_credits_of_target": 20
+  },
+  "degreeworks_only": {
+    "schedules": 4000,
+    "valid": 34,
+    "violations": {
+      "requirement": 0,
+      "prerequisite": 2799,
+      "credits": 48,
+      "offered": 2471,
+      "conflict": 1302,
+      "preference": 1944,
+      "already taken": 45,
+      "advisor note": 34,
+      "missing lab": 0
+    }
+  },
+  "accuracy": {
+    "eligible_precision": 1.0,
+    "eligible_recall": 0.808,
+    "class_recall": 1.0,
+    "missed_classes": 0,
+    "correct": 505,
+    "wrong": 0,
+    "missed": 120,
+    "missed_by_reason": {
+      "directed study": {
+        "CS 4903": 20,
+        "CS 4901": 20,
+        "CS 4698": 20,
+        "CS 4902": 20,
+        "CS 4699": 20,
+        "CS 4980": 20
+      },
+      "linked lab or recitation": {},
+      "other": {}
+    },
+    "picked": 143,
+    "picked_valid": 143,
+    "rules_with_valid_option": 115,
+    "rules_buzzplan_can_fill": 115,
+    "rules_it_cannot": {}
+  },
+  "labelled_key": {
+    "labelled": 142,
+    "labelled_by": [
+      "Claude, from OSCAR 2026-12-10"
+    ],
+    "checked_by_a_person": 0,
+    "found": 55,
+    "wrong": 0,
+    "missed": 3,
+    "missed_directed_study": 3,
+    "precision": 1.0,
+    "recall": 0.9483
+  },
+  "personalization": {
+    "time_preferences": {
+      "buzzplan": {
+        "start time": [
+          9,
+          9
+        ],
+        "free day": [
+          7,
+          7
+        ],
+        "end time": [
+          5,
+          5
+        ],
+        "all": [
+          21,
+          21
+        ]
+      },
+      "baseline": {
+        "start time": [
+          1,
+          9
+        ],
+        "free day": [
+          3,
+          7
+        ],
+        "end time": [
+          1,
+          5
+        ],
+        "all": [
+          5,
+          21
+        ]
+      }
+    },
+    "interest": {
+      "buzzplan": {
+        "ai": {
+          "profiles": 7,
+          "matching_courses_per_plan": 2,
+          "share_of_plan": 0.4242
+        },
+        "security": {
+          "profiles": 6,
+          "matching_courses_per_plan": 2.5,
+          "share_of_plan": 0.5769
+        }
+      },
+      "baseline": {
+        "ai": {
+          "profiles": 7,
+          "matching_courses_per_plan": 0.57,
+          "share_of_plan": 0.1176
+        },
+        "security": {
+          "profiles": 6,
+          "matching_courses_per_plan": 1.33,
+          "share_of_plan": 0.2963
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "start at 11 AM or later": {
+      "had_schedule": 20,
+      "old_schedule_broke_it": 14,
+      "fixed": 14,
+      "no_schedule_possible": 0,
+      "still_broken": 0
+    },
+    "finish by 3 PM": {
+      "had_schedule": 20,
+      "old_schedule_broke_it": 18,
+      "fixed": 17,
+      "no_schedule_possible": 1,
+      "still_broken": 0
+    },
+    "a different free day": {
+      "had_schedule": 20,
+      "old_schedule_broke_it": 9,
+      "fixed": 9,
+      "no_schedule_possible": 0,
+      "still_broken": 0
+    },
+    "opposite interest": {
+      "profiles": 13,
+      "courses_changed": 13,
+      "more_courses_in_new_interest": 11
+    }
+  },
+  "performance": {
+    "filtering": [
+      {
+        "courses": 50,
+        "median_ms": 11.83,
+        "p95_ms": 59.02
+      },
+      {
+        "courses": 100,
+        "median_ms": 24.23,
+        "p95_ms": 24.52
+      },
+      {
+        "courses": 200,
+        "median_ms": 32.04,
+        "p95_ms": 34.19
+      },
+      {
+        "courses": 400,
+        "median_ms": 62.95,
+        "p95_ms": 103.26
+      },
+      {
+        "courses": 800,
+        "median_ms": 116.67,
+        "p95_ms": 294.94
+      },
+      {
+        "courses": 1604,
+        "median_ms": 208.1,
+        "p95_ms": 448.97
+      }
+    ],
+    "scheduling": [
+      {
+        "courses": 2,
+        "median_ms": 0.07,
+        "p95_ms": 0.27,
+        "hit_search_cap": 0,
+        "samples": 40
+      },
+      {
+        "courses": 3,
+        "median_ms": 0.09,
+        "p95_ms": 0.34,
+        "hit_search_cap": 0,
+        "samples": 40
+      },
+      {
+        "courses": 4,
+        "median_ms": 0.16,
+        "p95_ms": 0.93,
+        "hit_search_cap": 0,
+        "samples": 40
+      },
+      {
+        "courses": 5,
+        "median_ms": 0.17,
+        "p95_ms": 0.61,
+        "hit_search_cap": 0,
+        "samples": 40
+      },
+      {
+        "courses": 6,
+        "median_ms": 0.29,
+        "p95_ms": 11.88,
+        "hit_search_cap": 1,
+        "samples": 40
+      },
+      {
+        "courses": 7,
+        "median_ms": 0.23,
+        "p95_ms": 3.04,
+        "hit_search_cap": 0,
+        "samples": 40
+      },
+      {
+        "courses": 8,
+        "median_ms": 0.24,
+        "p95_ms": 3.28,
+        "hit_search_cap": 0,
+        "samples": 40
+      }
+    ],
+    "end_to_end": [
+      {
+        "students": 20,
+        "median_ms": 29.86,
+        "p95_ms": 64.11,
+        "total_s": 0.68
+      },
+      {
+        "students": 100,
+        "median_ms": 24.34,
+        "p95_ms": 41.83,
+        "total_s": 2.48
+      },
+      {
+        "students": 500,
+        "median_ms": 24.08,
+        "p95_ms": 50.1,
+        "total_s": 12.31
+      }
+    ],
+    "catalog_load": {
+      "median_ms": 177.51,
+      "p95_ms": 296.71
+    },
+    "browser_timetable_load_ms": 216.1,
+    "machine": "Darwin arm64, Python 3.13.2"
+  }
+}

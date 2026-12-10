@@ -9,7 +9,7 @@ LLM-assisted course planning for Georgia Tech (Spring 2027 prototype). Code deci
 - **Live OSCAR checks:** replace planned courses that aren't offered, and show open seats and waitlists.
 - **Prerequisite extraction:** an LLM pipeline, evaluated against OSCAR's official prerequisite tables.
 
-**Contents:** [Quick start](#quick-start) · [Walkthrough](#a-two-minute-walkthrough) · [Troubleshooting](#troubleshooting) · [Limits and privacy](#limits-and-privacy) · [How it works](#how-it-works) · [Extraction pipeline](#prerequisite-extraction-pipeline) · [Project layout](#project-layout)
+**Contents:** [Quick start](#quick-start) · [Walkthrough](#a-two-minute-walkthrough) · [Troubleshooting](#troubleshooting) · [Limits and privacy](#limits-and-privacy) · [How it works](#how-it-works) · [Extraction pipeline](#prerequisite-extraction-pipeline) · [Evaluation](#evaluation) · [Project layout](#project-layout)
 
 ## Quick start
 
@@ -34,7 +34,7 @@ On Windows, replace `./run.sh` with `run.bat`.
 | `./run.sh --no-oscar` | Skip live OSCAR checks |
 | `./run.sh --no-llm` | Never call the LLM, even if a key is set |
 | `./run.sh --no-browser` | Start the server without opening a browser (macOS / Linux only) |
-| `./run.sh test` | Run the test suite (73 tests, no network or API key needed) |
+| `./run.sh test` | Run the test suite (87 tests, no network or API key needed) |
 | `./run.sh check ...` | Check one plan in the terminal ([example](#check-mode)) |
 | `./run.sh audit path/to/audit.pdf` | Parse a DegreeWorks audit in the terminal |
 | `./run.sh serve --help` | List every server option |
@@ -81,7 +81,7 @@ The schedule builder alone also runs as a static site with no Python packages: r
 
 - **Not checked:** major/level/class restrictions, corequisites, exam conflicts, holidays and shared-credit rules.
 - **Timetable source:** the default sections are illustrative. The real timetable is the [GT Scheduler feed](https://gt-scheduler.github.io/crawler-v2/202702.json), a periodic scrape of OSCAR, so the app shows its scrape date.
-- **Supported sections:** only Atlanta, fully timed weekday, fixed positive-credit sections. Courses with separate zero-credit components are left out because their required associations can't be inferred reliably.
+- **Supported sections:** only Atlanta, fully timed weekday, fixed-credit sections. Labs and recitations are planned with their lecture, paired by section letter (`A` with `A01`), which is how OSCAR links them. Lectures whose labs can't be matched that way, such as PHYS 2211, are left out.
 - **Schedule search:** at most 50,000 nodes. Results are ranked heuristic matches, not guaranteed optimal schedules.
 - **Calendar export:** uses America/New_York. The date range you enter applies to all events, with no holiday or exam exclusions.
 - **Course Critique:** linked for your own research; historical grades and ratings are not ingested.
@@ -125,7 +125,7 @@ Saving an audit plans the next term automatically. The same flow is on **Plan fr
 3. Specific rules come before broad electives (`CS 4@`). Within a rule, courses that unlock other still-needed courses come first, then lower numbers. Rules get one course per pass until the credit target is reached (default 15, adjustable in the summary).
 4. A course is only added if a conflict-free section combination still fits the blocked times.
 
-The planner then ranks its usual 5 schedule options. A summary lists what each course fills and why every other rule wasn't planned this term: credit target, prerequisites, not offered, linked labs the calendar can't schedule, or an advisor note.
+The planner then ranks its usual 5 schedule options. A summary lists what each course fills and why every other rule wasn't planned this term: credit target, prerequisites, not offered, no section at a time the student is free, or an advisor note.
 
 ### Course combos from interests
 On **Degree progress → What you're aiming for** (or **Add interests** in the plan summary), students pick career goals and subjects and can add a free-text note. Planning then calls `POST /api/recommend` ([interests.py](buzzplan/interests.py)), which takes the `/api/suggest` body plus `{"interests": {"goals", "subjects", "notes"}}`:
@@ -196,11 +196,29 @@ Other methods (Claude, Gemini, the RAG baseline, the multimodal variant) don't n
 
 Expression nodes are `course` (`course`, `min_grade`, `concurrent`), `and`/`or` (`children`), `test` and `other` (`text`); `null` means no prerequisites (see `buzzplan/prereq.py`). Any file in that format works with `vote`, `summarize`, `evaluate` and `check --prereqs`. Alternatively, add a client class with `chat_json`/`chat_text` next to `OpenAIClient` in `buzzplan/llm.py`.
 
+## Evaluation
+[results/evaluation.md](results/evaluation.md) tests next-semester planning on 20 synthetic students, using the app's real audit parser, course picker and scheduler. A separate checker judges the results from the raw timetable and OSCAR's prerequisite tables.
+
+| Question | Result |
+|---|---|
+| Schedules with no violations | 100% (86 of 86), against 0.8% for random picks from the options DegreeWorks lists |
+| Courses BuzzPlan treats as eligible that really are | 100% |
+| Valid classes BuzzPlan finds | 100%. Counting directed study such as research credits, which BuzzPlan leaves out, 80.8% |
+| Time preferences met by the top schedule | 21 of 21, against 5 of 21 without personalization |
+| Time to plan one student (no LLM or network) | about 25 ms |
+
+```bash
+python experiments/evaluation.py                # rerun everything; needs Node.js, no network or API key
+python experiments/evaluation.py --llm          # let the LLM choose the combos -> results/evaluation_llm.md (uses your API key)
+```
+
+The students are synthetic, so this does not show whether people find the plans useful. The smaller labelled answer key, `data/reference/valid_courses_key.csv`, was labelled by Claude from OSCAR on December 10, 2026 (evidence in `valid_courses_oscar_evidence.json`). To confirm a row yourself, put your name in `checked_by` and rerun.
+
 ## Project layout
 - `run.sh`, `run.bat`: launchers (setup, then start the app)
 - `dist/`: the web app (`index.html`, `styles.css`, `app.js` UI, `planner.js` scheduler and calendar export, `tier2.js` completion and threads)
 - `data/`: bundled timetable, catalog and OSCAR data (`raw/`), source documents, extraction results, reference sets, thread groups and a sample audit
-- `experiments/`, `results/`: the prerequisite-extraction and course-availability experiments and their results
+- `experiments/`, `results/`: the planning evaluation, the prerequisite-extraction and course-availability experiments, and their results
 - `tests/`: the test suite
 - `buzzplan/`: the Python package
   - `server.py`, `__main__.py`: HTTP API and CLI
